@@ -63,7 +63,7 @@ cleanup:
 deploy:
   stage: deploy
   only:
-    - main
+    - master
   when: manual
   script:
     - docker compose -f docker-compose.deploy.yml pull
