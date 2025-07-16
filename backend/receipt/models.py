@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 from django.db import models
 
 import product.models
@@ -60,29 +62,31 @@ class ReceiptProduct(models.Model):
         Override the default save method to automatically calculate total_price
         based on amount, price, and discount before saving the object to the database.
         """
-        discounted_price = self.price * (1 - (self.discount or 0) / 100)
+        discount = self.discount if self.discount is not None else Decimal('0')
+        discounted_price = self.price * (Decimal('1') - discount / Decimal('100'))
         self.total_price = discounted_price * self.amount
 
         unit_price= discounted_price / self.amount
         product_i = self.product
+        if self._state.adding:
+            if product_i.avg_price:
+                product_i.avg_price = (unit_price + product_i.avg_price)/2
+            else:
+                product_i.avg_price = unit_price
 
-        if product_i.avg_price:
-            product_i.avg_price = (unit_price + product_i.avg_price)/2
-        else:
-            product_i.avg_price = unit_price
+            if product_i.lowest_price:
+                product_i.lowest_price = unit_price if product_i.lowest_price > unit_price else product_i.lowest_price
+            else:
+                product_i.lowest_price = unit_price
 
-        if product_i.lowest_price:
-            product_i.lowest_price = unit_price if product_i.lowest_price > unit_price else product_i.lowest_price
-        else:
-            product_i.lowest_price = unit_price
+            if product_i.highest_price:
+                product_i.highest_price = unit_price if product_i.highest_price < unit_price else product_i.highest_price
+            else:
+                product_i.highest_price = unit_price
 
-        if product_i.highest_price:
-            product_i.highest_price = unit_price if product_i.highest_price < unit_price else product_i.highest_price
-        else:
-            product_i.highest_price = unit_price
+            product_i.comparison_amount = (product_i.comparison_amount or 0) + 1
+            product_i.save()
 
-        product_i.comparison_amount = (product_i.comparison_amount or 0) + 1
-        product_i.save()
         super().save(*args, **kwargs)
 
     def __str__(self):
