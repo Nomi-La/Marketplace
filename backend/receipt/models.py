@@ -6,7 +6,7 @@ from project import settings
 class Receipt(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='receipts')
     image = models.ImageField(upload_to='receipts/')
-    upload_date = models.DateTimeField(auto_now=True)
+    upload_date = models.DateTimeField(auto_now_add=True)
     superMarket = None  # models.ForeignKey('supermarket.SuperMarket', on_delete=models.CASCADE, related_name='receipts')
     """
     We use a CharField instead of a DateField for receipt_date because the date
@@ -58,4 +58,4 @@ class ReceiptProduct(models.Model):
         super().save(*args, **kwargs)
 
     def __str__(self):
-        return f"{self.amount}x {self.product.name} on {self.receipt.receipt_date}"
+        return f"{self.product.name} on {self.receipt.receipt_date} - Receipt #{self.receipt.id} - {self.receipt.user.username}"
