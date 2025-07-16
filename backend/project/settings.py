@@ -60,6 +60,7 @@ INSTALLED_APPS = [
     # apps
     "customUser",
     'authentication',
+    "receipt",
 
     # Third-party apps
     "rest_framework",
