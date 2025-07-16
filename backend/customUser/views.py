@@ -2,11 +2,11 @@
 
 from rest_framework.generics import ListAPIView, RetrieveUpdateDestroyAPIView
 from rest_framework.permissions import IsAuthenticated, IsAdminUser
-from utils.fitler_mixin import FilterMixin
 
 from customUser.models import CustomUser
 from customUser.permissions import IsOwnerOrAdmin
 from customUser.serializer import CustomUserSerializer
+from utils.fitler_mixin import FilterMixin
 
 
 # Create your views here.
