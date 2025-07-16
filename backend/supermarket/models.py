@@ -1,3 +1,5 @@
+from contextlib import nullcontext
+
 from django.db import models
 from product.models import Product
 
