@@ -1,5 +1,4 @@
 from django.db import models
-
 from product.models import Product
 from project import settings
 from supermarket.models import Supermarket
