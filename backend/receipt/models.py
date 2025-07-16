@@ -1,5 +1,7 @@
 from django.db import models
 from project import settings
+from product.models import Product
+from supermarket.models import Supermarket
 # Create your models here.
 
 
@@ -7,7 +9,7 @@ class Receipt(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='receipts')
     image = models.ImageField(upload_to='receipts/')
     upload_date = models.DateTimeField(auto_now_add=True)
-    superMarket = None  # models.ForeignKey('supermarket.SuperMarket', on_delete=models.CASCADE, related_name='receipts')
+    superMarket = models.ForeignKey(Supermarket, on_delete=models.CASCADE, related_name='receipts')
     """
     We use a CharField instead of a DateField for receipt_date because the date
     is extracted from the scanned receipt as raw text. Receipts may contain dates
@@ -30,7 +32,7 @@ class Receipt(models.Model):
 
 class ReceiptProduct(models.Model):
     receipt = models.ForeignKey(Receipt, on_delete=models.CASCADE, related_name='receipt_products')
-    product = models.ForeignKey('product.Product', on_delete=models.CASCADE, related_name='receipt_products')
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='receipt_products')
 
     @property
     def category(self):
