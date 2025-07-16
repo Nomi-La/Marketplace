@@ -4,7 +4,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('customUser', '0003_remove_customuser_about_me_remove_customuser_avatar_and_more'),
     ]

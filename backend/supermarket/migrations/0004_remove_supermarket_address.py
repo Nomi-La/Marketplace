@@ -4,7 +4,6 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('supermarket', '0003_remove_retailchain_product_retailchain_products_and_more'),
     ]

@@ -8,7 +8,8 @@ User = get_user_model()
 
 class Address(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, blank=True, null=True, related_name='address')
-    supermarket = models.OneToOneField(Supermarket, on_delete=models.CASCADE, blank=True, null=True, related_name='m_address')
+    supermarket = models.OneToOneField(Supermarket, on_delete=models.CASCADE, blank=True, null=True,
+                                       related_name='m_address')
     street = models.CharField(max_length=100)
     house_number = models.IntegerField()
     zip_code = models.CharField(max_length=10)

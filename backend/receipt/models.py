@@ -2,7 +2,6 @@ from decimal import Decimal
 
 from django.db import models
 
-import product.models
 from product.models import Product
 from project import settings
 from supermarket.models import Supermarket
@@ -66,11 +65,11 @@ class ReceiptProduct(models.Model):
         discounted_price = self.price * (Decimal('1') - discount / Decimal('100'))
         self.total_price = discounted_price * self.amount
 
-        unit_price= discounted_price / self.amount
+        unit_price = discounted_price / self.amount
         product_i = self.product
         if self._state.adding:
             if product_i.avg_price:
-                product_i.avg_price = (unit_price + product_i.avg_price)/2
+                product_i.avg_price = (unit_price + product_i.avg_price) / 2
             else:
                 product_i.avg_price = unit_price
 
