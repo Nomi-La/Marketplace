@@ -5,7 +5,7 @@ User = get_user_model()
 
 
 class Address(models.Model):
-    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    user = models.OneToOneField(User, on_delete=models.CASCADE, blank=True)
     street = models.CharField(max_length=100)
     street_number = models.IntegerField()
     zip_code = models.CharField(max_length=10)
