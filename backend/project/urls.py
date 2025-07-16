@@ -16,7 +16,7 @@ Including another URLconf
 """
 from django.conf.urls.static import static
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
 from drf_yasg import openapi
 from drf_yasg.views import get_schema_view
 from rest_framework.permissions import AllowAny
@@ -25,9 +25,9 @@ from project import settings
 
 schema_view = get_schema_view(
     openapi.Info(
-        title="Django REST API",
+        title="Receipt Marketplace API",
         default_version="v1",
-        description="My nice webshop for the Batch 32",
+        description="The API for the final project: Receipt Marketplace",
         terms_of_service="https://www.google.com/policies/terms/",
         contact=openapi.Contact(email="academy@constructor.org"),
         license=openapi.License(name="BSD License"),
@@ -38,6 +38,12 @@ schema_view = get_schema_view(
 urlpatterns = [
     path("backend/admin/", admin.site.urls),
     path('backend/docs/', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
+
+    # users
+    path('backend/api/users/', include('customUser.urls')),
+
+    # auth
+    path('backend/api/auth/', include('authentication.urls')),
 ]
 
 if settings.DEBUG:
