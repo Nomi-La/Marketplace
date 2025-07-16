@@ -56,10 +56,14 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    'address',
+    'product',
+    'supermarket',
 
     # apps
     "customUser",
     'authentication',
+    "receipt",
 
     # Third-party apps
     "rest_framework",
