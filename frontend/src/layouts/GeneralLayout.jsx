@@ -1,11 +1,11 @@
 import { Outlet } from "react-router";
+import MainHeader from "../components/Headers/MainHeader";
 
 export default function GeneralLayout() {
   return (
     <>
-      <div className="general-outlet">
-        <Outlet />
-      </div>
+      <MainHeader />
+      <Outlet />
     </>
   );
 }
