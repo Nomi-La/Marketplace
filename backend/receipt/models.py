@@ -1,7 +1,10 @@
 from django.db import models
-from project import settings
+
 from product.models import Product
+from project import settings
 from supermarket.models import Supermarket
+
+
 # Create your models here.
 
 
@@ -50,6 +53,7 @@ class ReceiptProduct(models.Model):
     # We need to confirm how the discount is displayed on the different receipts
 
     total_price = models.DecimalField(max_digits=10, decimal_places=2, blank=True, editable=False)
+
     def save(self, *args, **kwargs):
         """
         Override the default save method to automatically calculate total_price

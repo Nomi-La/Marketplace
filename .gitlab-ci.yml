@@ -27,8 +27,6 @@ build:
 lint:
   stage: lint
   allow_failure: True
-  only:
-    - master
   script:
     - SAFE_TAG="${CI_COMMIT_REF_NAME//\//-}"
     - echo "SAFE_TAG=$SAFE_TAG" > .env

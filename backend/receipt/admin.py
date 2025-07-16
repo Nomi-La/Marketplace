@@ -1,6 +1,6 @@
 from django.contrib import admin
-from models import Receipt, ReceiptProduct
 
+from models import Receipt, ReceiptProduct
 
 # Register your models here.
 
