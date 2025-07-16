@@ -1,7 +1,5 @@
 from django.db import models
-
 from address.models import Address
-from product.models import Product
 
 
 class RetailChain(models.Model):
