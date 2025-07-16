@@ -5,7 +5,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('product', '0002_alter_product_category'),
         ('supermarket', '0002_alter_retailchain_product'),
@@ -24,6 +23,7 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='supermarket',
             name='retail_chain',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='supermarkets', to='supermarket.retailchain'),
+            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='supermarkets',
+                                    to='supermarket.retailchain'),
         ),
     ]

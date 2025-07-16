@@ -5,7 +5,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('product', '0002_alter_product_category'),
         ('supermarket', '0001_initial'),
