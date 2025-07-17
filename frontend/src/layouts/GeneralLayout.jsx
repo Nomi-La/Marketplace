@@ -27,10 +27,10 @@ const pageTitles = {
 const title = pageTitles[location.pathname] || "Receipt Marketplace";
 
   return (
-    <>
+    <div className="bg-base-300">
       <MainHeader title={title} />
       <Outlet />
       <MainFooter />
-    </>
+    </div>
   );
 }

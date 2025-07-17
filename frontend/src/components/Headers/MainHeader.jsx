@@ -6,7 +6,6 @@ function MainHeader({ title }) {
   const navigate = useNavigate();
 
   return (
-    
     <header className="w-full flex items-center bg-base-300 justify-between px-6 py-4 border-b border-black">
       {/* Back Button */}
 
