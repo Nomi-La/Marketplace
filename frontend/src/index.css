@@ -1,9 +1,8 @@
 @import "tailwindcss";
 @plugin "daisyui";
 
-
 @plugin "daisyui/theme" {
-    name: "lof";
+    name: "Receipt Marketplace";
     default: true;
     prefersdark: false;
     color-scheme: "light";
