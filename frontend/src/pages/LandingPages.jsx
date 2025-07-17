@@ -24,9 +24,9 @@ function LandingPage() {
             </button>
           </li>
           <li>
-            {/* <button onClick={() => navigate("/products/productid")}>
+            <button onClick={() => navigate("/products/productid")}>
               products/productid
-            </button> */}
+            </button>
           </li>
           <li>
             <button onClick={() => navigate("/receipts/history")}>
@@ -34,9 +34,19 @@ function LandingPage() {
             </button>
           </li>
           <li>
-            {/* <button onClick={() => navigate("/receipts/receiptid")}>
+            <button onClick={() => navigate("/receipts/receiptid")}>
               receipts/receiptid
-            </button> */}
+            </button>
+          </li>
+          <li>
+            <button onClick={() => navigate("take-photo")}>
+              take-photo
+            </button>
+          </li>
+          <li>
+            <button onClick={() => navigate("upload-file")}>
+              upload-file
+            </button>
           </li>
         </ul>
       </div>
