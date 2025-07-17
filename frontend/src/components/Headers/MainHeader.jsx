@@ -1,22 +1,33 @@
 import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+import accountIcon from "../../assets/icons/account.png";
 
-function MainHeader({ title = "Title Test" }) {
+function MainHeader({ title }) {
   const navigate = useNavigate();
 
   return (
-    <header className="w-full flex items-center justify-between px-4 py-2 bg-white border-b border-gray-300 shadow-sm">
-      <div className="w-1/3">
-        <button
-          className="text-sm text-blue-600 hover:underline"
-          onClick={() => navigate(-1)}
-        >
-          &lt; Back
-        </button>
-      </div>
+    <header className="w-full flex items-center justify-between px-6 py-4 border-b border-black">
+      {/* Back Button */}
 
+      <button
+        className="text-sm text-primary hover:text-secondary"
+        onClick={() => navigate(-1)}
+      >
+        &lt; Back
+      </button>
+
+      {/* Title */}
       <h1 className="w-1/3 text-center text-base font-semibold">{title}</h1>
 
-      <div className="w-1/3 text-right text-xl text-gray-600">Account</div>
+      {/* Account Icon */}
+
+      <Link to="/account">
+        <img
+          src={accountIcon}
+          alt="Account"
+          className="inline-block w-6 h-6 cursor-pointer hover:opacity-75"
+        />
+      </Link>
     </header>
   );
 }

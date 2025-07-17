@@ -1,56 +1,81 @@
 import "../App.css";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 function LandingPage() {
-  const navigate = useNavigate();
-
   return (
-    <>
-      <div>
-        <h2>Landingpage, used for navigate to the other pages</h2>
-        <ul style={{ display: "flex", gap: "1rem", listStyle: "none", padding: 0 }}>
-          <li>
-            <button onClick={() => navigate("/home")}>home</button>
-          </li>
-          <li>
-            <button onClick={() => navigate("/settings")}>settings</button>
-          </li>
-          <li>
-            <button onClick={() => navigate("/account")}>account</button>
-          </li>
-          <li>
-            <button onClick={() => navigate("/products/of-the-moment")}>
-              products/of-the-moment
-            </button>
-          </li>
-          <li>
-            <button onClick={() => navigate("/products/productid")}>
-              products/productid
-            </button>
-          </li>
-          <li>
-            <button onClick={() => navigate("/receipts/history")}>
-              receipts/history
-            </button>
-          </li>
-          <li>
-            <button onClick={() => navigate("/receipts/receiptid")}>
-              receipts/receiptid
-            </button>
-          </li>
-          <li>
-            <button onClick={() => navigate("take-photo")}>
-              take-photo
-            </button>
-          </li>
-          <li>
-            <button onClick={() => navigate("upload-file")}>
-              upload-file
-            </button>
-          </li>
-        </ul>
-      </div>
-    </>
+    <div>
+      <h2 className="text-xl font-semibold mb-4">
+        Landing page for navigation
+      </h2>
+
+      <ul
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          gap: "1rem",
+          listStyle: "none",
+          padding: 0,
+        }}
+      >
+        <li>
+          <Link to="/home" className="text-primary hover:text-secondary">
+            home
+          </Link>
+        </li>
+        <li>
+          <Link to="/settings" className="text-primary hover:text-secondary">
+            settings
+          </Link>
+        </li>
+        <li>
+          <Link to="/account" className="text-primary hover:text-secondary">
+            account
+          </Link>
+        </li>
+        <li>
+          <Link
+            to="/products/of-the-moment"
+            className="text-primary hover:text-secondary"
+          >
+            products/of-the-moment
+          </Link>
+        </li>
+        <li>
+          <Link
+            to="/products/productid"
+            className="text-primary hover:text-secondary"
+          >
+            products/productid
+          </Link>
+        </li>
+        <li>
+          <Link
+            to="/receipts/history"
+            className="text-primary hover:text-secondary"
+          >
+            receipts/history
+          </Link>
+        </li>
+        <li>
+          <Link
+            to="/receipts/receiptid"
+            className="text-primary hover:text-secondary"
+          >
+            receipts/receiptid
+          </Link>
+        </li>
+        <li>
+          <Link to="/take-photo" className="text-primary hover:text-secondary">
+            take-photo
+          </Link>
+        </li>
+        <li>
+          <Link to="/upload-file" className="text-primary hover:text-secondary">
+            upload-file
+          </Link>
+        </li>
+      </ul>
+    </div>
   );
 }
 
