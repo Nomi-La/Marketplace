@@ -49,20 +49,46 @@ class ReceiptProduct(models.Model):
         """Returns the receipt date this product belongs to."""
         return self.receipt.receipt_date
 
-    amount = models.DecimalField(max_digits=10, decimal_places=0)
+    amount = models.DecimalField(max_digits=10, decimal_places=3)
     price = models.DecimalField(max_digits=10, decimal_places=2)
     discount = models.DecimalField(max_digits=5, decimal_places=2, default=0, blank=True, null=True)
     # We need to confirm how the discount is displayed on the different receipts
 
-    total_price = models.DecimalField(max_digits=10, decimal_places=2, blank=True, editable=False)
+    total_price = models.DecimalField(max_digits=10, decimal_places=2)
 
     def save(self, *args, **kwargs):
         """
         Override the default save method to automatically calculate total_price
         based on amount, price, and discount before saving the object to the database.
         """
+        # check if this is a decimal number:
+        def is_decimal_number(s):
+            try:
+                num = float(s)
+                return not num.is_integer()
+            except ValueError:
+                return False
 
-        unit_price = self.total_price / self.amount
+        if self.amount == 0:
+            raise ValueError("Amount cannot be zero – a product must be purchased in a positive quantity.")
+        # the migros calculation
+        if self.receipt.superMarket.retail_chain.name == 'Migros':
+            unit_price = ((self.price * self.amount) - self.discount)/self.amount
+        #coop
+        elif self.receipt.superMarket.retail_chain.name == 'Coop':
+
+            if is_decimal_number(self.amount):
+                if self.discount:
+                    unit_price = self.discount / self.amount
+                else:
+                    unit_price = self.price / self.amount
+            elif self.discount:
+                unit_price = self.discount
+            else:
+                unit_price = self.price
+        else:
+            raise ValueError("Supermarket retail chain is not valid yet.")
+
         product_i = self.product
         if self._state.adding:
             if product_i.avg_price:
