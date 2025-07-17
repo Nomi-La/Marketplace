@@ -49,7 +49,7 @@ class ReceiptProduct(models.Model):
         """Returns the receipt date this product belongs to."""
         return self.receipt.receipt_date
 
-    amount = models.PositiveIntegerField()
+    amount = models.DecimalField(max_digits=10, decimal_places=0)
     price = models.DecimalField(max_digits=10, decimal_places=2)
     discount = models.DecimalField(max_digits=5, decimal_places=2, default=0, blank=True, null=True)
     # We need to confirm how the discount is displayed on the different receipts
@@ -61,11 +61,8 @@ class ReceiptProduct(models.Model):
         Override the default save method to automatically calculate total_price
         based on amount, price, and discount before saving the object to the database.
         """
-        discount = self.discount if self.discount is not None else Decimal('0')
-        discounted_price = self.price * (Decimal('1') - discount / Decimal('100'))
-        self.total_price = discounted_price * self.amount
 
-        unit_price = discounted_price / self.amount
+        unit_price = self.total_price / self.amount
         product_i = self.product
         if self._state.adding:
             if product_i.avg_price:
