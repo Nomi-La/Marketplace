@@ -13,6 +13,8 @@ import LandingPage from "../pages/LandingPages.jsx";
 import Home from "../pages/LoggedInPages/Home.jsx";
 import Settings from "../pages/LoggedInPages/Settings.jsx";
 import Account from "../pages/LoggedInPages/Account.jsx";
+import TakePhoto from "../pages/LoggedInPages/TakeAPhoto.jsx";
+import UploadFile from "../pages/LoggedInPages/UploadAFile.jsx";
 import ProductsOfTheMoment from "../pages/LoggedInPages/ProdcutsOfTheMoment.jsx";
 import SingleProductPage from "../pages/LoggedInPages/ProductSinglePage.jsx";
 import ReceiptsHistory from "../pages/LoggedInPages/ReceiptsHistory.jsx";
@@ -34,6 +36,8 @@ const PageRoutes = () => {
           <Route path="products/:productid" element={<SingleProductPage />} />
           <Route path="receipts/history" element={<ReceiptsHistory />} />
           <Route path="receipts/:receiptid" element={<SingleReceiptPage />} />
+          <Route path="take-photo" element={<TakePhoto />} />
+          <Route path="upload-file" element={<UploadFile />} />
         </Route>
 
         <Route path="/auth" element={<AuthLayout />}></Route>
