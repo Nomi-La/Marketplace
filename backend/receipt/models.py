@@ -1,7 +1,4 @@
-from decimal import Decimal
-
 from django.db import models
-
 from product.models import Product
 from project import settings
 from supermarket.models import Supermarket
@@ -14,7 +11,7 @@ class Receipt(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='receipts')
     image = models.ImageField(upload_to='receipts/')
     upload_date = models.DateTimeField(auto_now_add=True)
-    superMarket = models.ForeignKey(Supermarket, on_delete=models.CASCADE, related_name='receipts')
+    supermarket = models.ForeignKey(Supermarket, on_delete=models.CASCADE, related_name='receipts')
     """
     We use a CharField instead of a DateField for receipt_date because the date
     is extracted from the scanned receipt as raw text. Receipts may contain dates
@@ -33,6 +30,12 @@ class Receipt(models.Model):
 
     def __str__(self):
         return f"Receipt #{self.id} - {self.user.username}"
+    def save(self, *args, **kwargs):
+        similar_receipts =Receipt.objects.filter(user=self.user, supermarket=self.supermarket, receipt_date=self.receipt_date, total=self.total)
+
+        if similar_receipts.exists():
+            raise ValueError("The receipt already exists!")
+        super().save(*args, **kwargs)
 
 
 class ReceiptProduct(models.Model):
@@ -56,6 +59,9 @@ class ReceiptProduct(models.Model):
 
     total_price = models.DecimalField(max_digits=10, decimal_places=2)
 
+    class Meta:
+        unique_together = ('receipt', 'product')
+
     def save(self, *args, **kwargs):
         """
         Override the default save method to automatically calculate total_price
@@ -69,13 +75,20 @@ class ReceiptProduct(models.Model):
             except ValueError:
                 return False
 
+        existing = ReceiptProduct.objects.filter(receipt=self.receipt, product=self.product)
+        if self.pk:
+            existing = existing.exclude(pk=self.pk)
+        if existing.exists():
+            raise ValueError("The product already exists on that receipt")
+
         if self.amount == 0:
             raise ValueError("Amount cannot be zero – a product must be purchased in a positive quantity.")
+
         # the migros calculation
-        if self.receipt.superMarket.retail_chain.name == 'Migros':
+        if self.receipt.supermarket.retail_chain.name == 'Migros':
             unit_price = ((self.price * self.amount) - self.discount)/self.amount
         #coop
-        elif self.receipt.superMarket.retail_chain.name == 'Coop':
+        elif self.receipt.supermarket.retail_chain.name == 'Coop':
 
             if is_decimal_number(self.amount):
                 if self.discount:
