@@ -1,18 +1,14 @@
 const HistorySection = ({ receipts }) => {
   return (
-    <section className="w-full h-[40%] bg-base-100 p-4 overflow-y-auto">
-      <h2 className="text-xl font-semibold mb-4">History</h2>
-      <div className="space-y-3">
+      <ul className="list bg-base-100 rounded-box shadow-md">
+        <li className="p-4 pb-2 text-left opacity-60 tracking-wide">History</li>
         {receipts.map((receipt) => (
-          <div
-            key={receipt.receipt_id}
-            className="bg-white shadow rounded p-4 flex justify-between items-center"
-          >
-            <div>
-              <p className="text-sm text-gray-500">ID: {receipt.receipt_id}</p>
-              <p className="text-lg font-semibold text-gray-800">
+          <li className="list-row" key={receipt.receipt_id}>
+            <div className="text-left">
+              <div>{receipt.receipt_id}</div>
+              <div className="uppercase font-semibold opacity-60">
                 {receipt.store.name}
-              </p>
+              </div>
             </div>
             <div className="text-right">
               <p className="text-sm text-gray-600">
@@ -22,11 +18,10 @@ const HistorySection = ({ receipts }) => {
                 CHF {receipt.payment.total_ttc.toFixed(2)}
               </p>
             </div>
-          </div>
+          </li>
         ))}
-      </div>
-    </section>
+      </ul>
   );
 };
-
+// inspired by List (second column grows - default) - ListComponent DaisyUI
 export default HistorySection;
