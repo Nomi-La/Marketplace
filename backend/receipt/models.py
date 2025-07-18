@@ -123,7 +123,7 @@ class ReceiptProduct(models.Model):
             else:
                 product_i.highest_price = unit_price
 
-            product_i.comparison_amount = (product_i.comparison_amount or 0) + 1
+
             product_i.save()
 
         super().save(*args, **kwargs)

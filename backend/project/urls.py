@@ -44,6 +44,7 @@ urlpatterns = [
 
     # auth
     path('backend/api/auth/', include('authentication.urls')),
+    path('backend/api/receipts/', include('receipt.urls'))
 ]
 
 if settings.DEBUG:
