@@ -1,11 +1,12 @@
-function Home() {
+import HistorySection from "../../components/History/HistorySectionHome";
+import receipts from "../../dummydata/receipt.json"
+
+const Home = () => {
   return (
-    <>
-      <div>
-        <h1>Hi, I'm the home</h1>
-      </div>
-    </>
+    <div className="h-full w-full flex flex-col">
+      <HistorySection receipts={receipts} />
+    </div>
   );
-}
+};
 
 export default Home;

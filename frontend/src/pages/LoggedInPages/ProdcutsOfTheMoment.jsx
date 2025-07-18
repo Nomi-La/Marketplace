@@ -1,10 +1,11 @@
+import ProductRankingSection from '../../components/Product/ProductRankingSection';
+import products from '../../dummydata/products.json';
+
 function ProductsOfTheMoment() {
   return (
-    <>
-      <div>
-        <h1>Hi, I'm the ProductsOfTheMoment</h1>
-      </div>
-    </>
+    <div className="w-full h-full flex flex-col">
+      <ProductRankingSection products={products} />
+    </div>
   );
 }
 
