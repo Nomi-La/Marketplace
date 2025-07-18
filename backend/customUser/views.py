@@ -1,16 +1,19 @@
 # from django.shortcuts import render
 
-from rest_framework.generics import ListAPIView, RetrieveUpdateDestroyAPIView
-from rest_framework.permissions import IsAuthenticated, IsAdminUser
+from rest_framework.generics import ListAPIView, RetrieveUpdateDestroyAPIView, CreateAPIView
+from rest_framework.permissions import IsAuthenticated, IsAdminUser, AllowAny
 
 from customUser.models import CustomUser
-from customUser.permissions import IsOwnerOrAdmin
-from customUser.serializer import CustomUserSerializer
+from customUser.permissions import IsOwnerOrAdmin, IsNotAuthenticated
+from customUser.serializer import CustomUserSerializer, CustomUser2Serializer
 from utils.fitler_mixin import FilterMixin
 
 
 # Create your views here.
-
+class CreateUserView(CreateAPIView):
+    queryset = CustomUser.objects.all()
+    serializer_class = CustomUser2Serializer
+    permission_classes = [IsNotAuthenticated]
 
 class UserListView(FilterMixin, ListAPIView):
     queryset = CustomUser.objects.all()
