@@ -1,6 +1,6 @@
 from rest_framework.decorators import api_view, permission_classes, parser_classes
 from rest_framework.parsers import MultiPartParser, FormParser
-from rest_framework.permissions import IsAuthenticated, AllowAny
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from drf_yasg.utils import swagger_auto_schema
 from django.conf import settings
@@ -14,7 +14,7 @@ from .serializers import ReceiptRequestSerializer, ReceiptResponseSerializer
 
 client = OpenAI(api_key=settings.OPENAI_API_KEY)
 
-prompt = f"""
+prompt = """
 You are a receipt parser. Analyze the receipt image and extract structured data in the following format. Return valid JSON.
 
 Always return valid JSON in this format:
@@ -79,7 +79,7 @@ def clean_openai_json(text):
     consumes=["multipart/form-data"]
 )
 @api_view(['POST'])
-@permission_classes([AllowAny])
+@permission_classes([IsAuthenticated])
 @parser_classes([MultiPartParser, FormParser])
 def analyze_receipt(request):
     serializer = ReceiptRequestSerializer(data=request.data)
