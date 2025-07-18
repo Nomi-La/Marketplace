@@ -44,6 +44,9 @@ urlpatterns = [
 
     # auth
     path('backend/api/auth/', include('authentication.urls')),
+
+    # ai
+    path('backend/api/ai/', include('ai.urls'))
 ]
 
 if settings.DEBUG:
