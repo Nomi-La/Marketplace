@@ -1,8 +1,12 @@
 const HistorySection = ({ receipts }) => {
+  const latestReceipts = [...receipts]
+  .sort((a, b) => new Date(b.date) - new Date(a.date))
+  .slice(0, 3);
+  
   return (
       <ul className="list bg-base-100 rounded-box shadow-md">
         <li className="p-4 pb-2 text-left opacity-60 tracking-wide">History</li>
-        {receipts.map((receipt) => (
+        {latestReceipts.map((receipt) => (
           <li className="list-row" key={receipt.receipt_id}>
             <div className="text-left">
               <div>{receipt.receipt_id}</div>
