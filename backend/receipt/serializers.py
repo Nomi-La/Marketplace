@@ -1,5 +1,4 @@
 from rest_framework import serializers
-
 from receipt.models import Receipt, ReceiptProduct
 
 

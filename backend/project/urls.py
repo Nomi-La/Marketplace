@@ -45,9 +45,10 @@ urlpatterns = [
     # auth
     path('backend/api/auth/', include('authentication.urls')),
     path('backend/api/receipts/', include('receipt.urls')),
-
+    path('backend/api/products/', include('product.urls')),
     # ai
-    path('backend/api/ai/', include('ai.urls'))
+    path('backend/api/ai/', include('ai.urls')),
+
 ]
 
 if settings.DEBUG:

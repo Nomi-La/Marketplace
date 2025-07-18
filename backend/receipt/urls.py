@@ -6,6 +6,6 @@ from receipt.views import ReceiptListOrCreateView, ReceiptGetUpdateDeleteView, R
 urlpatterns = [
     path('', ReceiptListOrCreateView.as_view()),
     path('<int:pk>/', ReceiptGetUpdateDeleteView.as_view()),
-    path('products/', ReceiptProductListOrCreateView.as_view()),
-    path('products/<int:pk>/', ReceiptProductGetUpdateDeleteView.as_view()),
+    path('receipt-products/', ReceiptProductListOrCreateView.as_view()),
+    path('receipt-products/<int:pk>/', ReceiptProductGetUpdateDeleteView.as_view()),
 ]
