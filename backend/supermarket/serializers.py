@@ -6,6 +6,7 @@ from supermarket.models import RetailChain, Supermarket
 class RetailChainSerializer(serializers.ModelSerializer):
     supermarkets = serializers.SerializerMethodField()
     products_count = serializers.SerializerMethodField()
+
     class Meta:
         model = RetailChain
         fields = ['id', 'name', 'supermarkets', 'products_count']
@@ -16,9 +17,11 @@ class RetailChainSerializer(serializers.ModelSerializer):
     def get_products_count(self, obj):
         return obj.products.all().count()
 
-class SupermarketSerializer(serializers.ModelSerializer):
+
+class SupermarketDefaultSerializer(serializers.ModelSerializer):
     retail_chain = serializers.CharField(source='retail_chain.name')
     receipts = serializers.SerializerMethodField()
+
     class Meta:
         model = Supermarket
         fields = ['id', 'name', 'receipts', 'retail_chain', ]

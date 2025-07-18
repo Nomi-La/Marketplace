@@ -5,7 +5,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
     dependencies = [
@@ -23,7 +22,8 @@ class Migration(migrations.Migration):
                 ('city', models.CharField(max_length=100)),
                 ('lat', models.CharField(blank=True, max_length=100)),
                 ('lng', models.CharField(blank=True, max_length=100)),
-                ('supermarket', models.OneToOneField(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, related_name='address', to='supermarket.supermarket')),
+                ('supermarket', models.OneToOneField(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE,
+                                                     related_name='address', to='supermarket.supermarket')),
             ],
         ),
     ]

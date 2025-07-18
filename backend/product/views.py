@@ -11,8 +11,8 @@ class ProductListOrCreateView(ListCreateAPIView):
     serializer_class = ProductDefaultSerializer
     permission_classes = [AllowAny]
 
+
 class ProductGetPatchDeleteView(RetrieveUpdateDestroyAPIView):
     queryset = Product.objects.all()
     serializer_class = ProductDefaultSerializer
     permission_classes = [OnlyAdminDelete, IsAuthenticated]
-

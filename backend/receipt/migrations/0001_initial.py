@@ -6,7 +6,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
     dependencies = [
@@ -24,8 +23,10 @@ class Migration(migrations.Migration):
                 ('upload_date', models.DateTimeField(auto_now_add=True)),
                 ('receipt_date', models.CharField(max_length=100)),
                 ('total', models.DecimalField(decimal_places=2, max_digits=10)),
-                ('supermarket', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='receipts', to='supermarket.supermarket')),
-                ('user', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='receipts', to=settings.AUTH_USER_MODEL)),
+                ('supermarket', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='receipts',
+                                                  to='supermarket.supermarket')),
+                ('user', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='receipts',
+                                           to=settings.AUTH_USER_MODEL)),
             ],
         ),
         migrations.CreateModel(
@@ -36,8 +37,12 @@ class Migration(migrations.Migration):
                 ('price', models.DecimalField(decimal_places=2, max_digits=10)),
                 ('discount', models.DecimalField(blank=True, decimal_places=2, default=0, max_digits=5, null=True)),
                 ('total_price', models.DecimalField(decimal_places=2, max_digits=10)),
-                ('product', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='receipt_products', to='product.product')),
-                ('receipt', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='receipt_products', to='receipt.receipt')),
+                ('product',
+                 models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='receipt_products',
+                                   to='product.product')),
+                ('receipt',
+                 models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='receipt_products',
+                                   to='receipt.receipt')),
             ],
             options={
                 'unique_together': {('receipt', 'product')},

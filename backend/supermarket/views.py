@@ -1,7 +1,30 @@
-from rest_framework.generics import ListCreateAPIView
+from rest_framework.generics import ListCreateAPIView, RetrieveUpdateDestroyAPIView
+from rest_framework.permissions import IsAuthenticated
 
-from supermarket.models import RetailChain
+from supermarket.models import RetailChain, Supermarket
+from supermarket.permissions import IsAdminOrReadOnly
+from supermarket.serializers import RetailChainSerializer, SupermarketDefaultSerializer
 
 
 class RetailChainGetOrCreateView(ListCreateAPIView):
     queryset = RetailChain.objects.all()
+    serializer_class = RetailChainSerializer
+    permission_classes = [IsAdminOrReadOnly]
+
+
+class RetailChainGetPatchDeleteView(RetrieveUpdateDestroyAPIView):
+    queryset = RetailChain.objects.all()
+    serializer_class = RetailChainSerializer
+    permission_classes = [IsAdminOrReadOnly]
+
+
+class SupermarketGetOrCreateView(ListCreateAPIView):
+    queryset = Supermarket.objects.all()
+    serializer_class = SupermarketDefaultSerializer
+    permission_classes = [IsAuthenticated]
+
+
+class SupermarketGetPatchDeleteView(RetrieveUpdateDestroyAPIView):
+    queryset = Supermarket.objects.all()
+    serializer_class = SupermarketDefaultSerializer
+    permission_classes = [IsAuthenticated]
