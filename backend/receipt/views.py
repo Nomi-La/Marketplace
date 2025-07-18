@@ -1,7 +1,8 @@
 from rest_framework.generics import ListCreateAPIView, RetrieveUpdateDestroyAPIView
 from rest_framework.permissions import IsAuthenticated
-from customUser.permissions import IsOwnerOrAdmin
+
 from receipt.models import Receipt, ReceiptProduct
+from receipt.permissions import IsAdminOwnerOrReadOnlyReceipt, IsAdminOwnerReadOnlyReceiptProduct
 from receipt.serializers import ReceiptSerializer, ReceiptProductSerializer
 
 
@@ -17,7 +18,7 @@ class ReceiptListOrCreateView(ListCreateAPIView):
 class ReceiptGetUpdateDeleteView(RetrieveUpdateDestroyAPIView):
     queryset = Receipt.objects.all()
     serializer_class = ReceiptSerializer
-    permission_classes = [IsOwnerOrAdmin]  # including read only
+    permission_classes = [IsAdminOwnerOrReadOnlyReceipt]  # including read only
 
 
 class ReceiptProductListOrCreateView(ListCreateAPIView):
@@ -29,4 +30,4 @@ class ReceiptProductListOrCreateView(ListCreateAPIView):
 class ReceiptProductGetUpdateDeleteView(RetrieveUpdateDestroyAPIView):
     queryset = ReceiptProduct.objects.all()
     serializer_class = ReceiptProductSerializer
-    permission_classes = [IsOwnerOrAdmin]  # or read only
+    permission_classes = [IsAdminOwnerReadOnlyReceiptProduct]  # or read only

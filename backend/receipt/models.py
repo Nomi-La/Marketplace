@@ -123,10 +123,9 @@ class ReceiptProduct(models.Model):
             else:
                 product_i.highest_price = unit_price
 
-
             product_i.save()
 
         super().save(*args, **kwargs)
 
     def __str__(self):
-        return f"{self.product.name} on {self.receipt.receipt_date} - Receipt #{self.receipt.id} - {self.receipt.user.username}"
+        return f"{self.id}. {self.product.name} on {self.receipt.receipt_date} - Receipt #{self.receipt.id} - {self.receipt.user.username}"
