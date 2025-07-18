@@ -19,6 +19,9 @@ import ProductsOfTheMoment from "../pages/LoggedInPages/ProdcutsOfTheMoment.jsx"
 import SingleProductPage from "../pages/LoggedInPages/ProductSinglePage.jsx";
 import ReceiptsHistory from "../pages/LoggedInPages/ReceiptsHistory.jsx";
 import SingleReceiptPage from "../pages/LoggedInPages/ReceiptSinglePage.jsx";
+import SignIn from "../pages/RegistrationPages/SignIn.jsx";
+import SignUp from "../pages/RegistrationPages/SignUp.jsx";
+import ForgPass from "../pages/RegistrationPages/ForgetPassword.jsx";
 
 const PageRoutes = () => {
   return (
@@ -41,6 +44,10 @@ const PageRoutes = () => {
         </Route>
 
         <Route path="/auth" element={<AuthLayout />}></Route>
+        <Route path="/signin" element={<SignIn />}></Route>
+        <Route path="/signup" element={<SignUp />}></Route>
+        <Route path="/forgpass" element={<ForgPass />}></Route>
+
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
