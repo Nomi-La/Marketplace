@@ -1,4 +1,5 @@
 from django.db import models
+
 from product.models import Product
 from project import settings
 from supermarket.models import Supermarket
@@ -30,8 +31,10 @@ class Receipt(models.Model):
 
     def __str__(self):
         return f"Receipt #{self.id} - {self.user.username}"
+
     def save(self, *args, **kwargs):
-        similar_receipts =Receipt.objects.filter(user=self.user, supermarket=self.supermarket, receipt_date=self.receipt_date, total=self.total)
+        similar_receipts = Receipt.objects.filter(user=self.user, supermarket=self.supermarket,
+                                                  receipt_date=self.receipt_date, total=self.total)
 
         if similar_receipts.exists():
             raise ValueError("The receipt already exists!")
@@ -67,6 +70,7 @@ class ReceiptProduct(models.Model):
         Override the default save method to automatically calculate total_price
         based on amount, price, and discount before saving the object to the database.
         """
+
         # check if this is a decimal number:
         def is_decimal_number(s):
             try:
@@ -86,8 +90,8 @@ class ReceiptProduct(models.Model):
 
         # the migros calculation
         if self.receipt.supermarket.retail_chain.name == 'Migros':
-            unit_price = ((self.price * self.amount) - self.discount)/self.amount
-        #coop
+            unit_price = ((self.price * self.amount) - self.discount) / self.amount
+        # coop
         elif self.receipt.supermarket.retail_chain.name == 'Coop':
 
             if is_decimal_number(self.amount):

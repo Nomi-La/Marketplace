@@ -4,7 +4,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('receipt', '0004_alter_receiptproduct_total_price'),
     ]
