@@ -5,6 +5,7 @@ from address.models import Address
 
 class AddressSerializer(serializers.ModelSerializer):
     address_of = serializers.SerializerMethodField()
+
     class Meta:
         model = Address
         fields = ['id', 'address_of', 'street', 'house_number', 'zip_code', 'city', 'lat', 'lng']

@@ -10,6 +10,7 @@ class AddressGetCreateView(ListCreateAPIView):
     serializer_class = AddressSerializer
     permission_classes = [IsAuthenticated]
 
+
 class AddressGetPatchDeleteView(RetrieveUpdateDestroyAPIView):
     queryset = Address.objects.all()
     serializer_class = AddressSerializer
