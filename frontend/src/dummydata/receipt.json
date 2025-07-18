@@ -1,140 +1,518 @@
 [
-    {
-      "store": {
-        "name": "WholeMart Zürich",
-        "address": "Bahnhofstrasse 10, 8001 Zürich",
-        "store_id": "WM-001",
-        "cashier": "Elena F."
-      },
-      "receipt_id": "RCP-20250717-001",
-      "date": "2025-07-17T10:32:00+02:00",
-      "items": [
-        {
-          "name": "Organic Whole Milk 1L",
-          "category": "Dairy",
-          "brand": "BioFarm",
-          "quantity": 2,
-          "unit_price": 1.80,
-          "total_price": 3.60,
-          "vat": 2.5
-        },
-        {
-          "name": "Free-Range Eggs (6-pack)",
-          "category": "Eggs",
-          "brand": "NatureLine",
-          "quantity": 1,
-          "unit_price": 3.50,
-          "total_price": 3.50,
-          "vat": 2.5
-        },
-        {
-          "name": "Toilet Paper (12 rolls)",
-          "category": "Household",
-          "brand": "CleanSoft",
-          "quantity": 1,
-          "unit_price": 4.20,
-          "total_price": 4.20,
-          "vat": 7.7
-        }
-      ],
-      "payment": {
-        "method": "Credit Card",
-        "currency": "CHF",
-        "total_ht": 10.90,
-        "total_vat": 0.57,
-        "total_ttc": 11.47
-      }
+  {
+    "store": {
+      "name": "WholeMart Zürich",
+      "address": "Bahnhofstrasse 10, 8001 Zürich",
+      "store_id": "WM-001",
+      "cashier": "Elena F."
     },
-    {
-      "store": {
-        "name": "Coop Lausanne",
-        "address": "Rue Centrale 5, 1003 Lausanne",
-        "store_id": "COOP-231",
-        "cashier": "Julien M."
+    "receipt_id": "RCP-20250717-001",
+    "date": "2025-07-17T10:32:00+02:00",
+    "uploaded_at": "2025-07-17T12:10:00+02:00",
+    "items": [
+      {
+        "name": "Organic Whole Milk 1L",
+        "category": "Dairy",
+        "brand": "BioFarm",
+        "quantity": 2,
+        "unit_price": 1.8,
+        "total_price": 3.6,
+        "vat": 2.5
       },
-      "receipt_id": "RCP-20250716-002",
-      "date": "2025-07-16T18:10:00+02:00",
-      "items": [
-        {
-          "name": "Spaghetti Pasta 500g",
-          "category": "Grocery",
-          "brand": "Barilla",
-          "quantity": 1,
-          "unit_price": 2.10,
-          "total_price": 2.10,
-          "vat": 2.5
-        },
-        {
-          "name": "Tomato Sauce 350g",
-          "category": "Canned Goods",
-          "brand": "Mutti",
-          "quantity": 1,
-          "unit_price": 2.90,
-          "total_price": 2.90,
-          "vat": 2.5
-        },
-        {
-          "name": "Mozzarella Cheese 125g",
-          "category": "Dairy",
-          "brand": "Galbani",
-          "quantity": 2,
-          "unit_price": 1.75,
-          "total_price": 3.50,
-          "vat": 2.5
-        }
-      ],
-      "payment": {
-        "method": "Cash",
-        "currency": "CHF",
-        "total_ht": 8.50,
-        "total_vat": 0.21,
-        "total_ttc": 8.71
+      {
+        "name": "Free-Range Eggs (6-pack)",
+        "category": "Eggs",
+        "brand": "NatureLine",
+        "quantity": 1,
+        "unit_price": 3.5,
+        "total_price": 3.5,
+        "vat": 2.5
+      },
+      {
+        "name": "Toilet Paper (12 rolls)",
+        "category": "Household",
+        "brand": "CleanSoft",
+        "quantity": 1,
+        "unit_price": 4.2,
+        "total_price": 4.2,
+        "vat": 7.7
       }
+    ],
+    "payment": {
+      "method": "Credit Card",
+      "currency": "CHF",
+      "total_ht": 10.9,
+      "total_vat": 0.57,
+      "total_ttc": 11.47
     },
-    {
-      "store": {
-        "name": "Migros Genève Balexert",
-        "address": "Avenue Louis-Casaï 27, 1211 Genève",
-        "store_id": "MG-327",
-        "cashier": "Léa D."
+    "image_url": "/receipts/01.png"
+  },
+  {
+    "store": {
+      "name": "Coop Lausanne",
+      "address": "Rue Centrale 5, 1003 Lausanne",
+      "store_id": "COOP-231",
+      "cashier": "Julien M."
+    },
+    "receipt_id": "RCP-20250716-002",
+    "date": "2025-07-16T18:10:00+02:00",
+    "uploaded_at": "2025-07-16T19:00:00+02:00",
+    "items": [
+      {
+        "name": "Spaghetti Pasta 500g",
+        "category": "Grocery",
+        "brand": "Barilla",
+        "quantity": 1,
+        "unit_price": 2.1,
+        "total_price": 2.1,
+        "vat": 2.5
       },
-      "receipt_id": "RCP-20250715-003",
-      "date": "2025-07-15T14:55:00+02:00",
-      "items": [
-        {
-          "name": "Shampoo Repair & Shine 250ml",
-          "category": "Personal Care",
-          "brand": "Garnier",
-          "quantity": 1,
-          "unit_price": 4.80,
-          "total_price": 4.80,
-          "vat": 7.7
-        },
-        {
-          "name": "Toothpaste Fresh Mint 75ml",
-          "category": "Personal Care",
-          "brand": "Colgate",
-          "quantity": 1,
-          "unit_price": 2.50,
-          "total_price": 2.50,
-          "vat": 7.7
-        },
-        {
-          "name": "Still Water 1.5L",
-          "category": "Beverage",
-          "brand": "Valser",
-          "quantity": 3,
-          "unit_price": 0.75,
-          "total_price": 2.25,
-          "vat": 2.5
-        }
-      ],
-      "payment": {
-        "method": "Twint",
-        "currency": "CHF",
-        "total_ht": 9.55,
-        "total_vat": 0.50,
-        "total_ttc": 10.05
+      {
+        "name": "Tomato Sauce 350g",
+        "category": "Canned Goods",
+        "brand": "Mutti",
+        "quantity": 2,
+        "unit_price": 2.9,
+        "total_price": 5.8,
+        "vat": 2.5
+      },
+      {
+        "name": "Mozzarella Cheese 125g",
+        "category": "Dairy",
+        "brand": "Galbani",
+        "quantity": 2,
+        "unit_price": 1.75,
+        "total_price": 3.5,
+        "vat": 2.5
+      },
+      {
+        "name": "Sparkling Water 1.5L",
+        "category": "Beverage",
+        "brand": "Valser",
+        "quantity": 1,
+        "unit_price": 0.75,
+        "total_price": 0.75,
+        "vat": 2.5
       }
-    }
-  ]
+    ],
+    "payment": {
+      "method": "Cash",
+      "currency": "CHF",
+      "total_ht": 11.95,
+      "total_vat": 0.3,
+      "total_ttc": 12.25
+    },
+    "image_url": "/receipts/02.png"
+  },
+  {
+    "store": {
+      "name": "Denner Genève",
+      "address": "Rue de Carouge 23, 1205 Genève",
+      "store_id": "DEN-042",
+      "cashier": "Claire B."
+    },
+    "receipt_id": "RCP-20250715-003",
+    "date": "2025-07-15T14:55:00+02:00",
+    "uploaded_at": "2025-07-15T15:30:00+02:00",
+    "items": [
+      {
+        "name": "Shampoo 250ml",
+        "category": "Personal Care",
+        "brand": "Garnier",
+        "quantity": 1,
+        "unit_price": 4.8,
+        "total_price": 4.8,
+        "vat": 7.7
+      },
+      {
+        "name": "Toothpaste 75ml",
+        "category": "Personal Care",
+        "brand": "Colgate",
+        "quantity": 1,
+        "unit_price": 2.5,
+        "total_price": 2.5,
+        "vat": 7.7
+      },
+      {
+        "name": "Still Water 1.5L",
+        "category": "Beverage",
+        "brand": "Valser",
+        "quantity": 2,
+        "unit_price": 0.75,
+        "total_price": 1.5,
+        "vat": 2.5
+      },
+      {
+        "name": "Hand Soap",
+        "category": "Personal Care",
+        "brand": "Palmolive",
+        "quantity": 1,
+        "unit_price": 1.8,
+        "total_price": 1.8,
+        "vat": 7.7
+      }
+    ],
+    "payment": {
+      "method": "Twint",
+      "currency": "CHF",
+      "total_ht": 10.1,
+      "total_vat": 0.35,
+      "total_ttc": 10.45
+    },
+    "image_url": "/receipts/03.png"
+  },
+  {
+    "store": {
+      "name": "Migros Bern",
+      "address": "Marktgasse 46, 3011 Bern",
+      "store_id": "MGR-104",
+      "cashier": "Nicolas M."
+    },
+    "receipt_id": "RCP-20250714-004",
+    "date": "2025-07-14T16:20:00+02:00",
+    "uploaded_at": "2025-07-14T17:00:00+02:00",
+    "items": [
+      {
+        "name": "Bananas (1kg)",
+        "category": "Fruit",
+        "brand": "Migros",
+        "quantity": 1,
+        "unit_price": 2.2,
+        "total_price": 2.2,
+        "vat": 2.5
+      },
+      {
+        "name": "Greek Yogurt 4x125g",
+        "category": "Dairy",
+        "brand": "M-Classic",
+        "quantity": 1,
+        "unit_price": 3.6,
+        "total_price": 3.6,
+        "vat": 2.5
+      },
+      {
+        "name": "Muesli 500g",
+        "category": "Cereal",
+        "brand": "Migros Bio",
+        "quantity": 1,
+        "unit_price": 4.9,
+        "total_price": 4.9,
+        "vat": 2.5
+      }
+    ],
+    "payment": {
+      "method": "Cash",
+      "currency": "CHF",
+      "total_ht": 10.7,
+      "total_vat": 0.27,
+      "total_ttc": 10.97
+    },
+    "image_url": "/receipts/04.png"
+  },
+  {
+    "store": {
+      "name": "Lidl Basel",
+      "address": "St. Jakobs-Strasse 200, 4052 Basel",
+      "store_id": "LIDL-021",
+      "cashier": "Fatima A."
+    },
+    "receipt_id": "RCP-20250713-005",
+    "date": "2025-07-13T11:40:00+02:00",
+    "uploaded_at": "2025-07-13T12:00:00+02:00",
+    "items": [
+      {
+        "name": "Orange Juice 1L",
+        "category": "Beverage",
+        "brand": "Solevita",
+        "quantity": 2,
+        "unit_price": 1.9,
+        "total_price": 3.8,
+        "vat": 2.5
+      },
+      {
+        "name": "Whole Wheat Bread",
+        "category": "Bakery",
+        "brand": "Lidl Fresh",
+        "quantity": 1,
+        "unit_price": 2.2,
+        "total_price": 2.2,
+        "vat": 2.5
+      },
+      {
+        "name": "Butter 250g",
+        "category": "Dairy",
+        "brand": "Milbona",
+        "quantity": 1,
+        "unit_price": 2.5,
+        "total_price": 2.5,
+        "vat": 2.5
+      },
+      {
+        "name": "Strawberry Jam",
+        "category": "Grocery",
+        "brand": "Maribel",
+        "quantity": 1,
+        "unit_price": 2.8,
+        "total_price": 2.8,
+        "vat": 2.5
+      }
+    ],
+    "payment": {
+      "method": "Credit Card",
+      "currency": "CHF",
+      "total_ht": 11.9,
+      "total_vat": 0.3,
+      "total_ttc": 12.2
+    },
+    "image_url": "/receipts/05.png"
+  },
+  {
+    "store": {
+      "name": "Aldi Suisse Lausanne",
+      "address": "Avenue de Morges 60, 1004 Lausanne",
+      "store_id": "ALDI-010",
+      "cashier": "Giulia T."
+    },
+    "receipt_id": "RCP-20250712-006",
+    "date": "2025-07-12T09:10:00+02:00",
+    "uploaded_at": "2025-07-12T09:25:00+02:00",
+    "items": [
+      {
+        "name": "Rice 1kg",
+        "category": "Grocery",
+        "brand": "Golden Sun",
+        "quantity": 1,
+        "unit_price": 2.1,
+        "total_price": 2.1,
+        "vat": 2.5
+      },
+      {
+        "name": "Chicken Breast 400g",
+        "category": "Meat",
+        "brand": "Farm Fresh",
+        "quantity": 1,
+        "unit_price": 5.6,
+        "total_price": 5.6,
+        "vat": 2.5
+      },
+      {
+        "name": "Carrots 1kg",
+        "category": "Vegetables",
+        "brand": "Aldi Local",
+        "quantity": 1,
+        "unit_price": 1.5,
+        "total_price": 1.5,
+        "vat": 2.5
+      },
+      {
+        "name": "Olive Oil 500ml",
+        "category": "Grocery",
+        "brand": "Casa d'Oro",
+        "quantity": 1,
+        "unit_price": 4.3,
+        "total_price": 4.3,
+        "vat": 2.5
+      }
+    ],
+    "payment": {
+      "method": "Twint",
+      "currency": "CHF",
+      "total_ht": 13.5,
+      "total_vat": 0.35,
+      "total_ttc": 13.85
+    },
+    "image_url": "/receipts/06.png"
+  },
+  {
+    "store": {
+      "name": "Migros Genève Balexert",
+      "address": "Avenue Louis-Casaï 27, 1211 Genève",
+      "store_id": "MGR-327",
+      "cashier": "Léa D."
+    },
+    "receipt_id": "RCP-20250711-007",
+    "date": "2025-07-11T13:20:00+02:00",
+    "uploaded_at": "2025-07-11T13:55:00+02:00",
+    "items": [
+      {
+        "name": "Lettuce",
+        "category": "Vegetables",
+        "brand": "Migros Bio",
+        "quantity": 1,
+        "unit_price": 2.0,
+        "total_price": 2.0,
+        "vat": 2.5
+      },
+      {
+        "name": "Mozzarella 125g",
+        "category": "Dairy",
+        "brand": "Galbani",
+        "quantity": 2,
+        "unit_price": 1.7,
+        "total_price": 3.4,
+        "vat": 2.5
+      },
+      {
+        "name": "Tuna in Olive Oil",
+        "category": "Canned Goods",
+        "brand": "Rio Mare",
+        "quantity": 1,
+        "unit_price": 3.5,
+        "total_price": 3.5,
+        "vat": 2.5
+      }
+    ],
+    "payment": {
+      "method": "Credit Card",
+      "currency": "CHF",
+      "total_ht": 8.4,
+      "total_vat": 0.22,
+      "total_ttc": 8.62
+    },
+    "image_url": "/receipts/07.png"
+  },
+  {
+    "store": {
+      "name": "Denner Lausanne",
+      "address": "Place Chauderon 6, 1003 Lausanne",
+      "store_id": "DEN-231",
+      "cashier": "Marcel Z."
+    },
+    "receipt_id": "RCP-20250710-008",
+    "date": "2025-07-10T15:05:00+02:00",
+    "uploaded_at": "2025-07-10T15:30:00+02:00",
+    "items": [
+      {
+        "name": "Chips Paprika",
+        "category": "Snacks",
+        "brand": "Denner Selection",
+        "quantity": 1,
+        "unit_price": 2.3,
+        "total_price": 2.3,
+        "vat": 2.5
+      },
+      {
+        "name": "Salsa Dip",
+        "category": "Snacks",
+        "brand": "MexiFresh",
+        "quantity": 1,
+        "unit_price": 2.1,
+        "total_price": 2.1,
+        "vat": 2.5
+      },
+      {
+        "name": "Beer Lager 500ml",
+        "category": "Beverage",
+        "brand": "Feldschlösschen",
+        "quantity": 2,
+        "unit_price": 1.6,
+        "total_price": 3.2,
+        "vat": 2.5
+      }
+    ],
+    "payment": {
+      "method": "Cash",
+      "currency": "CHF",
+      "total_ht": 7.2,
+      "total_vat": 0.18,
+      "total_ttc": 7.38
+    },
+    "image_url": "/receipts/08.png"
+  },
+  {
+    "store": {
+      "name": "Manor Geneva",
+      "address": "Rue de Cornavin 6, 1201 Genève",
+      "store_id": "MANOR-901",
+      "cashier": "Tom W."
+    },
+    "receipt_id": "RCP-20250709-009",
+    "date": "2025-07-09T17:30:00+02:00",
+    "uploaded_at": "2025-07-09T18:00:00+02:00",
+    "items": [
+      {
+        "name": "Ice Cream 500ml",
+        "category": "Frozen",
+        "brand": "Ben & Jerry's",
+        "quantity": 1,
+        "unit_price": 6.5,
+        "total_price": 6.5,
+        "vat": 2.5
+      },
+      {
+        "name": "Chocolate Cookies",
+        "category": "Snacks",
+        "brand": "Oreo",
+        "quantity": 2,
+        "unit_price": 2.2,
+        "total_price": 4.4,
+        "vat": 2.5
+      },
+      {
+        "name": "Whipped Cream",
+        "category": "Dairy",
+        "brand": "Emmi",
+        "quantity": 1,
+        "unit_price": 2.5,
+        "total_price": 2.5,
+        "vat": 2.5
+      }
+    ],
+    "payment": {
+      "method": "Credit Card",
+      "currency": "CHF",
+      "total_ht": 13.1,
+      "total_vat": 0.33,
+      "total_ttc": 13.43
+    },
+    "image_url": "/receipts/09.png"
+  },
+  {
+    "store": {
+      "name": "WholeMart Geneva",
+      "address": "Place du Bourg-de-Four 1, 1204 Genève",
+      "store_id": "WM-GVA",
+      "cashier": "Elise R."
+    },
+    "receipt_id": "RCP-20250708-010",
+    "date": "2025-07-08T10:00:00+02:00",
+    "uploaded_at": "2025-07-08T10:25:00+02:00",
+    "items": [
+      {
+        "name": "Toothpaste Mint 75ml",
+        "category": "Personal Care",
+        "brand": "Elmex",
+        "quantity": 1,
+        "unit_price": 3.2,
+        "total_price": 3.2,
+        "vat": 7.7
+      },
+      {
+        "name": "Shampoo Repair 250ml",
+        "category": "Personal Care",
+        "brand": "L'Oréal",
+        "quantity": 1,
+        "unit_price": 5.5,
+        "total_price": 5.5,
+        "vat": 7.7
+      },
+      {
+        "name": "Deodorant Spray",
+        "category": "Personal Care",
+        "brand": "Nivea",
+        "quantity": 1,
+        "unit_price": 4.8,
+        "total_price": 4.8,
+        "vat": 7.7
+      }
+    ],
+    "payment": {
+      "method": "Twint",
+      "currency": "CHF",
+      "total_ht": 12.9,
+      "total_vat": 0.52,
+      "total_ttc": 13.42
+    },
+    "image_url": "/receipts/10.png"
+  }
+]
