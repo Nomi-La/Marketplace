@@ -1,7 +1,7 @@
 # from django.shortcuts import render
 
 from rest_framework.generics import ListAPIView, RetrieveUpdateDestroyAPIView, CreateAPIView
-from rest_framework.permissions import IsAuthenticated, IsAdminUser, AllowAny
+from rest_framework.permissions import IsAuthenticated, IsAdminUser
 
 from customUser.models import CustomUser
 from customUser.permissions import IsOwnerOrAdmin, IsNotAuthenticated
@@ -14,6 +14,7 @@ class CreateUserView(CreateAPIView):
     queryset = CustomUser.objects.all()
     serializer_class = CustomUser2Serializer
     permission_classes = [IsNotAuthenticated]
+
 
 class UserListView(FilterMixin, ListAPIView):
     queryset = CustomUser.objects.all()

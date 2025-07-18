@@ -6,6 +6,7 @@ from .models import CustomUser
 class CustomUserSerializer(serializers.ModelSerializer):
     receipts = serializers.SerializerMethodField()
     address = serializers.SerializerMethodField()
+
     class Meta:
         model = CustomUser
         fields = [
@@ -21,8 +22,8 @@ class CustomUserSerializer(serializers.ModelSerializer):
             return f'{address.street} {address.house_number}, {address.zip_code}, {address.city}'
         return None
 
-class CustomUser2Serializer(serializers.ModelSerializer):
 
+class CustomUser2Serializer(serializers.ModelSerializer):
     class Meta:
         model = CustomUser
         fields = [
@@ -32,4 +33,3 @@ class CustomUser2Serializer(serializers.ModelSerializer):
             'password': {'write_only': True},
             'email': {'write_only': True}
         }
-
