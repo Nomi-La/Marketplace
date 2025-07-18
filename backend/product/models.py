@@ -8,5 +8,7 @@ class Product(models.Model):
     lowest_price = models.DecimalField(max_digits=10, decimal_places=2)
     highest_price = models.DecimalField(max_digits=10, decimal_places=2)
 
+    # number of comparison -each receipt count as 1.
+
     def __str__(self):
         return self.name.title()

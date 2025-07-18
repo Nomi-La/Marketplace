@@ -1,0 +1,105 @@
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import userIcon from '../../assets/icons/user.png';
+import lockIcon from '../../assets/icons/lock.png';
+import eyeIcon from '../../assets/icons/eye.png';
+import eyeSlashIcon from '../../assets/icons/eye-slash.png';
+import googleIcon from '../../assets/icons/google.png';
+import facebookIcon from '../../assets/icons/facebook.png';
+import signInImage from '../../assets/images/SignIn.png';
+
+const SignIn = () => {
+  const navigate = useNavigate();
+  const [showPassword, setShowPassword] = useState(false);
+
+  const handleLogin = (e) => {
+    e.preventDefault();
+    navigate('/home');
+  };
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-[#d3dce6] p-4">
+      <div className="w-full max-w-sm bg-white rounded-2xl shadow-xl p-6">
+        <div className="flex justify-center mb-4">
+          <img src={signInImage} alt="Sign In" className="h-40" />
+        </div>
+
+        <h2 className="text-2xl font-bold text-center text-gray-800 mb-1">Sign In</h2>
+        <p className="text-center text-sm text-gray-500 mb-6">
+          Enter your username and password to continue
+        </p>
+
+        <form onSubmit={handleLogin} className="space-y-4">
+          <div className="relative">
+            <img src={userIcon} alt="user" className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              placeholder="Username"
+              required
+              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-400"
+            />
+          </div>
+
+          <div className="relative">
+            <img src={lockIcon} alt="lock" className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type={showPassword ? 'text' : 'password'}
+              placeholder="Password"
+              required
+              className="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-400"
+            />
+            <img
+              src={showPassword ? eyeSlashIcon : eyeIcon}
+              alt="toggle"
+              className="w-5 h-5 absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer"
+              onClick={() => setShowPassword(!showPassword)}
+            />
+          </div>
+
+          <div
+            className="text-right text-sm text-blue-600 cursor-pointer"
+            onClick={() => navigate('/forgpass')}
+          >
+            Forgot password?
+          </div>
+
+          <button
+            type="submit"
+            className="w-full bg-gradient-to-r from-blue-600 to-indigo-800 text-white py-2 rounded-full font-semibold shadow-md"
+          >
+            Login
+          </button>
+        </form>
+
+        <div className="flex items-center my-4">
+          <hr className="flex-grow border-gray-300" />
+          <span className="mx-2 text-sm text-gray-400">or continue with</span>
+          <hr className="flex-grow border-gray-300" />
+        </div>
+
+        <div className="flex justify-between gap-4 mb-4">
+          <button className="flex items-center justify-center gap-2 w-full border border-gray-200 py-2 rounded-full shadow-sm hover:bg-gray-50">
+            <img src={googleIcon} alt="google" className="w-5 h-5" />
+            <span className="text-sm font-medium">Google</span>
+          </button>
+          <button className="flex items-center justify-center gap-2 w-full border border-gray-200 py-2 rounded-full shadow-sm hover:bg-gray-50">
+            <img src={facebookIcon} alt="facebook" className="w-5 h-5" />
+            <span className="text-sm font-medium">Facebook</span>
+          </button>
+        </div>
+
+        <p className="text-center text-sm text-gray-500">
+          Haven’t any account?{' '}
+          <span
+            className="text-blue-600 font-medium cursor-pointer"
+            onClick={() => navigate('/signup')}
+          >
+            Sign up
+          </span>
+        </p>
+      </div>
+    </div>
+  );
+};
+
+export default SignIn;

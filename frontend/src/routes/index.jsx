@@ -1,0 +1,57 @@
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+
+// Layouts
+import GeneralLayout from "../layouts/GeneralLayout.jsx";
+import AuthLayout from "../layouts/AuthLayout.jsx";
+
+/* import ProtectedRoutes from "./ProtectedRoutes"; */
+
+// Main Pages
+import NotFound from "../pages/NotFound";
+import LandingPage from "../pages/LandingPages.jsx";
+
+import Home from "../pages/LoggedInPages/Home.jsx";
+import Settings from "../pages/LoggedInPages/Settings.jsx";
+import Account from "../pages/LoggedInPages/Account.jsx";
+import TakePhoto from "../pages/LoggedInPages/TakeAPhoto.jsx";
+import UploadFile from "../pages/LoggedInPages/UploadAFile.jsx";
+import ProductsOfTheMoment from "../pages/LoggedInPages/ProdcutsOfTheMoment.jsx";
+import SingleProductPage from "../pages/LoggedInPages/ProductSinglePage.jsx";
+import ReceiptsHistory from "../pages/LoggedInPages/ReceiptsHistory.jsx";
+import SingleReceiptPage from "../pages/LoggedInPages/ReceiptSinglePage.jsx";
+import SignIn from "../pages/RegistrationPages/SignIn.jsx";
+import SignUp from "../pages/RegistrationPages/SignUp.jsx";
+import ForgPass from "../pages/RegistrationPages/ForgetPassword.jsx";
+
+const PageRoutes = () => {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<GeneralLayout />}>
+          <Route path="" element={<LandingPage />} />
+          <Route path="home/" element={<Home />} />
+          <Route path="settings/" element={<Settings />} />
+          <Route path="account/" element={<Account />} />
+          <Route
+            path="products/of-the-moment"
+            element={<ProductsOfTheMoment />}
+          />
+          <Route path="products/:productid" element={<SingleProductPage />} />
+          <Route path="receipts/history" element={<ReceiptsHistory />} />
+          <Route path="receipts/:receiptid" element={<SingleReceiptPage />} />
+          <Route path="take-photo" element={<TakePhoto />} />
+          <Route path="upload-file" element={<UploadFile />} />
+        </Route>
+
+        <Route path="/auth" element={<AuthLayout />}></Route>
+        <Route path="/signin" element={<SignIn />}></Route>
+        <Route path="/signup" element={<SignUp />}></Route>
+        <Route path="/forgpass" element={<ForgPass />}></Route>
+
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </BrowserRouter>
+  );
+};
+
+export default PageRoutes;

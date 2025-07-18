@@ -1,0 +1,102 @@
+[
+    {
+      "id": "product-001",
+      "name": "Avocado",
+      "current_price": 1.80,
+      "avg_price": 2.20,
+      "supermarket": "Migros 2",
+      "distance_km": 2.5,
+      "saving_percentage": 18,
+      "rank": 1
+    },
+    {
+      "id": "product-002",
+      "name": "Banana (1kg)",
+      "current_price": 1.50,
+      "avg_price": 1.80,
+      "supermarket": "Coop",
+      "distance_km": 1.9,
+      "saving_percentage": 17,
+      "rank": 2
+    },
+    {
+      "id": "product-003",
+      "name": "Tomatoes (500g)",
+      "current_price": 2.10,
+      "avg_price": 2.50,
+      "supermarket": "Denner",
+      "distance_km": 3.4,
+      "saving_percentage": 16,
+      "rank": 3
+    },
+    {
+      "id": "product-004",
+      "name": "Mozzarella Cheese 125g",
+      "current_price": 1.70,
+      "avg_price": 2.00,
+      "supermarket": "Manor 1",
+      "distance_km": 4.2,
+      "saving_percentage": 15,
+      "rank": 4
+    },
+    {
+      "id": "product-005",
+      "name": "Organic Eggs (6-pack)",
+      "current_price": 3.40,
+      "avg_price": 4.00,
+      "supermarket": "Migros 1",
+      "distance_km": 2.1,
+      "saving_percentage": 15,
+      "rank": 5
+    },
+    {
+      "id": "product-006",
+      "name": "Orange Juice 1L",
+      "current_price": 2.20,
+      "avg_price": 2.60,
+      "supermarket": "Coop",
+      "distance_km": 1.5,
+      "saving_percentage": 15,
+      "rank": 6
+    },
+    {
+      "id": "product-007",
+      "name": "Toothpaste Mint 75ml",
+      "current_price": 2.30,
+      "avg_price": 2.70,
+      "supermarket": "Manor 2",
+      "distance_km": 2.8,
+      "saving_percentage": 14,
+      "rank": 7
+    },
+    {
+      "id": "product-008",
+      "name": "Still Water 1.5L",
+      "current_price": 0.75,
+      "avg_price": 0.85,
+      "supermarket": "Migros 3",
+      "distance_km": 3.0,
+      "saving_percentage": 12,
+      "rank": 8
+    },
+    {
+      "id": "product-009",
+      "name": "Shampoo 250ml",
+      "current_price": 3.90,
+      "avg_price": 4.40,
+      "supermarket": "Denner",
+      "distance_km": 3.7,
+      "saving_percentage": 11,
+      "rank": 9
+    },
+    {
+      "id": "product-010",
+      "name": "Granola Cereal 500g",
+      "current_price": 4.10,
+      "avg_price": 4.60,
+      "supermarket": "Manor 1",
+      "distance_km": 4.5,
+      "saving_percentage": 10,
+      "rank": 10
+    }
+  ]
