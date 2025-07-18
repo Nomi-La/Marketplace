@@ -1,9 +1,10 @@
+import ReceiptHistoryList from "../../components/History/ReceiptsHistoryList";
+import receipts from "../../dummydata/receipt.json"
+
 function ReceiptsHistory() {
   return (
     <>
-      <div>
-        <h1>Hi, I'm the ReceiptsHistory</h1>
-      </div>
+      <ReceiptHistoryList receipts={receipts} />
     </>
   );
 }
