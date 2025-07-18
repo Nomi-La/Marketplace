@@ -47,6 +47,7 @@ urlpatterns = [
     path('backend/api/receipts/', include('receipt.urls')),
     path('backend/api/products/', include('product.urls')),
     path('backend/api/supermarkets/', include('supermarket.urls')),
+    path('backend/api/address/', include('address.urls')),
     # ai
     path('backend/api/ai/', include('ai.urls')),
 
