@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
-import accountIcon from "../../assets/icons/account.png";
+import { useNavigate } from "react-router-dom";
+import AccountHeaderDropDown from "../DropDowns/AccountHeaderDropDown";
 
 function MainHeader({ title }) {
   const navigate = useNavigate();
@@ -41,29 +41,8 @@ function MainHeader({ title }) {
 
         {/* Right: account icon */}
         <div className="flex justify-end">
-          <Link to="/account">
-            <img
-              src={accountIcon}
-              alt="Account"
-              className="w-6 h-6 cursor-pointer hover:opacity-75"
-            />
-          </Link>
+          <AccountHeaderDropDown />
         </div>
-        {/* SETTING for the dropdown */}
-        {/* <Link to="/settings" className="flex flex-col items-center text-xs">
-          <img
-            src={settingsIcon}
-            alt="Settings"
-            className={`w-6 h-6 ${
-              isActive("/settings") ? "opacity-100" : "opacity-50"
-            }`}
-          />
-          <span
-            className={isActive("/settings") ? "text-primary" : "text-gray-500"}
-          >
-            Settings
-          </span>
-        </Link> */}
       </div>
     </header>
   );
