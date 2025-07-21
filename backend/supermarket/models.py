@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError
 from django.db import models
 
 from product.models import Product
@@ -9,6 +10,14 @@ class RetailChain(models.Model):
 
     def __str__(self):
         return self.name
+
+    def save(self, *args, **kwargs):
+        existing = RetailChain.objects.filter(name__iexact=self.name)
+        if self.pk:
+            existing = existing.exclude(pk=self.pk)
+        if existing.exists():
+            raise ValidationError(f"{self.name} is already on out list!")
+        super().save(*args, **kwargs)
 
 
 class Supermarket(models.Model):

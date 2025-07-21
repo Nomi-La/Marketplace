@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError
 from django.db import models
 
 from product.models import Product
@@ -83,7 +84,7 @@ class ReceiptProduct(models.Model):
         if self.pk:
             existing = existing.exclude(pk=self.pk)
         if existing.exists():
-            raise ValueError("The product already exists on that receipt")
+            raise ValidationError("The product already exists on that receipt")
 
         if self.amount == 0:
             raise ValueError("Amount cannot be zero – a product must be purchased in a positive quantity.")
