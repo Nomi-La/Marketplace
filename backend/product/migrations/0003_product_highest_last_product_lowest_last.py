@@ -4,7 +4,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('product', '0002_alter_product_avg_price_alter_product_highest_price_and_more'),
     ]

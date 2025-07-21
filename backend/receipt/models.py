@@ -91,11 +91,10 @@ class ReceiptProduct(models.Model):
         based on amount, price, and discount before saving the object to the database.
         """
 
-        #convenient to use:
+        # convenient to use:
         product = self.product
         amount = self.amount
         unit_price = self.calculate_unit()
-
 
         existing = ReceiptProduct.objects.filter(receipt=self.receipt, product=self.product)
         if self.pk:
@@ -106,8 +105,6 @@ class ReceiptProduct(models.Model):
         if amount == 0:
             raise ValueError("Amount cannot be zero – a product must be purchased in a positive quantity.")
 
-
-
         # the migros calculation
         product.highest_last = product.highest_price
         product.lowest_last = product.lowest_price
@@ -116,15 +113,17 @@ class ReceiptProduct(models.Model):
             if product.avg_price:
                 product.avg_price = round((unit_price + product.avg_price) / 2, 2)
             else:
-               product.avg_price = round(unit_price, 2)
+                product.avg_price = round(unit_price, 2)
 
             if product.lowest_price:
-                product.lowest_price = round(unit_price if product.lowest_price > unit_price else product.lowest_price, 2)
+                product.lowest_price = round(unit_price if product.lowest_price > unit_price else product.lowest_price,
+                                             2)
             else:
                 product.lowest_price = round(unit_price, 2)
 
             if product.highest_price:
-                product.highest_price = round(unit_price if product.highest_price < unit_price else product.highest_price, 2)
+                product.highest_price = round(
+                    unit_price if product.highest_price < unit_price else product.highest_price, 2)
             else:
                 product.highest_price = round(unit_price, 2)
 
@@ -148,12 +147,6 @@ class ReceiptProduct(models.Model):
 
         super().delete(*args, **kwargs)
         product.save()
-
-
-
-
-
-
 
     def __str__(self):
         return f"{self.id}. {self.product.name} on {self.receipt.receipt_date} - Receipt #{self.receipt.id} - {self.receipt.user.username}"

@@ -10,7 +10,6 @@ class Product(models.Model):
     lowest_last = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     highest_last = models.DecimalField(max_digits=10, decimal_places=2, default=0)
 
-
     # number of comparison -each receipt count as 1.
 
     def __str__(self):
