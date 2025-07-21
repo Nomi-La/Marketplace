@@ -22,6 +22,7 @@ class SupermarketDefaultSerializer(serializers.ModelSerializer):
     retail_chain = serializers.CharField(source='retail_chain.name')
     receipts = serializers.SerializerMethodField()
     address = serializers.SerializerMethodField()
+
     class Meta:
         model = Supermarket
         fields = ['id', 'name', 'receipts', 'retail_chain', 'address']
@@ -31,5 +32,5 @@ class SupermarketDefaultSerializer(serializers.ModelSerializer):
 
     def get_address(self, obj):
         if hasattr(obj, 'address') and obj.address:
-            return  f'{obj.address.street} {obj.address.house_number}, {obj.address.city}, {obj.address.zip_code}.'
+            return f'{obj.address.street} {obj.address.house_number}, {obj.address.city}, {obj.address.zip_code}.'
         return None
