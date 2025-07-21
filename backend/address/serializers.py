@@ -8,7 +8,11 @@ class AddressSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Address
-        fields = ['id', 'address_of', 'street', 'house_number', 'zip_code', 'city', 'lat', 'lng']
+        fields = ['id', 'user', 'supermarket', 'address_of', 'street', 'house_number', 'zip_code', 'city', 'lat', 'lng']
+        extra_kwargs = {
+            'user': {'write_only': True},
+            'supermarket': {'write_only': True}
+        }
 
     def get_address_of(self, obj):
         if obj.user:
