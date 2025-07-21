@@ -22,6 +22,7 @@ import SingleReceiptPage from "../pages/LoggedInPages/ReceiptSinglePage.jsx";
 import SignIn from "../pages/RegistrationPages/SignIn.jsx";
 import SignUp from "../pages/RegistrationPages/SignUp.jsx";
 import ForgPass from "../pages/RegistrationPages/ForgetPassword.jsx";
+import CreateAccount from "../pages/RegistrationPages/CreateAcoount.jsx";
 
 const PageRoutes = () => {
   return (
@@ -47,6 +48,7 @@ const PageRoutes = () => {
         <Route path="/signin" element={<SignIn />}></Route>
         <Route path="/signup" element={<SignUp />}></Route>
         <Route path="/forgpass" element={<ForgPass />}></Route>
+        <Route path="/createaccount" element={<CreateAccount />}></Route>
 
         <Route path="*" element={<NotFound />} />
       </Routes>

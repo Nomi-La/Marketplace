@@ -9,10 +9,7 @@ import signUpImage from '../../assets/images/SignUp.png'; // Or reuse SignIn.png
 
 const SignUp = () => {
   const navigate = useNavigate();
-  const [showPassword, setShowPassword] = useState(false);
-  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
 
   const handleSignUp = (e) => {
     e.preventDefault();
@@ -33,17 +30,6 @@ const SignUp = () => {
         </p>
 
         <form onSubmit={handleSignUp} className="space-y-4">
-          <div className="relative">
-            <img src={userIcon} alt="user" className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              placeholder="Full name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              required
-              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-400"
-            />
-          </div>
 
           <div className="relative">
             <img src={emailIcon} alt="email" className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -54,24 +40,6 @@ const SignUp = () => {
               onChange={(e) => setEmail(e.target.value)}
               required
               className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-400"
-            />
-          </div>
-
-          <div className="relative">
-            <img src={lockIcon} alt="lock" className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              type={showPassword ? 'text' : 'password'}
-              placeholder="Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              className="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-400"
-            />
-            <img
-              src={showPassword ? eyeSlashIcon : eyeIcon}
-              alt="toggle"
-              className="w-5 h-5 absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer"
-              onClick={() => setShowPassword(!showPassword)}
             />
           </div>
 
