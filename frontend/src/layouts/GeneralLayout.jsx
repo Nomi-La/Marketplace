@@ -27,7 +27,7 @@ export default function GeneralLayout() {
   return (
     <div className="min-h-screen flex flex-col">
       <MainHeader title={title} />
-      <div className="flex-1 min-h-[calc(100vh-160px)] bg-base-100 pb-16">
+      <div className="flex-1 min-h-[calc(100vh-160px)] bg-base-100 pt-10 pb-6"> {/* pt and pb to set up the padding top bottom */}
         <Outlet />
       </div>
       <MainFooter />
