@@ -1,16 +1,10 @@
 import "../App.css";
 import { Link } from "react-router-dom";
-import LeftBarStatsPage from "../components/Bars/LeftSideBarStatsPage";
 
 function LandingPage() {
   return (
     
     <div>
-      <LeftBarStatsPage />
-      <h2 className="text-xl font-semibold mb-4">
-        Landing page for navigation
-      </h2>
-
       <ul
         style={{
           display: "flex",
