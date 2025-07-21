@@ -22,7 +22,7 @@ const ReceiptHistoryList = ({ receipts }) => {
           return (
             <li
               key={receipt.receipt_id}
-              className="relative border-b bg-white transition-all"
+              className="bg-base-100 relative border-b transition-all"
             >
               <div
                 className="relative z-10 p-4 space-y-1 text-sm"
