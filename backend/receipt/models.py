@@ -109,23 +109,24 @@ class ReceiptProduct(models.Model):
 
 
         # the migros calculation
-
+        product.highest_last = product.highest_price
+        product.lowest_last = product.lowest_price
 
         if self._state.adding:
             if product.avg_price:
-                product.avg_price = (unit_price + product.avg_price) / 2
+                product.avg_price = round((unit_price + product.avg_price) / 2, 2)
             else:
-               product.avg_price = unit_price
+               product.avg_price = round(unit_price, 2)
 
             if product.lowest_price:
-                product.lowest_price = unit_price if product.lowest_price > unit_price else product.lowest_price
+                product.lowest_price = round(unit_price if product.lowest_price > unit_price else product.lowest_price, 2)
             else:
-                product.lowest_price = unit_price
+                product.lowest_price = round(unit_price, 2)
 
             if product.highest_price:
-                product.highest_price = unit_price if product.highest_price < unit_price else product.highest_price
+                product.highest_price = round(unit_price if product.highest_price < unit_price else product.highest_price, 2)
             else:
-                product.highest_price = unit_price
+                product.highest_price = round(unit_price, 2)
 
             product.save()
 
@@ -139,10 +140,14 @@ class ReceiptProduct(models.Model):
         reversed_average = reverse - unit_price
         product.avg_price = reversed_average
 
-        if unit_price < product.lowest_price:
-            pass
-        elif unit_price > product.highest_price:
-            pass
+        if unit_price == product.lowest_price:
+            product.lowest_price = product.lowest_last
+
+        elif unit_price == product.highest_price:
+            product.highest_price = product.highest_last
+
+        super().delete(*args, **kwargs)
+        product.save()
 
 
 
