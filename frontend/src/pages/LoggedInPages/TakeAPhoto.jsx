@@ -1,11 +1,20 @@
+import { useNavigate } from "react-router-dom";
+
 function TakePhoto() {
-    return (
-      <>
-        <div>
-          <h1>Hi, I'm the Take a Photo</h1>
-        </div>
-      </>
-    );
-  }
-  
-  export default TakePhoto;
+  const navigate = useNavigate();
+  return (
+    <>
+      <div className="grid grid-cols-2 items-center px-4 py-3">
+        <button
+          onClick={() => navigate(-1)}
+          className="text-left text-sm text-primary hover:text-secondary"
+        >
+          &lt; Back
+        </button>
+        <h1>Take a Photo</h1>
+      </div>
+    </>
+  );
+}
+
+export default TakePhoto;
