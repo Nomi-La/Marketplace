@@ -27,19 +27,21 @@ class Address(models.Model):
             return f'{self.street} {self.house_number}, {self.city} {self.zip_code}'
 
     def save(self, *args, **kwargs):
-        existing_supermarket = Address.objects.filter(supermarket=self.supermarket)
-        existing_user = Address.objects.filter(user=self.user)
         if self.user and self.supermarket:
-            raise ValidationError('An address is uniq to either User OR supermarket, not both.')
+            raise ValidationError('An address must belong either to a user or to a supermarket – not both.')
+
         if self.supermarket:
+            existing = Address.objects.filter(supermarket=self.supermarket)
             if self.pk:
-                existing_supermarket = existing_supermarket.exclude(pk=self.pk)
-            if existing_supermarket.exists():
+                existing = existing.exclude(pk=self.pk)
+            if existing.exists():
                 raise ValidationError("Address already exits for this supermarket!")
+
         elif self.user:
+            existing = Address.objects.filter(user=self.user)
             if self.pk:
-                existing_user = existing_user.exclude(pk=self.pk)
-            if existing_user.exists():
+                existing = existing.exclude(pk=self.pk)
+            if existing.exists():
                 raise ValidationError("Address already exits for this user!")
 
         super().save(*args, **kwargs)

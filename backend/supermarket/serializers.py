@@ -25,14 +25,15 @@ class AddressSpecifySerializer(serializers.ModelSerializer):
 
 
 class SupermarketDefaultSerializer(serializers.ModelSerializer):
-    retail_chain = serializers.PrimaryKeyRelatedField(queryset=RetailChain.objects.all())
+    retail_chain = serializers.PrimaryKeyRelatedField(queryset=RetailChain.objects.all(), write_only=True)
     receipts = serializers.SerializerMethodField()
     address_create = AddressSpecifySerializer(write_only=True)
     address = serializers.SerializerMethodField()
+    retail_chains = serializers.CharField(source='retail_chain.name', read_only=True)
 
     class Meta:
         model = Supermarket
-        fields = ['id', 'name', 'receipts', 'retail_chain', 'address_create', 'address']
+        fields = ['id', 'name', 'receipts', 'retail_chains', 'retail_chain', 'address_create', 'address']
 
     def get_receipts(self, obj):
         return obj.receipts.all().count()

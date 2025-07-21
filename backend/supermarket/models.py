@@ -1,6 +1,5 @@
 from django.core.exceptions import ValidationError
 from django.db import models
-
 from product.models import Product
 
 
@@ -26,3 +25,12 @@ class Supermarket(models.Model):
 
     def __str__(self):
         return f"{self.name} ({self.retail_chain})"
+
+    def save(self, *args, **kwargs):
+        existing = Supermarket.objects.filter(name__iexact=self.name, retail_chain=self.retail_chain)
+        if self.pk:
+            existing = existing.exclude(pk=self.pk)
+        if existing.exists():
+            raise ValidationError("Supermarket already exists!!")
+
+        super().save(*args, **kwargs)
