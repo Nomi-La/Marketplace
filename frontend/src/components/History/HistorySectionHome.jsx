@@ -38,5 +38,4 @@ const HistorySection = ({ receipts }) => {
 };
 // inspired by List (second column grows - default) - ListComponent DaisyUI
 export default HistorySection;
-// fixed header
-// link in the home history
+
