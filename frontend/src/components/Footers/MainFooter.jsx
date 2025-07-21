@@ -2,10 +2,11 @@ import { Link, useLocation } from "react-router-dom";
 
 // Icons
 import homeIcon from "../../assets/icons/home.png";
-import statsIcon from "../../assets/icons/stats.png";
+import prodcutsRankIcon from "../../assets/icons/ranking.png";
 import cameraIcon from "../../assets/icons/camera.png";
+import historyIcon from "../../assets/icons/history.png";
 import uploadIcon from "../../assets/icons/upload.png";
-import settingsIcon from "../../assets/icons/settings.png";
+
 
 function MainFooter() {
   const location = useLocation();
@@ -17,15 +18,15 @@ function MainFooter() {
       {/* Home */}
       <Link to="/home" className="flex flex-col items-center text-xs">
         <img src={homeIcon} alt="Home" className={`w-6 h-6 ${isActive("/home") ? "opacity-100" : "opacity-50"}`} />
-        <span className={isActive("/home") ? "text-primary" : "text-gray-500"}>Home</span>
+        <span className={isActive("/home") ? "text-base-content" : "text-gray-500"}>Home</span>
       </Link>
 
       {/* Stats */}
       {/* Need to figure out how to make it take the right path so the isActive will always works
       in every page nested. */}
       <Link to="/products/of-the-moment" className="flex flex-col items-center text-xs">
-        <img src={statsIcon} alt="Stats" className={`w-6 h-6 ${isActive("/stats") ? "opacity-100" : "opacity-50"}`} />
-        <span className={isActive("/stats") ? "text-primary" : "text-gray-500"}>Stats</span>
+        <img src={prodcutsRankIcon} alt="Product-of-the-moment" className={`w-6 h-6 ${isActive("/products/of-the-moment") ? "opacity-100" : "opacity-50"}`} />
+        <span className={isActive("/products/of-the-moment") ? "text-base-content" : "text-gray-500"}>Products</span>
       </Link>
 
       {/* Camera (floating) */}
@@ -35,16 +36,16 @@ function MainFooter() {
         </div>
       </Link>
 
+      {/* HistorySection (Receipts) */}
+      <Link to="/receipts/history" className="flex flex-col items-center text-xs">
+        <img src={historyIcon} alt="Receipts-history" className={`w-6 h-6 ${isActive("/receipts/history") ? "opacity-100" : "opacity-50"}`} />
+        <span className={isActive("/receipts/history") ? "text-base-content" : "text-gray-500"}>Receipts</span>
+      </Link>
+
       {/* Upload */}
       <Link to="/upload-file" className="flex flex-col items-center text-xs">
         <img src={uploadIcon} alt="Upload" className={`w-6 h-6 ${isActive("/upload-file") ? "opacity-100" : "opacity-50"}`} />
-        <span className={isActive("/upload-file") ? "text-primary" : "text-gray-500"}>Upload</span>
-      </Link>
-
-      {/* Settings */}
-      <Link to="/settings" className="flex flex-col items-center text-xs">
-        <img src={settingsIcon} alt="Settings" className={`w-6 h-6 ${isActive("/settings") ? "opacity-100" : "opacity-50"}`} />
-        <span className={isActive("/settings") ? "text-primary" : "text-gray-500"}>Settings</span>
+        <span className={isActive("/upload-file") ? "text-base-content" : "text-gray-500"}>Upload</span>
       </Link>
     </footer>
   );

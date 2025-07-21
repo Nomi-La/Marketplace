@@ -58,7 +58,7 @@ class ReceiptProduct(models.Model):
 
     amount = models.DecimalField(max_digits=10, decimal_places=3)
     price = models.DecimalField(max_digits=10, decimal_places=2)
-    discount = models.DecimalField(max_digits=5, decimal_places=2, default=0, blank=True, null=True)
+    discount = models.DecimalField(max_digits=5, decimal_places=2, default=0)
     # We need to confirm how the discount is displayed on the different receipts
 
     total_price = models.DecimalField(max_digits=10, decimal_places=2)
@@ -66,19 +66,36 @@ class ReceiptProduct(models.Model):
     class Meta:
         unique_together = ('receipt', 'product')
 
+    def calculate_unit(self, *args, **kwargs):
+        amount = self.amount
+        price = self.price
+        discount = self.discount
+        total = self.total_price
+
+        if self.receipt.supermarket.retail_chain.name == 'Migros':
+            if round((price * amount) - discount, 1) != round(total, 1):
+                percentage = total * 100 / (discount + total)
+                unit_price = price * percentage / 100
+            else:
+                unit_price = total / amount
+        # coop
+        elif self.receipt.supermarket.retail_chain.name == 'Coop':
+            unit_price = total / amount
+        else:
+            raise ValueError("Supermarket retail chain is not valid yet.")
+
+        return unit_price
+
     def save(self, *args, **kwargs):
         """
         Override the default save method to automatically calculate total_price
         based on amount, price, and discount before saving the object to the database.
         """
 
-        # check if this is a decimal number:
-        def is_decimal_number(s):
-            try:
-                num = float(s)
-                return not num.is_integer()
-            except ValueError:
-                return False
+        # convenient to use:
+        product = self.product
+        amount = self.amount
+        unit_price = self.calculate_unit()
 
         existing = ReceiptProduct.objects.filter(receipt=self.receipt, product=self.product)
         if self.pk:
@@ -86,47 +103,51 @@ class ReceiptProduct(models.Model):
         if existing.exists():
             raise ValidationError("The product already exists on that receipt")
 
-        if self.amount == 0:
+        if amount == 0:
             raise ValueError("Amount cannot be zero – a product must be purchased in a positive quantity.")
 
         # the migros calculation
-        if self.receipt.supermarket.retail_chain.name == 'Migros':
-            unit_price = ((self.price * self.amount) - self.discount) / self.amount
-        # coop
-        elif self.receipt.supermarket.retail_chain.name == 'Coop':
+        product.highest_last = product.highest_price
+        product.lowest_last = product.lowest_price
 
-            if is_decimal_number(self.amount):
-                if self.discount:
-                    unit_price = self.discount / self.amount
-                else:
-                    unit_price = self.price / self.amount
-            elif self.discount:
-                unit_price = self.discount
-            else:
-                unit_price = self.price
-        else:
-            raise ValueError("Supermarket retail chain is not valid yet.")
-
-        product_i = self.product
         if self._state.adding:
-            if product_i.avg_price:
-                product_i.avg_price = (unit_price + product_i.avg_price) / 2
+            if product.avg_price:
+                product.avg_price = round((unit_price + product.avg_price) / 2, 2)
             else:
-                product_i.avg_price = unit_price
+                product.avg_price = round(unit_price, 2)
 
-            if product_i.lowest_price:
-                product_i.lowest_price = unit_price if product_i.lowest_price > unit_price else product_i.lowest_price
+            if product.lowest_price:
+                product.lowest_price = round(unit_price if product.lowest_price > unit_price else product.lowest_price,
+                                             2)
             else:
-                product_i.lowest_price = unit_price
+                product.lowest_price = round(unit_price, 2)
 
-            if product_i.highest_price:
-                product_i.highest_price = unit_price if product_i.highest_price < unit_price else product_i.highest_price
+            if product.highest_price:
+                product.highest_price = round(
+                    unit_price if product.highest_price < unit_price else product.highest_price, 2)
             else:
-                product_i.highest_price = unit_price
+                product.highest_price = round(unit_price, 2)
 
-            product_i.save()
+            product.save()
 
         super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        product = self.product
+        unit_price = self.calculate_unit()
+        average = product.avg_price
+        reverse = average * 2
+        reversed_average = reverse - unit_price
+        product.avg_price = reversed_average
+
+        if unit_price == product.lowest_price:
+            product.lowest_price = product.lowest_last
+
+        elif unit_price == product.highest_price:
+            product.highest_price = product.highest_last
+
+        super().delete(*args, **kwargs)
+        product.save()
 
     def __str__(self):
         return f"{self.id}. {self.product.name} on {self.receipt.receipt_date} - Receipt #{self.receipt.id} - {self.receipt.user.username}"
