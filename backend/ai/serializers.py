@@ -14,13 +14,13 @@ class ProductSerializer(serializers.Serializer):
     date = serializers.DateField()
 
 
-class RetailChainSerializer(serializers.Serializer):
+class RetailChainAiSerializer(serializers.Serializer):
     name = serializers.CharField()
 
 
 class SupermarketSerializer(serializers.Serializer):
     name = serializers.CharField()
-    retail_chain = RetailChainSerializer()
+    retail_chain = RetailChainAiSerializer()
 
 
 class ReceiptResponseSerializer(serializers.Serializer):
