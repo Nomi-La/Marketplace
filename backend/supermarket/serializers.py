@@ -18,6 +18,7 @@ class RetailChainSerializer(serializers.ModelSerializer):
     def get_products_count(self, obj):
         return obj.products.all().count()
 
+
 class AddressSpecifySerializer(serializers.ModelSerializer):
     class Meta:
         model = Address
@@ -50,6 +51,7 @@ class SupermarketDefaultSerializer(serializers.ModelSerializer):
 
         supermarket = Supermarket.objects.create(**validated_data)
 
-        Address.objects.create(supermarket=supermarket, **address_create)
+        address = Address(supermarket=supermarket, **address_create)
+        address.full_clean()
+        address.save()
         return supermarket
-
