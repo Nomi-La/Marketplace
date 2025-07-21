@@ -49,6 +49,21 @@ function MainHeader({ title }) {
             />
           </Link>
         </div>
+        {/* SETTING for the dropdown */}
+        {/* <Link to="/settings" className="flex flex-col items-center text-xs">
+          <img
+            src={settingsIcon}
+            alt="Settings"
+            className={`w-6 h-6 ${
+              isActive("/settings") ? "opacity-100" : "opacity-50"
+            }`}
+          />
+          <span
+            className={isActive("/settings") ? "text-primary" : "text-gray-500"}
+          >
+            Settings
+          </span>
+        </Link> */}
       </div>
     </header>
   );

@@ -6,7 +6,6 @@ function ReceiptsHistory() {
   return (
     <>
       <ReceiptHistoryList receipts={receipts} />
-      <LeftBarStatsPage />
     </>
   );
 }

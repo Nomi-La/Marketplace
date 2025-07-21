@@ -34,7 +34,7 @@ export default function GeneralLayout() {
       {!shouldHideHeaderFooter && <MainHeader title={title} />}
       <div
         className={`flex-1 bg-base-100 ${
-          !shouldHideHeaderFooter ? "pt-4" : ""
+          !shouldHideHeaderFooter ? "pt-10" : ""
         }`}
       >
         <Outlet />
