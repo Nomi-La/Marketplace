@@ -26,7 +26,6 @@ class Address(models.Model):
         else:
             return f'{self.id}# {self.street} {self.house_number}, {self.city} {self.zip_code}'
 
-
     def save(self, *args, **kwargs):
         # preventing one address to belong to a user and supermarket
         if self.user and self.supermarket:
@@ -55,7 +54,8 @@ class Address(models.Model):
 
             if existing.exists():
                 Supermarket.objects.filter(id=self.supermarket.pk).delete()
-                raise ValidationError(f"A {self.supermarket.retail_chain.name.title()} supermarket already exists at this address.")
+                raise ValidationError(
+                    f"A {self.supermarket.retail_chain.name.title()} supermarket already exists at this address.")
 
         elif self.user:
             existing = Address.objects.filter(user=self.user)

@@ -13,7 +13,8 @@ class ReceiptSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Receipt
-        fields = ['id', 'user', 'image', 'supermarket', 'supermarket_name', 'total', 'receipt_date', 'upload_date', 'receipt_products']
+        fields = ['id', 'user', 'image', 'supermarket', 'supermarket_name', 'total', 'receipt_date', 'upload_date',
+                  'receipt_products']
 
     def get_receipt_products(self, obj):
         return [r_product.product.name for r_product in obj.receipt_products.all()]
