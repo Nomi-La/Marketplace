@@ -1,36 +1,22 @@
 import React, { useState, useRef, useEffect } from "react";
-import ReactCrop, {
-    centerCrop,
-    makeAspectCrop,
-    convertToPixelCrop,
-} from "react-image-crop";
+import ReactCrop, { convertToPixelCrop } from "react-image-crop";
+import check from "../../assets/icons/check.png";
 import "react-image-crop/dist/ReactCrop.css";
 
-function centerFreeCrop(width, height) {
-    return centerCrop(
-        makeAspectCrop(
-            {
-                unit: "%",
-                width: 90,
-            },
-            undefined,
-            width,
-            height
-        ),
-        width,
-        height
-    );
-}
-
-const CropperView = ({ src, onCancel, onCropDone }) => {
+function CropperView({ src, onCancel, onCropDone }) {
     const imgRef = useRef(null);
-    const [crop, setCrop] = useState();
+    const [crop, setCrop] = useState(undefined);
     const [completedCrop, setCompletedCrop] = useState();
 
     const onImageLoad = (e) => {
         const { width, height } = e.currentTarget;
-        const defaultCrop = centerFreeCrop(width, height);
-        setCrop(defaultCrop);
+        setCrop({
+            unit: "px",
+            width,
+            height,
+            x: 0,
+            y: 0,
+        }); // full image crop by default
     };
 
     const handleCropDone = () => {
@@ -44,7 +30,6 @@ const CropperView = ({ src, onCancel, onCropDone }) => {
         const scaleX = img.naturalWidth / img.width;
         const scaleY = img.naturalHeight / img.height;
 
-        // Final cropped area in real pixels
         canvas.width = completedCrop.width * scaleX;
         canvas.height = completedCrop.height * scaleY;
 
@@ -69,50 +54,60 @@ const CropperView = ({ src, onCancel, onCropDone }) => {
             },
             "image/jpeg",
             1.0
-        ); // Max quality
+        );
     };
 
     return (
-        <div className="fixed inset-0 z-50 bg-black text-white flex flex-col items-center justify-center p-4">
-            <ReactCrop
-                crop={crop}
-                onChange={(c) => setCrop(c)}
-                onComplete={(c) =>
-                    setCompletedCrop(
-                        convertToPixelCrop(
-                            c,
-                            imgRef.current.width,
-                            imgRef.current.height
+        <div className="fixed inset-0 z-50 bg-black text-white">
+            {/* Cancel button (top-right) */}
+            <button
+                onClick={onCancel}
+                className="fixed top-5 right-5 z-50 text-white text-2xl"
+                aria-label="Cancel Crop"
+            >
+                ❌
+            </button>
+
+            {/* Image + cropper centered */}
+            <div className="absolute inset-0 flex items-center justify-center">
+                <ReactCrop
+                    crop={crop}
+                    onChange={(c) => setCrop(c)}
+                    onComplete={(c) =>
+                        setCompletedCrop(
+                            convertToPixelCrop(
+                                c,
+                                imgRef.current.width,
+                                imgRef.current.height
+                            )
                         )
-                    )
-                }
-                aspect={undefined}
+                    }
+                    aspect={undefined}
+                >
+                    <img
+                        ref={imgRef}
+                        src={src}
+                        onLoad={onImageLoad}
+                        alt="Crop preview"
+                        className="max-w-full max-h-[90vh] object-contain"
+                    />
+                </ReactCrop>
+            </div>
+
+            {/* Done button bottom center (like "Take Photo" style) */}
+            <button
+                onClick={handleCropDone}
+                className="fixed bottom-8 left-1/2 transform -translate-x-1/2 w-14 h-14 bg-white border border-gray-300 rounded-full flex items-center justify-center z-50"
+                aria-label="Crop Done"
             >
                 <img
-                    ref={imgRef}
-                    src={src}
-                    onLoad={onImageLoad}
-                    alt="Crop preview"
-                    style={{ maxHeight: "70vh", objectFit: "contain" }}
+                    src={check}
+                    alt="Done"
+                    className="w-6 h-6 object-contain"
                 />
-            </ReactCrop>
-
-            <div className="flex gap-4 mt-4">
-                <button
-                    onClick={onCancel}
-                    className="bg-gray-600 px-4 py-2 rounded"
-                >
-                    Cancel
-                </button>
-                <button
-                    onClick={handleCropDone}
-                    className="bg-green-500 px-4 py-2 rounded"
-                >
-                    Done
-                </button>
-            </div>
+            </button>
         </div>
     );
-};
+}
 
 export default CropperView;
