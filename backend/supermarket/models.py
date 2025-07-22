@@ -24,7 +24,7 @@ class Supermarket(models.Model):
     name = models.CharField(max_length=255)
 
     def __str__(self):
-        return f"{self.name} ({self.retail_chain})"
+        return f"{self.id}. {self.name} ({self.retail_chain})"
 
     def save(self, *args, **kwargs):
 

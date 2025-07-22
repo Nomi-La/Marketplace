@@ -54,6 +54,7 @@ class Address(models.Model):
                 raise ValidationError("Address already exists for this supermarket!")
 
             if existing.exists():
+                Supermarket.objects.filter(id=self.supermarket.pk).delete()
                 raise ValidationError({
                     "address": f"A {self.supermarket.retail_chain.name.title()} supermarket already exists at this address."
                 })
