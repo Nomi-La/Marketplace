@@ -1,7 +1,7 @@
-from rest_framework.permissions import BasePermission
+from rest_framework.permissions import BasePermission, SAFE_METHODS
 
 
-class IsAdminOwnerOrReadOnlyReceipt(BasePermission):
+class IsAdminOwnerReceipt(BasePermission):
     def has_object_permission(self, request, view, obj):
         return (
                 request.user == obj.user or
@@ -10,7 +10,7 @@ class IsAdminOwnerOrReadOnlyReceipt(BasePermission):
         )
 
 
-class IsAdminOwnerReadOnlyReceiptProduct(BasePermission):
+class IsAdminOwnerReceiptProduct(BasePermission):
     def has_object_permission(self, request, view, obj):
         return (
                 request.user == obj.receipt.user or
