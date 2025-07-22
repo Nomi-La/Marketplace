@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import cameraIcon from "../../assets/icons/camera.png";
 
 const NativeCamera = ({ onCapture, onBack }) => {
     const videoRef = useRef(null);
@@ -17,12 +18,6 @@ const NativeCamera = ({ onCapture, onBack }) => {
                 });
                 const track = stream.getVideoTracks()[0];
                 const settings = track.getSettings();
-                console.log(
-                    "📸 Actual resolution:",
-                    settings.width,
-                    "x",
-                    settings.height
-                );
 
                 if (videoRef.current) {
                     videoRef.current.srcObject = stream;
@@ -63,7 +58,14 @@ const NativeCamera = ({ onCapture, onBack }) => {
     };
 
     return (
-        <div className="absolute inset-0 top-[80px] bg-black overflow-hidden">
+        <div className="fixed inset-0 z-50 bg-black overflow-hidden">
+            {/* Styled Back Button */}
+            <button
+                onClick={onBack}
+                className="fixed top-5 left-4 z-50 text-left text-sm text-primary hover:text-secondary"
+            >
+                &lt; Back
+            </button>
             {error ? (
                 <p className="text-white p-4">{error}</p>
             ) : (
@@ -76,11 +78,16 @@ const NativeCamera = ({ onCapture, onBack }) => {
                     />
                     <canvas ref={canvasRef} className="hidden" />
 
+                    {/* Take Photo Button - bottom center */}
                     <button
                         onClick={takePhoto}
-                        className="absolute bottom-24 left-1/2 transform -translate-x-1/2 bg-white text-black px-6 py-2 rounded-full z-20"
+                        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-30 w-14 h-14 bg-white rounded-full border border-gray-300 flex items-center justify-center shadow"
                     >
-                        📸 Take Photo
+                        <img
+                            src={cameraIcon}
+                            alt="Take Photo"
+                            className="w-6 h-6 object-contain"
+                        />
                     </button>
                 </>
             )}
