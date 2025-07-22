@@ -1,4 +1,5 @@
 from django.contrib.auth import get_user_model
+from django.core.exceptions import ValidationError
 from django.db import models
 
 from supermarket.models import Supermarket
@@ -18,4 +19,49 @@ class Address(models.Model):
     lng = models.CharField(max_length=100, blank=True)
 
     def __str__(self):
-        return f'{self.user.username if self.user.username else self.supermarket} - {self.street} - {self.zip_code}'
+        if self.user:
+            return f'{self.id}# {self.user.username} - {self.street} - {self.zip_code}'
+        elif self.supermarket:
+            return f'{self.id}# {self.supermarket} - {self.street} - {self.zip_code}'
+        else:
+            return f'{self.id}# {self.street} {self.house_number}, {self.city} {self.zip_code}'
+
+    def save(self, *args, **kwargs):
+        # preventing one address to belong to a user and supermarket
+        if self.user and self.supermarket:
+            raise ValidationError('An address must belong either to a user or to a supermarket – not both.')
+
+        if self.supermarket:
+
+            # cannot add an address for an existing supermarket
+            existing_supermarket = Address.objects.filter(supermarket=self.supermarket)
+
+            # preventing the creation of an the same address for a retail chain
+            chain = self.supermarket.retail_chain
+            supermarkets_in_chain = Supermarket.objects.filter(retail_chain=chain)
+            existing = Address.objects.filter(supermarket__in=supermarkets_in_chain,
+                                              street__iexact=self.street,
+                                              house_number=self.house_number,
+                                              zip_code=self.zip_code,
+                                              city__iexact=self.city)
+
+            if self.pk:
+                existing_supermarket = existing_supermarket.exclude(pk=self.pk)
+                existing = existing.exclude(pk=self.pk)
+
+            if existing_supermarket.exists():
+                raise ValidationError("Address already exists for this supermarket!")
+
+            if existing.exists():
+                Supermarket.objects.filter(id=self.supermarket.pk).delete()
+                raise ValidationError(
+                    f"A {self.supermarket.retail_chain.name.title()} supermarket already exists at this address.")
+
+        elif self.user:
+            existing = Address.objects.filter(user=self.user)
+            if self.pk:
+                existing = existing.exclude(pk=self.pk)
+            if existing.exists():
+                raise ValidationError("Address already exits for this user!")
+
+        super().save(*args, **kwargs)

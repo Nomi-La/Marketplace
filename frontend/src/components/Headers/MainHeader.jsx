@@ -1,33 +1,49 @@
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Link } from "react-router-dom";
-import accountIcon from "../../assets/icons/account.png";
+import AccountHeaderDropDown from "../DropDowns/AccountHeaderDropDown";
 
 function MainHeader({ title }) {
   const navigate = useNavigate();
+  const [showHeader, setShowHeader] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY < lastScrollY) {
+        setShowHeader(true); // scroll up
+      } else {
+        setShowHeader(false); // scroll down
+      }
+      setLastScrollY(window.scrollY);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [lastScrollY]);
 
   return (
-    <header className="w-full flex items-center bg-base-200 justify-between px-6 py-4 border-b border-black">
-      {/* Back Button */}
+    <header
+      className={`fixed top-0 left-0 right-0 w-full z-50 border-b border-black bg-base-200 transition-transform duration-300 ${
+        showHeader ? "translate-y-0" : "-translate-y-full"
+      }`}
+    >
+      <div className="grid grid-cols-3 items-center px-4 py-3">
+        {/* Left: back button */}
+        <button
+          onClick={() => navigate(-1)}
+          className="text-left text-sm text-primary hover:text-secondary"
+        >
+          &lt; Back
+        </button>
 
-      <button
-        className="text-sm text-primary hover:text-secondary"
-        onClick={() => navigate(-1)}
-      >
-        &lt; Back
-      </button>
+        {/* Center: title */}
+        <h1 className="text-center text-base font-semibold">{title}</h1>
 
-      {/* Title */}
-      <h1 className="w-1/3 text-center text-base font-semibold">{title}</h1>
-
-      {/* Account Icon */}
-
-      <Link to="/account">
-        <img
-          src={accountIcon}
-          alt="Account"
-          className="inline-block w-6 h-6 cursor-pointer hover:opacity-75"
-        />
-      </Link>
+        {/* Right: account icon */}
+        <div className="flex justify-end">
+          <AccountHeaderDropDown />
+        </div>
+      </div>
     </header>
   );
 }
