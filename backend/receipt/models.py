@@ -130,6 +130,22 @@ class ReceiptProduct(models.Model):
 
             product.save()
 
+        else:
+            price = self.price
+            amount = self.amount
+            discount = self.discount
+            total_price = self.total_price
+
+            old_instance = ReceiptProduct.objects.get(pk=self.pk)
+            old_instance.delete()
+            self.pk = None
+            self.price = price
+            self.amount = amount
+            self.discount = discount
+            self.total_price = total_price
+            super().save(*args, **kwargs)
+            return
+
         super().save(*args, **kwargs)
 
     def delete(self, *args, **kwargs):

@@ -1,5 +1,6 @@
 from rest_framework import serializers
 
+from product.models import Product
 from receipt.models import Receipt, ReceiptProduct
 from supermarket.models import Supermarket
 
@@ -21,15 +22,18 @@ class ReceiptSerializer(serializers.ModelSerializer):
 
 
 class ReceiptProductSerializer(serializers.ModelSerializer):
-    product = serializers.CharField(source='product.name')
-    receipt = serializers.SerializerMethodField()
+    product_name = serializers.CharField(source='product.name', read_only=True)
+    receipt_name = serializers.SerializerMethodField()
     supermarket = serializers.SerializerMethodField()
+    product = serializers.PrimaryKeyRelatedField(queryset=Product.objects.all(), write_only=True)
+    receipt = serializers.PrimaryKeyRelatedField(queryset=Receipt.objects.all(), write_only=True)
 
     class Meta:
         model = ReceiptProduct
-        fields = ['id', 'product', 'amount', 'price', 'discount', 'total_price', 'receipt', 'supermarket']
+        fields = ['id', 'product_name', 'product', 'amount', 'price', 'discount', 'total_price', 'receipt_name',
+                  'receipt', 'supermarket']
 
-    def get_receipt(self, obj):
+    def get_receipt_name(self, obj):
         return f'{obj.receipt.id}# {obj.receipt.user.username}, {obj.receipt.receipt_date}'
 
     def get_supermarket(self, obj):
