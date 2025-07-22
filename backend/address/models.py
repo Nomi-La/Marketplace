@@ -26,16 +26,37 @@ class Address(models.Model):
         else:
             return f'{self.street} {self.house_number}, {self.city} {self.zip_code}'
 
-    def save(self, *args, **kwargs):
+    def clean(self):
+
+        #preventing one address to belong to a user and supermarket
         if self.user and self.supermarket:
             raise ValidationError('An address must belong either to a user or to a supermarket – not both.')
 
         if self.supermarket:
-            existing = Address.objects.filter(supermarket=self.supermarket)
+
+            #cannot add an address for an existing supermarket
+            existing_supermarket = Address.objects.filter(supermarket=self.supermarket)
+
+            #preventing the creation of an the same address for a retail chain
+            chain = self.supermarket.retail_chain
+            supermarkets_in_chain = Supermarket.objects.filter(retail_chain=chain)
+            existing = Address.objects.filter(supermarket__in=supermarkets_in_chain,
+                                              street__iexact=self.street,
+                                              house_number=self.house_number,
+                                              zip_code=self.zip_code,
+                                              city__iexact=self.city)
+
             if self.pk:
+                existing_supermarket = existing_supermarket.exclude(pk=self.pk)
                 existing = existing.exclude(pk=self.pk)
+
+            if existing_supermarket.exists():
+                raise ValidationError("Address already exists for this supermarket!")
+
             if existing.exists():
-                raise ValidationError("Address already exits for this supermarket!")
+                raise ValidationError({
+                    "address": f"A {self.supermarket.retail_chain.name.title()} supermarket already exists at this address."
+                })
 
         elif self.user:
             existing = Address.objects.filter(user=self.user)
@@ -44,4 +65,6 @@ class Address(models.Model):
             if existing.exists():
                 raise ValidationError("Address already exits for this user!")
 
+    def save(self, *args, **kwargs):
+        self.full_clean()
         super().save(*args, **kwargs)
