@@ -25,4 +25,22 @@ class Supermarket(models.Model):
     name = models.CharField(max_length=255)
 
     def __str__(self):
-        return f"{self.name} ({self.retail_chain})"
+        return f"{self.id}. {self.name} ({self.retail_chain})"
+
+    def save(self, *args, **kwargs):
+
+        existing = Supermarket.objects.filter(name__iexact=self.name, retail_chain=self.retail_chain)
+        if self.pk:
+            existing = existing.exclude(pk=self.pk)
+        if existing.exists():
+            raise ValidationError("Supermarket on this name already exists!!")
+
+        # if we have an address
+        if getattr(self, 'address', None):
+            existing2 = Supermarket.objects.filter(retail_chain=self.retail_chain, address=self.address)
+            if self.pk:
+                existing2 = existing2.exclude(pk=self.pk)
+            if existing2.exists():
+                raise ValidationError("Supermarket already exists!!")
+
+        super().save(*args, **kwargs)

@@ -136,14 +136,13 @@ class ReceiptProduct(models.Model):
         product = self.product
         unit_price = self.calculate_unit()
         average = product.avg_price
-        reverse = average * 2
-        reversed_average = reverse - unit_price
+        reversed_average = (average * 2) - unit_price
         product.avg_price = reversed_average
 
-        if unit_price == product.lowest_price:
+        if round(unit_price) == round(product.lowest_price):
             product.lowest_price = product.lowest_last
 
-        elif unit_price == product.highest_price:
+        elif round(unit_price) == round(product.highest_price):
             product.highest_price = product.highest_last
 
         super().delete(*args, **kwargs)
