@@ -33,7 +33,7 @@ class Supermarket(models.Model):
         if self.pk:
             existing = existing.exclude(pk=self.pk)
         if existing.exists():
-            raise ValidationError("Supermarket already exists!!")
+            raise ValidationError("Supermarket on this name already exists!!")
 
         # if we have an address
         if getattr(self, 'address', None):

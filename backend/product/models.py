@@ -13,4 +13,4 @@ class Product(models.Model):
     # number of comparison -each receipt count as 1.
 
     def __str__(self):
-        return self.name.title()
+        return f'{self.id} {self.name.title()}'

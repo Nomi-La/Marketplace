@@ -20,14 +20,14 @@ class Address(models.Model):
 
     def __str__(self):
         if self.user:
-            return f'{self.user.username} - {self.street} - {self.zip_code}'
+            return f'{self.id}# {self.user.username} - {self.street} - {self.zip_code}'
         elif self.supermarket:
-            return f'{self.supermarket} - {self.street} - {self.zip_code}'
+            return f'{self.id}# {self.supermarket} - {self.street} - {self.zip_code}'
         else:
-            return f'{self.street} {self.house_number}, {self.city} {self.zip_code}'
+            return f'{self.id}# {self.street} {self.house_number}, {self.city} {self.zip_code}'
 
-    def clean(self):
 
+    def save(self, *args, **kwargs):
         # preventing one address to belong to a user and supermarket
         if self.user and self.supermarket:
             raise ValidationError('An address must belong either to a user or to a supermarket – not both.')
@@ -55,9 +55,7 @@ class Address(models.Model):
 
             if existing.exists():
                 Supermarket.objects.filter(id=self.supermarket.pk).delete()
-                raise ValidationError({
-                    "address": f"A {self.supermarket.retail_chain.name.title()} supermarket already exists at this address."
-                })
+                raise ValidationError(f"A {self.supermarket.retail_chain.name.title()} supermarket already exists at this address.")
 
         elif self.user:
             existing = Address.objects.filter(user=self.user)
@@ -66,6 +64,4 @@ class Address(models.Model):
             if existing.exists():
                 raise ValidationError("Address already exits for this user!")
 
-    def save(self, *args, **kwargs):
-        self.full_clean()
         super().save(*args, **kwargs)
