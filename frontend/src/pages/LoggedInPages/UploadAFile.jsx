@@ -73,7 +73,6 @@ const UploadFile = () => {
                             id="upload-input"
                             type="file"
                             accept="image/png, image/jpeg"
-                            capture="environment"
                             className="hidden"
                             onChange={handleFileChange}
                         />
