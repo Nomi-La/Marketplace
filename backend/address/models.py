@@ -19,3 +19,8 @@ class Address(models.Model):
 
     def __str__(self):
         return f'{self.user.username if self.user.username else self.supermarket} - {self.street} - {self.zip_code}'
+
+    def save(self, *args, **kwargs):
+        if self.user and self.supermarket:
+            raise ValueError('An address is uniq to one User OR supermarket, not both.')
+        super().save(*args, **kwargs)

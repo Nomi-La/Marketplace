@@ -15,7 +15,6 @@ export default function GeneralLayout() {
     "/home": "Home",
     "/settings": "Settings",
     "/account": "Account",
-    "/take-photo": "Scan your receipt",
     "/upload-file": "Upload your reciept",
     "/products/of-the-moment": "Products of the Moment",
     "/products/:productid": "product Name",
@@ -24,13 +23,23 @@ export default function GeneralLayout() {
   };
   const title = pageTitles[location.pathname] || "Receipt Marketplace";
 
+  // if we want to add other pages without header or footer we will just add the path
+  const hideHeaderAndFooter = ["/take-photo"];
+  const shouldHideHeaderFooter = hideHeaderAndFooter.includes(
+    location.pathname
+  );
+
   return (
     <div className="min-h-screen flex flex-col">
-      <MainHeader title={title} />
-      <div className="flex-1 min-h-[calc(100vh-160px)] bg-base-100">
+      {!shouldHideHeaderFooter && <MainHeader title={title} />}
+      <div
+        className={`flex-1 bg-base-100 ${
+          !shouldHideHeaderFooter ? "pt-10" : ""
+        }`}
+      >
         <Outlet />
       </div>
-      <MainFooter />
+      {!shouldHideHeaderFooter && <MainFooter />}
     </div>
   );
 }

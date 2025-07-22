@@ -3,11 +3,8 @@ import { Link } from "react-router-dom";
 
 function LandingPage() {
   return (
+    
     <div>
-      <h2 className="text-xl font-semibold mb-4">
-        Landing page for navigation
-      </h2>
-
       <ul
         style={{
           display: "flex",

@@ -1,14 +1,15 @@
+import base64
+import json
+import re
+from datetime import date
+
+from django.conf import settings
+from drf_yasg.utils import swagger_auto_schema
+from openai import OpenAI
 from rest_framework.decorators import api_view, permission_classes, parser_classes
 from rest_framework.parsers import MultiPartParser, FormParser
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
-from drf_yasg.utils import swagger_auto_schema
-from django.conf import settings
-from openai import OpenAI
-from datetime import date
-import base64
-import json
-import re
 
 from .serializers import ReceiptRequestSerializer, ReceiptResponseSerializer
 
