@@ -28,16 +28,16 @@ class Address(models.Model):
 
     def clean(self):
 
-        #preventing one address to belong to a user and supermarket
+        # preventing one address to belong to a user and supermarket
         if self.user and self.supermarket:
             raise ValidationError('An address must belong either to a user or to a supermarket – not both.')
 
         if self.supermarket:
 
-            #cannot add an address for an existing supermarket
+            # cannot add an address for an existing supermarket
             existing_supermarket = Address.objects.filter(supermarket=self.supermarket)
 
-            #preventing the creation of an the same address for a retail chain
+            # preventing the creation of an the same address for a retail chain
             chain = self.supermarket.retail_chain
             supermarkets_in_chain = Supermarket.objects.filter(retail_chain=chain)
             existing = Address.objects.filter(supermarket__in=supermarkets_in_chain,
