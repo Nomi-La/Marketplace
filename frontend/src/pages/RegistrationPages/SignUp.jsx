@@ -1,23 +1,17 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import userIcon from '../../assets/icons/user.png';
 import emailIcon from '../../assets/icons/email.png';
-import lockIcon from '../../assets/icons/lock.png';
-import eyeIcon from '../../assets/icons/eye.png';
-import eyeSlashIcon from '../../assets/icons/eye-slash.png';
-import signUpImage from '../../assets/images/SignUp.png'; // Or reuse SignIn.png if you don’t have one
+import signUpImage from '../../assets/images/SignUp.png';
 
 const SignUp = () => {
   const navigate = useNavigate();
-  const [showPassword, setShowPassword] = useState(false);
-  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
 
   const handleSignUp = (e) => {
     e.preventDefault();
-    // Handle sign-up logic here
-    navigate('/home');
+
+    // Navigate to confirmation page and pass email via state
+    navigate('/confirmation', { state: { email } });
   };
 
   return (
@@ -34,19 +28,11 @@ const SignUp = () => {
 
         <form onSubmit={handleSignUp} className="space-y-4">
           <div className="relative">
-            <img src={userIcon} alt="user" className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              placeholder="Full name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              required
-              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-400"
+            <img
+              src={emailIcon}
+              alt="email"
+              className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2"
             />
-          </div>
-
-          <div className="relative">
-            <img src={emailIcon} alt="email" className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="email"
               placeholder="Email address"
@@ -57,36 +43,22 @@ const SignUp = () => {
             />
           </div>
 
-          <div className="relative">
-            <img src={lockIcon} alt="lock" className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              type={showPassword ? 'text' : 'password'}
-              placeholder="Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              className="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-400"
-            />
-            <img
-              src={showPassword ? eyeSlashIcon : eyeIcon}
-              alt="toggle"
-              className="w-5 h-5 absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer"
-              onClick={() => setShowPassword(!showPassword)}
-            />
-          </div>
-
           <p className="text-xs text-center text-gray-500">
             By signing up, you agree to our{' '}
-            <span className="text-blue-600 underline cursor-pointer">Terms & Conditions</span>{' '}
+            <span className="text-blue-600 underline cursor-pointer">
+              Terms & Conditions
+            </span>{' '}
             and{' '}
-            <span className="text-blue-600 underline cursor-pointer">Privacy Policy</span>.
+            <span className="text-blue-600 underline cursor-pointer">
+              Privacy Policy
+            </span>.
           </p>
 
           <button
             type="submit"
             className="w-full bg-gradient-to-r from-blue-600 to-indigo-800 text-white py-2 rounded-full font-semibold shadow-md"
           >
-            Create Account
+            Sign Up
           </button>
         </form>
 
