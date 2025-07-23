@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-const ReceiptHistoryList = ({ receipts }) => {
+const ReceiptHistoryList = ({ receipts = [] }) => {
   const [openReceiptId, setOpenReceiptId] = useState(null);
   const [modalImageUrl, setModalImageUrl] = useState(null);
   const navigate = useNavigate();
@@ -18,33 +18,34 @@ const ReceiptHistoryList = ({ receipts }) => {
     <>
       <ul className="list bg-base-100 rounded-box shadow-md">
         {receipts.map((receipt) => {
-          const isOpen = openReceiptId === receipt.receipt_id;
+          const isOpen = openReceiptId === receipt.id;
 
           return (
             <li
-              key={receipt.receipt_id}
+              key={receipt.id} /* receipt.receipt_id} */
               className="bg-base-100 relative border-b transition-all"
             >
               <div
                 className="relative z-10 p-4 space-y-1 text-sm"
-                onClick={() => toggleOpen(receipt.receipt_id)}
+                onClick={() => toggleOpen(receipt.id)}
               >
                 {/* Header */}
                 <div className=" text-left flex justify-between items-start">
                   <div>
                     <div className="text-blue-600 font-semibold">
-                      {receipt.receipt_id}
+                      {receipt.id}
                     </div>
                     <div className="text-blue-800 uppercase font-bold">
-                      {receipt.store.name} {/* receipt.supermarket_name */}
+                      {receipt.supermarket_name} {/* receipt.store.name */}
                     </div>
                   </div>
                   <div className="text-right">
                     <p className="text-sm text-gray-600">
-                      {new Date(receipt.date).toLocaleDateString()} {/* receipt.receipt_date */}
+                      {receipt.receipt_date} {/* receipt.date */}
                     </p>
                     <p className="text-xl font-bold text-green-600">
-                      CHF {receipt.payment.total_ttc.toFixed(2)} {/* receipt.total */}
+                      CHF {receipt.total}{" "}
+                      {/* receipt.payment.total_ttc.toFixed(2) */}
                     </p>
                   </div>
                 </div>
@@ -62,14 +63,13 @@ const ReceiptHistoryList = ({ receipts }) => {
                     <div className="flex justify-between items-center">
                       <p className="font-medium">
                         <span className="font-semibold">Uploaded:</span>{" "}
-                        {new Date(
-                          receipt.uploaded_at || receipt.date
-                        ).toLocaleDateString()}
-                      </p> {/* receipt.upload_date */}
+                        {receipt.upload_date}
+                      </p>
+                      {/* receipt.uploaded_at */}
                       <button
                         onClick={(e) => {
                           e.stopPropagation();
-                          goToDetails(receipt.receipt_id);  /* receipt.id */
+                          goToDetails(receipt.id); /* receipt.receipt_id */
                         }}
                         className="inline-block px-3 py-1 text-sm font-semibold text-white bg-primary rounded hover:bg-primary-focus transition"
                       >
@@ -82,34 +82,45 @@ const ReceiptHistoryList = ({ receipts }) => {
                       {/* Image */}
                       <div className="w-1/4 max-h-40 bg-black flex justify-center items-center rounded">
                         <img
-                          src={receipt.image_url || "/placeholder.png"} /* receipt.image */
+                          src={
+                            receipt.image || "/placeholder.png"
+                          } /* receipt.image_url */
                           alt="Receipt"
                           onClick={(e) => {
                             e.stopPropagation();
-                            setModalImageUrl(receipt.image_url); /* receipt.image */
+                            setModalImageUrl(
+                              receipt.image
+                            ); /* receipt.image_url */
                           }}
                           className="max-h-40 object-contain cursor-pointer hover:opacity-80 transition"
                         />
                       </div>
                       {/* Top 3 products */}
                       <div className="flex flex-col items-end gap-2 font-semibold text-right w-1/2">
-                        {receipt.items /* receipt.receipt_products */
+                        {receipt.receipt_products /* receipt.items */
                           .slice()
-                          .sort((a, b) => b.unit_price - a.unit_price) /* b.price - a.price */
-                          .slice(0, 3)
-                          .map((item, index) => ( /* product, without including index, cause we have the id of the receipt product */
-                            <div
-                              key={item.name} /* product.id */
-                              className="flex items-center gap-2"
-                            >
-                              <span>{item.name}</span> {/* product.name */}
-                              <span className="text-lg">
-                                {index === 0 && "🥇"}
-                                {index === 1 && "🥈"}
-                                {index === 2 && "🥉"}
-                              </span>
-                            </div>
-                          ))}
+                          .sort(
+                            (a, b) => b.price - a.price
+                          ) /* we will need the implementation of logic behind the most convenients product in that moment in that list */
+                          .slice(0, 3) /* unit_price */
+                          .map(
+                            (
+                              item,
+                              index /* product, without including index, cause we have the id of the receipt product */
+                            ) => (
+                              <div
+                                key={`${item.name}-${receipt.id}`} /* product.id */
+                                className="flex items-center gap-2"
+                              >
+                                <span>{item.name}</span> {/* product.name */}
+                                <span className="text-lg">
+                                  {index === 0 && "🥇"}
+                                  {index === 1 && "🥈"}
+                                  {index === 2 && "🥉"}
+                                </span>
+                              </div>
+                            )
+                          )}
                       </div>
                     </div>
                   </div>

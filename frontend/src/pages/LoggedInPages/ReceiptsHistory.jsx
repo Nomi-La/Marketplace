@@ -22,7 +22,7 @@ function ReceiptsHistory() {
 
   return (
     <>
-      <ReceiptHistoryList receipts={receipts} />
+      <ReceiptHistoryList receipts={data.results} />
       {/* we will pass data.results when we will have receipts in our backend */}
     </>
   );
