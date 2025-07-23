@@ -12,16 +12,18 @@ class ProductListOrCreateView(FilterMixin, ListCreateAPIView):
     serializer_class = ProductDefaultSerializer
     permission_classes = [IsAuthenticated]
     filter_fields = {
-        "name": 'name__icontains', # product name
+        "name": 'name__icontains',  # product name
 
-        'supermarket': 'receipt_products__receipt__supermarket__name__icontains', # supermarket name
+        'supermarket': 'receipt_products__receipt__supermarket__name__icontains',  # supermarket name
 
-        'supermarket_address': ['receipt_products__receipt__supermarket__address__street__icontains', #supermarket street
-                                'receipt_products__receipt__supermarket__address__zip_code__icontains', #supermarket zip-code
-                                'receipt_products__receipt__supermarket__address__city__icontains' #supermarket city
+        'supermarket_address': ['receipt_products__receipt__supermarket__address__street__icontains',
+                                # supermarket street
+                                'receipt_products__receipt__supermarket__address__zip_code__icontains',
+                                # supermarket zip-code
+                                'receipt_products__receipt__supermarket__address__city__icontains'  # supermarket city
                                 ],
 
-        'supermarket_id': 'receipt_products__receipt__supermarket__id', #supermarket id -unique
+        'supermarket_id': 'receipt_products__receipt__supermarket__id',  # supermarket id -unique
 
         # search examples:
         # product name: /?name=milk
