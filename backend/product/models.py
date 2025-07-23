@@ -24,3 +24,6 @@ class ProductMarket(models.Model):
     price = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     discount_price = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     date = models.CharField(max_length=100, default='-')
+
+    def __str__(self):
+        return f'{self.id}> {self.product.name.title()}, {self.supermarket.name}'

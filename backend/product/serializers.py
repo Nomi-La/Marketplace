@@ -35,4 +35,4 @@ class ProductMarketSerializer(serializers.ModelSerializer):
                   'price', 'discount_price', 'date']
 
     def get_receipt_products(self, obj):
-        return obj.receipt_products.objects.all().count()
+        return obj.receipt_products.all().count()

@@ -20,9 +20,9 @@ class Address(models.Model):
 
     def __str__(self):
         if self.user:
-            return f'{self.id}# {self.user.username} - {self.street} - {self.zip_code}'
+            return f'{self.id}# <<<USER>>> {self.user.username.title()} <<<{self.street} - {self.zip_code}'
         elif self.supermarket:
-            return f'{self.id}# {self.supermarket} - {self.street} - {self.zip_code}'
+            return f'{self.id}# <<<SUPERMARKET>>> {self.supermarket.name.title()} <<<{self.street} - {self.zip_code}'
         else:
             return f'{self.id}# {self.street} {self.house_number}, {self.city} {self.zip_code}'
 

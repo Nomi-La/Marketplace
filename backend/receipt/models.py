@@ -170,4 +170,4 @@ class ReceiptProduct(models.Model):
         product.save()
 
     def __str__(self):
-        return f"{self.id}. {self.product.name} on {self.receipt.receipt_date} - Receipt #{self.receipt.id} - {self.receipt.user.username}"
+        return f"{self.id}> {self.product.name} on {self.receipt.receipt_date} - Receipt #{self.receipt.id} - {self.receipt.user.username}"
