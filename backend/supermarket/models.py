@@ -1,12 +1,10 @@
 from django.core.exceptions import ValidationError
 from django.db import models
 
-from product.models import Product
-
 
 class RetailChain(models.Model):
     name = models.CharField(max_length=255)
-    products = models.ManyToManyField(Product, blank=True, related_name='retail_chains')
+    products = models.ManyToManyField('product.Product', blank=True, related_name='retail_chains')
 
     def __str__(self):
         return self.name
