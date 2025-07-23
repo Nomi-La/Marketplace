@@ -4,6 +4,7 @@ from rest_framework.permissions import IsAuthenticated
 from product.models import Product, ProductMarket
 from product.permissions import OnlyAdminDelete
 from product.serializers import ProductDefaultSerializer, ProductMarketSerializer
+from supermarket.permissions import IsAdminOrReadOnly
 from utils.fitler_mixin import FilterMixin
 
 
@@ -35,6 +36,11 @@ class ProductMarketListCreateView(FilterMixin, ListCreateAPIView):
 
         'supermarket_id': 'supermarket__id',  # supermarket id -unique
     }
+
+class ProductMarketGetPatchDeleteView(RetrieveUpdateDestroyAPIView):
+    queryset = ProductMarket.objects.all()
+    serializer_class = ProductMarketSerializer
+    permission_classes = [IsAdminOrReadOnly]
 
 
 
