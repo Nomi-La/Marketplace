@@ -1,4 +1,4 @@
-from django.core.exceptions import ValidationError, ObjectDoesNotExist
+from django.core.exceptions import ValidationError
 from django.db import models
 
 from product.models import Product, ProductMarket
@@ -148,7 +148,7 @@ class ReceiptProduct(models.Model):
                 )
                 new_pm.save()
                 self.product_market = new_pm
-            #product market price update
+            # product market price update
             if self.discount:
                 if self.product_market.discount_price:
                     self.product_market.last_discount_p = self.product_market.discount_price
