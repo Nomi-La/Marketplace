@@ -1,24 +1,25 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import userIcon from '../../assets/icons/user.png';
 import emailIcon from '../../assets/icons/email.png';
 import lockIcon from '../../assets/icons/lock.png';
 import eyeIcon from '../../assets/icons/eye.png';
 import eyeSlashIcon from '../../assets/icons/eye-slash.png';
-import signUpImage from '../../assets/images/SignUp.png'; // Or reuse SignIn.png if you don’t have one
+import signUpImage from '../../assets/images/SignUp.png';
 
 const CreateAccount = () => {
   const navigate = useNavigate();
+  const location = useLocation(); // ✅ Get email from navigation state
   const [showPassword, setShowPassword] = useState(false);
   const [code, setCode] = useState('');
   const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState(location.state?.email || '');
   const [password, setPassword] = useState('');
   const [repeatPassword, setRepeatPassword] = useState('');
 
   const handleSignUp = (e) => {
     e.preventDefault();
-    // Handle sign-up logic here
+    // Handle account creation logic here
     navigate('/home');
   };
 
@@ -35,8 +36,9 @@ const CreateAccount = () => {
         </p>
 
         <form onSubmit={handleSignUp} className="space-y-4">
+
           <div className="relative">
-            <img src={userIcon} alt="user" className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2" />
+            <img src={userIcon} alt="code" className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Validation Code"
@@ -46,6 +48,7 @@ const CreateAccount = () => {
               className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-400"
             />
           </div>
+
           <div className="relative">
             <img src={userIcon} alt="user" className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
@@ -87,6 +90,7 @@ const CreateAccount = () => {
               onClick={() => setShowPassword(!showPassword)}
             />
           </div>
+
           <div className="relative">
             <img src={lockIcon} alt="lock" className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2" />
             <input

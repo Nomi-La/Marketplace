@@ -23,6 +23,9 @@ import SignIn from "../pages/RegistrationPages/SignIn.jsx";
 import SignUp from "../pages/RegistrationPages/SignUp.jsx";
 import ForgPass from "../pages/RegistrationPages/ForgetPassword.jsx";
 import CreateAccount from "../pages/RegistrationPages/CreateAcoount.jsx";
+import ConfirmationPage from "../pages/RegistrationPages/ConfirmationPage.jsx";
+import ResetConfirmation from "../pages/RegistrationPages/ResetConfirmation.jsx";
+import ResetPassword from "../pages/RegistrationPages/ResetPassword.jsx";
 
 const PageRoutes = () => {
   return (
@@ -49,6 +52,9 @@ const PageRoutes = () => {
         <Route path="/signup" element={<SignUp />}></Route>
         <Route path="/forgpass" element={<ForgPass />}></Route>
         <Route path="/createaccount" element={<CreateAccount />}></Route>
+        <Route path="/confirmation" element={<ConfirmationPage />}></Route>
+        <Route path="/resetconfirm" element={<ResetConfirmation />}></Route>
+        <Route path="/resetpass" element={<ResetPassword />}></Route>
 
         <Route path="*" element={<NotFound />} />
       </Routes>

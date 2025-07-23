@@ -1,11 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import userIcon from '../../assets/icons/user.png';
 import emailIcon from '../../assets/icons/email.png';
-import lockIcon from '../../assets/icons/lock.png';
-import eyeIcon from '../../assets/icons/eye.png';
-import eyeSlashIcon from '../../assets/icons/eye-slash.png';
-import signUpImage from '../../assets/images/SignUp.png'; // Or reuse SignIn.png if you don’t have one
+import signUpImage from '../../assets/images/SignUp.png';
 
 const SignUp = () => {
   const navigate = useNavigate();
@@ -13,8 +9,9 @@ const SignUp = () => {
 
   const handleSignUp = (e) => {
     e.preventDefault();
-    // Handle sign-up logic here
-    navigate('/home');
+
+    // Navigate to confirmation page and pass email via state
+    navigate('/confirmation', { state: { email } });
   };
 
   return (
@@ -30,9 +27,12 @@ const SignUp = () => {
         </p>
 
         <form onSubmit={handleSignUp} className="space-y-4">
-
           <div className="relative">
-            <img src={emailIcon} alt="email" className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2" />
+            <img
+              src={emailIcon}
+              alt="email"
+              className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2"
+            />
             <input
               type="email"
               placeholder="Email address"
@@ -45,16 +45,20 @@ const SignUp = () => {
 
           <p className="text-xs text-center text-gray-500">
             By signing up, you agree to our{' '}
-            <span className="text-blue-600 underline cursor-pointer">Terms & Conditions</span>{' '}
+            <span className="text-blue-600 underline cursor-pointer">
+              Terms & Conditions
+            </span>{' '}
             and{' '}
-            <span className="text-blue-600 underline cursor-pointer">Privacy Policy</span>.
+            <span className="text-blue-600 underline cursor-pointer">
+              Privacy Policy
+            </span>.
           </p>
 
           <button
             type="submit"
             className="w-full bg-gradient-to-r from-blue-600 to-indigo-800 text-white py-2 rounded-full font-semibold shadow-md"
           >
-            Create Account
+            Sign Up
           </button>
         </form>
 
