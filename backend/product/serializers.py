@@ -19,8 +19,8 @@ class ProductDefaultSerializer(serializers.ModelSerializer):
     def get_products_count(self, obj):
         return obj.receipt_products.all().count()
 
-class ProductMarketSerializer(serializers.ModelSerializer):
 
+class ProductMarketSerializer(serializers.ModelSerializer):
     receipt_products = serializers.SerializerMethodField()
     product = serializers.PrimaryKeyRelatedField(queryset=Product.objects.all(), write_only=True)
     supermarket = serializers.PrimaryKeyRelatedField(queryset=Supermarket.objects.all(), write_only=True)

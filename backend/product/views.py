@@ -22,6 +22,7 @@ class ProductGetPatchDeleteView(RetrieveUpdateDestroyAPIView):
     serializer_class = ProductDefaultSerializer
     permission_classes = [OnlyAdminDelete, IsAuthenticated]
 
+
 class ProductMarketListCreateView(FilterMixin, ListCreateAPIView):
     queryset = ProductMarket.objects.all()
     serializer_class = ProductMarketSerializer
@@ -37,17 +38,15 @@ class ProductMarketListCreateView(FilterMixin, ListCreateAPIView):
         'supermarket_id': 'supermarket__id',  # supermarket id -unique
     }
 
+
 class ProductMarketGetPatchDeleteView(RetrieveUpdateDestroyAPIView):
     queryset = ProductMarket.objects.all()
     serializer_class = ProductMarketSerializer
     permission_classes = [IsAdminOrReadOnly]
 
-
-
-
 # search examples:
-        # product name: /?name=milk
-        # supermarket name: /?supermarket=Migros
-        # supermarket city /?supermarket_address=Zurich
-        # supermarket exact id: /?supermarket_id=7
-        # combined search: /?name=milk&supermarket_address=Zurich
+# product name: /?name=milk
+# supermarket name: /?supermarket=Migros
+# supermarket city /?supermarket_address=Zurich
+# supermarket exact id: /?supermarket_id=7
+# combined search: /?name=milk&supermarket_address=Zurich

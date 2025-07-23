@@ -63,10 +63,10 @@ class ReceiptProduct(models.Model):
 
     total_price = models.DecimalField(max_digits=10, decimal_places=2)
     product_market = models.ForeignKey(ProductMarket,
-                                            on_delete=models.SET_NULL,
-                                            related_name='receipt_products',
-                                            blank=True,
-                                            null=True)
+                                       on_delete=models.SET_NULL,
+                                       related_name='receipt_products',
+                                       blank=True,
+                                       null=True)
 
     class Meta:
         unique_together = ('receipt', 'product')

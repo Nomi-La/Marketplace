@@ -5,7 +5,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('product', '0006_marketproduct'),
         ('receipt', '0004_remove_receiptproduct_supermarket_product_and_more'),
@@ -19,11 +18,13 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='marketproduct',
             name='product',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='market_products', to='product.product'),
+            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='market_products',
+                                    to='product.product'),
         ),
         migrations.AddField(
             model_name='marketproduct',
             name='supermarket',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='market_products', to='supermarket.supermarket'),
+            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='market_products',
+                                    to='supermarket.supermarket'),
         ),
     ]
