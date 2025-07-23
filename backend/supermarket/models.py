@@ -19,7 +19,6 @@ class RetailChain(models.Model):
             raise ValidationError(f"{self.name.title()} is already on out list!")
         super().save(*args, **kwargs)
 
-
 class Supermarket(models.Model):
     retail_chain = models.ForeignKey(RetailChain, on_delete=models.CASCADE, related_name='supermarkets')
     name = models.CharField(max_length=255)
