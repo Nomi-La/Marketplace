@@ -1,4 +1,4 @@
-from django.core.exceptions import ValidationError
+from django.core.exceptions import ValidationError, ObjectDoesNotExist
 from django.db import models
 
 from product.models import Product, ProductMarket
@@ -111,11 +111,11 @@ class ReceiptProduct(models.Model):
         if amount == 0:
             raise ValueError("Amount cannot be zero – a product must be purchased in a positive quantity.")
 
-        # the migros calculation
         product.highest_last = product.highest_price
         product.lowest_last = product.lowest_price
 
         if self._state.adding:
+            # product update
             if product.avg_price:
                 product.avg_price = round((unit_price + product.avg_price) / 2, 2)
             else:
@@ -135,21 +135,32 @@ class ReceiptProduct(models.Model):
 
             product.save()
 
-        else:
-            price = self.price
-            amount = self.amount
-            discount = self.discount
-            total_price = self.total_price
+            # product-market update:
+            try:
+                existing_pm = ProductMarket.objects.get(product=self.product, supermarket=self.receipt.supermarket)
+                self.product_market = existing_pm
+                existing_pm.save()
 
-            old_instance = ReceiptProduct.objects.get(pk=self.pk)
-            old_instance.delete()
-            self.pk = None
-            self.price = price
-            self.amount = amount
-            self.discount = discount
-            self.total_price = total_price
-            super().save(*args, **kwargs)
-            return
+            except ProductMarket.DoesNotExist:
+                new_pm = ProductMarket(
+                    product=self.product,
+                    supermarket=self.receipt.supermarket
+                )
+                new_pm.save()
+                self.product_market = new_pm
+            #product market price update
+            if self.discount:
+                if self.product_market.discount_price:
+                    self.product_market.last_discount_p = self.product_market.discount_price
+                self.product_market.discount_price = unit_price
+                self.product_market.price = None
+            else:
+                if self.product_market.price:
+                    self.product_market.last_price = self.product_market.price
+                self.product_market.price = unit_price
+                self.product_market.discount_price = None
+
+            self.product_market.save()
 
         super().save(*args, **kwargs)
 

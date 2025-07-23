@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError
 from django.db import models
 
 
@@ -25,6 +26,17 @@ class ProductMarket(models.Model):
     price = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     discount_price = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     date = models.CharField(max_length=100, default='-')
+    last_price = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    last_discount_p = models.DecimalField(max_digits=10, decimal_places=2, default=0)
 
     def __str__(self):
         return f'{self.id}> {self.product.name.title()}, {self.supermarket.name}'
+
+    def save(self, *args, **kwargs):
+        existing = ProductMarket.objects.filter(product=self.product, supermarket=self.supermarket)
+        if self.pk:
+            existing = existing.exclude(pk=self.pk)
+        if existing.exists():
+            raise ValidationError(
+                "The product-market already exists")
+        super().save(*args, **kwargs)
