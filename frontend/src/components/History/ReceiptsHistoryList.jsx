@@ -13,6 +13,7 @@ const ReceiptHistoryList = ({ receipts }) => {
   const goToDetails = (receiptId) => {
     navigate(`/receipts/${receiptId}`);
   };
+
   return (
     <>
       <ul className="list bg-base-100 rounded-box shadow-md">
@@ -35,15 +36,15 @@ const ReceiptHistoryList = ({ receipts }) => {
                       {receipt.receipt_id}
                     </div>
                     <div className="text-blue-800 uppercase font-bold">
-                      {receipt.store.name}
+                      {receipt.store.name} {/* receipt.supermarket_name */}
                     </div>
                   </div>
                   <div className="text-right">
                     <p className="text-sm text-gray-600">
-                      {new Date(receipt.date).toLocaleDateString()}
+                      {new Date(receipt.date).toLocaleDateString()} {/* receipt.receipt_date */}
                     </p>
                     <p className="text-xl font-bold text-green-600">
-                      CHF {receipt.payment.total_ttc.toFixed(2)}
+                      CHF {receipt.payment.total_ttc.toFixed(2)} {/* receipt.total */}
                     </p>
                   </div>
                 </div>
@@ -64,11 +65,11 @@ const ReceiptHistoryList = ({ receipts }) => {
                         {new Date(
                           receipt.uploaded_at || receipt.date
                         ).toLocaleDateString()}
-                      </p>
+                      </p> {/* receipt.upload_date */}
                       <button
                         onClick={(e) => {
                           e.stopPropagation();
-                          goToDetails(receipt.receipt_id);
+                          goToDetails(receipt.receipt_id);  /* receipt.id */
                         }}
                         className="inline-block px-3 py-1 text-sm font-semibold text-white bg-primary rounded hover:bg-primary-focus transition"
                       >
@@ -81,27 +82,27 @@ const ReceiptHistoryList = ({ receipts }) => {
                       {/* Image */}
                       <div className="w-1/4 max-h-40 bg-black flex justify-center items-center rounded">
                         <img
-                          src={receipt.image_url || "/placeholder.png"}
+                          src={receipt.image_url || "/placeholder.png"} /* receipt.image */
                           alt="Receipt"
                           onClick={(e) => {
                             e.stopPropagation();
-                            setModalImageUrl(receipt.image_url);
+                            setModalImageUrl(receipt.image_url); /* receipt.image */
                           }}
                           className="max-h-40 object-contain cursor-pointer hover:opacity-80 transition"
                         />
                       </div>
                       {/* Top 3 products */}
                       <div className="flex flex-col items-end gap-2 font-semibold text-right w-1/2">
-                        {receipt.items
+                        {receipt.items /* receipt.receipt_products */
                           .slice()
-                          .sort((a, b) => b.unit_price - a.unit_price)
+                          .sort((a, b) => b.unit_price - a.unit_price) /* b.price - a.price */
                           .slice(0, 3)
-                          .map((item, index) => (
+                          .map((item, index) => ( /* product, without including index, cause we have the id of the receipt product */
                             <div
-                              key={item.name}
+                              key={item.name} /* product.id */
                               className="flex items-center gap-2"
                             >
-                              <span>{item.name}</span>
+                              <span>{item.name}</span> {/* product.name */}
                               <span className="text-lg">
                                 {index === 0 && "🥇"}
                                 {index === 1 && "🥈"}

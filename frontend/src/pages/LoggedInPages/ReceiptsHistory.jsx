@@ -1,5 +1,6 @@
 import ReceiptHistoryList from "../../components/History/ReceiptsHistoryList";
-import receipts from "../../dummydata/receipt.json"
+
+import receipts from "../../dummydata/receipt.json" //DUMMYDATA
 
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -15,13 +16,14 @@ function ReceiptsHistory() {
   }, [dispatch, status]);
 
   if (status === "loading") return <span className="loading loading-dots loading-xl"></span>;
-  if (status === "failed") return <p>Error: {error}</p>;
+  if (status === "failed") return <p>Error {error.detail}</p>
 
   console.log(JSON.stringify(data, null, 2))
 
   return (
     <>
       <ReceiptHistoryList receipts={receipts} />
+      {/* we will pass data.results when we will have receipts in our backend */}
     </>
   );
 }
