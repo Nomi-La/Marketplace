@@ -40,9 +40,9 @@ const PageRoutes = () => {
             path="products/of-the-moment"
             element={<ProductsOfTheMoment />}
           />
-          <Route path="products/:productid" element={<SingleProductPage />} />
+          <Route path="products/:productId" element={<SingleProductPage />} />
           <Route path="receipts/history" element={<ReceiptsHistory />} />
-          <Route path="receipts/:receiptid" element={<SingleReceiptPage />} />
+          <Route path="receipts/:receiptId" element={<SingleReceiptPage />} />
           <Route path="take-photo" element={<TakePhoto />} />
           <Route path="upload-file" element={<UploadFile />} />
         </Route>
