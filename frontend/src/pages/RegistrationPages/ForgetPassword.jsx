@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import emailIcon from '../../assets/icons/email.png';
-import forgPassImage from '../../assets/images/ForgPass.png'; // Use a password-reset themed image
+import forgPassImage from '../../assets/images/ForgPass.png';
 
 const ForgPass = () => {
   const navigate = useNavigate();
@@ -9,9 +9,11 @@ const ForgPass = () => {
 
   const handleReset = (e) => {
     e.preventDefault();
-    // Logic to handle password reset goes here
-    // e.g., call API to send password reset email
-    navigate('/'); // Go back to Sign In page after submitting
+
+    // Simulate sending validation code to email (or call your API here)
+
+    // Navigate to reset confirmation screen
+    navigate('/resetconfirm', { state: { email } });
   };
 
   return (
@@ -43,7 +45,7 @@ const ForgPass = () => {
             type="submit"
             className="w-full bg-gradient-to-r from-blue-600 to-indigo-800 text-white py-2 rounded-full font-semibold shadow-md"
           >
-            Send Reset Link
+            Send Validation Code
           </button>
         </form>
 

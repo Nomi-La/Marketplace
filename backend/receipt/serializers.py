@@ -1,19 +1,36 @@
 from rest_framework import serializers
 
+from product.models import Product
 from receipt.models import Receipt, ReceiptProduct
 from supermarket.models import Supermarket
+
+
+class SupermarketCustomSerializer(serializers.ModelSerializer):
+    address = serializers.SerializerMethodField()
+    retail_chain = serializers.CharField(source='retail_chain.name')
+
+    class Meta:
+        model = Supermarket
+        fields = ['id', 'name', 'address', 'retail_chain']
+        read_only_fields = ['name', 'address', 'retail_chain']
+
+    def get_address(self, obj):
+        if not hasattr(obj, 'address') or obj.address is None:
+            return None
+        address = obj.address
+        return f'{address.street} {address.house_number}, {address.zip_code}, {address.city}'
 
 
 class ReceiptSerializer(serializers.ModelSerializer):
     user = serializers.CharField(source='user.username', read_only=True)
     receipt_products = serializers.SerializerMethodField()
-    supermarket_name = serializers.CharField(source='supermarket.name', read_only=True)
-    upload_date = serializers.DateTimeField(format="%d %B %Y, %H:%M", read_only=True)  # "18 July 2025, 14:32"
+    supermarkets = SupermarketCustomSerializer(source='supermarket', read_only=True)
     supermarket = serializers.PrimaryKeyRelatedField(queryset=Supermarket.objects.all(), write_only=True)
+    upload_date = serializers.DateTimeField(format="%d %B %Y, %H:%M", read_only=True)  # "18 July 2025, 14:32"
 
     class Meta:
         model = Receipt
-        fields = ['id', 'user', 'image', 'supermarket', 'supermarket_name', 'total', 'receipt_date', 'upload_date',
+        fields = ['id', 'user', 'image', 'supermarkets', 'supermarket', 'total', 'receipt_date', 'upload_date',
                   'receipt_products']
 
     def get_receipt_products(self, obj):
@@ -21,15 +38,18 @@ class ReceiptSerializer(serializers.ModelSerializer):
 
 
 class ReceiptProductSerializer(serializers.ModelSerializer):
-    product = serializers.CharField(source='product.name')
-    receipt = serializers.SerializerMethodField()
+    product_name = serializers.CharField(source='product.name', read_only=True)
+    receipt_name = serializers.SerializerMethodField()
     supermarket = serializers.SerializerMethodField()
+    product = serializers.PrimaryKeyRelatedField(queryset=Product.objects.all(), write_only=True)
+    receipt = serializers.PrimaryKeyRelatedField(queryset=Receipt.objects.all(), write_only=True)
 
     class Meta:
         model = ReceiptProduct
-        fields = ['id', 'product', 'amount', 'price', 'discount', 'total_price', 'receipt', 'supermarket']
+        fields = ['id', 'product_name', 'product', 'amount', 'price', 'discount', 'total_price', 'receipt_name',
+                  'receipt', 'supermarket']
 
-    def get_receipt(self, obj):
+    def get_receipt_name(self, obj):
         return f'{obj.receipt.id}# {obj.receipt.user.username}, {obj.receipt.receipt_date}'
 
     def get_supermarket(self, obj):

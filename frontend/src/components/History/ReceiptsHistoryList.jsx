@@ -1,118 +1,103 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-const ReceiptHistoryList = ({ receipts }) => {
+const ReceiptHistoryList = ({ receipts = [] }) => {
   const [openReceiptId, setOpenReceiptId] = useState(null);
   const [modalImageUrl, setModalImageUrl] = useState(null);
+
   const navigate = useNavigate();
 
-  const toggleOpen = (receiptId) => {
-    setOpenReceiptId((prevId) => (prevId === receiptId ? null : receiptId));
+  const toggleOpen = (receiptID) => {
+    const isCurrentlyOpen = openReceiptId === receiptID;
+    const newOpenId = isCurrentlyOpen ? null : receiptID;
+    setOpenReceiptId(newOpenId);
   };
 
   const goToDetails = (receiptId) => {
     navigate(`/receipts/${receiptId}`);
   };
+
   return (
     <>
       <ul className="list bg-base-100 rounded-box shadow-md">
         {receipts.map((receipt) => {
-          const isOpen = openReceiptId === receipt.receipt_id;
+          const isOpen = openReceiptId === receipt.id;
 
           return (
             <li
-              key={receipt.receipt_id}
+              key={receipt.id}
               className="bg-base-100 relative border-b transition-all"
             >
               <div
-                className="relative z-10 p-4 space-y-1 text-sm"
-                onClick={() => toggleOpen(receipt.receipt_id)}
+                onClick={() => toggleOpen(receipt.id)}
+                className={`flex justify-between items-start p-3 overflow-hidden transition-all duration-500 ease-in-out ${
+                  isOpen ? "max-h-[800px] opacity-100" : ""
+                }`}
               >
-                {/* Header */}
-                <div className=" text-left flex justify-between items-start">
-                  <div>
-                    <div className="text-blue-600 font-semibold">
-                      {receipt.receipt_id}
-                    </div>
-                    <div className="text-blue-800 uppercase font-bold">
-                      {receipt.store.name}
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-sm text-gray-600">
-                      {new Date(receipt.date).toLocaleDateString()}
+                {/* LEFT PART */}
+                {isOpen ? (
+                  <div className="text-left flex-cols space-y-2">
+                    <p className="text-blue-700 font-bold">
+                      {receipt.supermarkets.name}
                     </p>
-                    <p className="text-xl font-bold text-green-600">
-                      CHF {receipt.payment.total_ttc.toFixed(2)}
+                    <p className="text-blue-500 font-semibold">
+                      {receipt.supermarkets.address}
                     </p>
-                  </div>
-                </div>
-
-                {/* Expanded content */}
-                <div
-                  className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                    isOpen
-                      ? "max-h-[800px] mt-4 opacity-100"
-                      : "max-h-0 opacity-0"
-                  }`}
-                >
-                  <div className="flex flex-col gap-3 text-sm">
-                    {/* Uploaded + Button */}
-                    <div className="flex justify-between items-center">
-                      <p className="font-medium">
-                        <span className="font-semibold">Uploaded:</span>{" "}
-                        {new Date(
-                          receipt.uploaded_at || receipt.date
-                        ).toLocaleDateString()}
-                      </p>
-                      <button
+                    <div className="w-1/4 max-h-40 bg-black flex justify-center items-center rounded">
+                      <img
+                        src={receipt.image || "/placeholder.png"}
+                        alt="Receipt"
                         onClick={(e) => {
                           e.stopPropagation();
-                          goToDetails(receipt.receipt_id);
+                          setModalImageUrl(receipt.image);
                         }}
-                        className="inline-block px-3 py-1 text-sm font-semibold text-white bg-primary rounded hover:bg-primary-focus transition"
-                      >
-                        View Details
-                      </button>
-                    </div>
-
-                    {/* Image + Products */}
-                    <div className="flex justify-between items-start gap-4">
-                      {/* Image */}
-                      <div className="w-1/4 max-h-40 bg-black flex justify-center items-center rounded">
-                        <img
-                          src={receipt.image_url || "/placeholder.png"}
-                          alt="Receipt"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setModalImageUrl(receipt.image_url);
-                          }}
-                          className="max-h-40 object-contain cursor-pointer hover:opacity-80 transition"
-                        />
-                      </div>
-                      {/* Top 3 products */}
-                      <div className="flex flex-col items-end gap-2 font-semibold text-right w-1/2">
-                        {receipt.items
-                          .slice()
-                          .sort((a, b) => b.unit_price - a.unit_price)
-                          .slice(0, 3)
-                          .map((item, index) => (
-                            <div
-                              key={item.name}
-                              className="flex items-center gap-2"
-                            >
-                              <span>{item.name}</span>
-                              <span className="text-lg">
-                                {index === 0 && "🥇"}
-                                {index === 1 && "🥈"}
-                                {index === 2 && "🥉"}
-                              </span>
-                            </div>
-                          ))}
-                      </div>
+                        className="max-h-40 object-contain cursor-pointer hover:opacity-80 transition"
+                      />
                     </div>
                   </div>
-                </div>
+                ) : (
+                  <div className="flex-cols text-left space-y-2">
+                    <p className="text-blue-700 font-bold">
+                      <span className="text-blue-500 font-semibold">
+                        {receipt.id} <span></span>
+                      </span>
+                      {receipt.supermarkets.name}{" "}
+                    </p>
+                  </div>
+                )}
+                {/* RIGHT PART */}
+                {isOpen ? (
+                  <div className="flex-cols text-right space-y-2">
+                    <p className="text-sm text-gray-600">
+                      Date: {receipt.receipt_date}
+                    </p>
+                    <p className="text-xl font-bold text-green-600">
+                      {receipt.total} CHF
+                    </p>
+                    <p className="font-medium">
+                      Uploaded: {receipt.upload_date}
+                    </p>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        console.log("Navigating to:", receipt.id);
+                        goToDetails(receipt.id);
+                      }}
+                      className="inline-block px-3 py-1 text-sm font-semibold text-white bg-primary rounded hover:bg-primary-focus transition"
+                    >
+                      View Details
+                    </button>
+                  </div>
+                ) : (
+                  <div className="flex-cols text-right space-y-2">
+                    <p className="text-sm text-gray-600">
+                      {receipt.receipt_date}
+                    </p>
+                    <p className="text-xl font-bold text-green-600">
+                      {receipt.total} CHF
+                    </p>
+                  </div>
+                )}
               </div>
             </li>
           );

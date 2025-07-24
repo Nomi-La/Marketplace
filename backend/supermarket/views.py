@@ -22,6 +22,16 @@ class SupermarketGetOrCreateView(ListCreateAPIView):
     queryset = Supermarket.objects.all()
     serializer_class = SupermarketDefaultSerializer
     permission_classes = [IsAuthenticated]
+    filter_fields = {
+        'name': 'name__icontains',  # supermarket name
+        # supermarket city | street | zip_code
+        'address': ['address__street__icontains',
+                    'address__zip_code__icontains',
+                    'address__city__icontains'
+                    ],
+
+        'id': 'id',  # supermarket id -unique
+    }
 
 
 class SupermarketGetPatchDeleteView(RetrieveUpdateDestroyAPIView):

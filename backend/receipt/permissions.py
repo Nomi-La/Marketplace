@@ -12,6 +12,8 @@ class IsAdminOwnerReceipt(BasePermission):
 
 class IsAdminOwnerReceiptProduct(BasePermission):
     def has_object_permission(self, request, view, obj):
+        if request.method in ['PATCH', 'PUT']:
+            return False
         return (
                 request.user == obj.receipt.user or
                 request.user.is_staff or

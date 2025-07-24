@@ -1,7 +1,7 @@
 from django.core.exceptions import ValidationError
 from django.db import models
 
-from product.models import Product
+from product.models import Product, ProductMarket
 from project import settings
 from supermarket.models import Supermarket
 
@@ -62,6 +62,11 @@ class ReceiptProduct(models.Model):
     # We need to confirm how the discount is displayed on the different receipts
 
     total_price = models.DecimalField(max_digits=10, decimal_places=2)
+    product_market = models.ForeignKey(ProductMarket,
+                                       on_delete=models.SET_NULL,
+                                       related_name='receipt_products',
+                                       blank=True,
+                                       null=True)
 
     class Meta:
         unique_together = ('receipt', 'product')
@@ -106,11 +111,11 @@ class ReceiptProduct(models.Model):
         if amount == 0:
             raise ValueError("Amount cannot be zero – a product must be purchased in a positive quantity.")
 
-        # the migros calculation
         product.highest_last = product.highest_price
         product.lowest_last = product.lowest_price
 
         if self._state.adding:
+            # product update
             if product.avg_price:
                 product.avg_price = round((unit_price + product.avg_price) / 2, 2)
             else:
@@ -130,9 +135,43 @@ class ReceiptProduct(models.Model):
 
             product.save()
 
+            # product-market update:
+
+            try:
+                existing_pm = ProductMarket.objects.get(product=self.product, supermarket=self.receipt.supermarket)
+                self.product_market = existing_pm
+                existing_pm.save()
+
+            except ProductMarket.DoesNotExist:
+                new_pm = ProductMarket(
+                    product=self.product,
+                    supermarket=self.receipt.supermarket
+                )
+                new_pm.save()
+                self.product_market = new_pm
+
+            # product market price update
+            if self.discount:
+                if self.product_market.discount_price:
+                    self.product_market.last_discount_p = self.product_market.discount_price
+                self.product_market.discount_price = unit_price
+                if self.product_market.price:
+                    self.product_market.last_price = self.product_market.price
+                self.product_market.price = None
+            else:
+                if self.product_market.price:
+                    self.product_market.last_price = self.product_market.price
+                self.product_market.price = unit_price
+                if self.product_market.discount_price:
+                    self.product_market.last_discount_p = self.product_market.discount_price
+                self.product_market.discount_price = None
+
+            self.product_market.save()
+
         super().save(*args, **kwargs)
 
     def delete(self, *args, **kwargs):
+        # update product
         product = self.product
         unit_price = self.calculate_unit()
         average = product.avg_price
@@ -145,8 +184,17 @@ class ReceiptProduct(models.Model):
         elif round(unit_price) == round(product.highest_price):
             product.highest_price = product.highest_last
 
-        super().delete(*args, **kwargs)
         product.save()
 
+        # update product market
+        product_market = self.product_market
+        if self.discount:
+            product_market.discount_price = product_market.last_discount_p
+        else:
+            product_market.price = product_market.last_price
+
+        product_market.save()
+        super().delete(*args, **kwargs)
+
     def __str__(self):
-        return f"{self.id}. {self.product.name} on {self.receipt.receipt_date} - Receipt #{self.receipt.id} - {self.receipt.user.username}"
+        return f"{self.id}> {self.product.name} on {self.receipt.receipt_date} - Receipt #{self.receipt.id} - {self.receipt.user.username}"
