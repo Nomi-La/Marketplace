@@ -14,9 +14,9 @@ class FilterMixin:
                 if isinstance(lookup_fields, list):
                     subfilters = Q()
                     for field in lookup_fields:
-                        subfilters |= Q(**{f"{field}__icontains": value})
+                        subfilters |= Q(**{field: value})
                     filters &= subfilters
                 else:
-                    filters &= Q(**{f"{lookup_fields}__icontains": value})
+                    filters &= Q(**{lookup_fields: value})
 
         return queryset.filter(filters).distinct()
