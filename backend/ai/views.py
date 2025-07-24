@@ -125,7 +125,6 @@ def clean_openai_json(text):
 @permission_classes([IsAuthenticated])
 @parser_classes([MultiPartParser, FormParser])
 def analyze_receipt(request):
-    # return Response(retail_chains_json)
     serializer = ReceiptRequestSerializer(data=request.data)
     if not serializer.is_valid():
         return Response(serializer.errors, status=400)
