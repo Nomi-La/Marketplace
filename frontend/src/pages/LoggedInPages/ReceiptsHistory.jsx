@@ -2,6 +2,8 @@ import ReceiptHistoryList from "../../components/History/ReceiptsHistoryList";
 
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
+
+// GET receipts
 import { fetchReceipts } from "../../store/slices/receiptsSlice";
 
 function ReceiptsHistory() {
@@ -16,11 +18,11 @@ function ReceiptsHistory() {
   if (status === "loading") return <span className="loading loading-dots loading-xl"></span>;
   if (status === "failed") return <p>Error {error.detail}</p>
 
-  console.log(JSON.stringify(data, null, 2))
+  let receipts = data.results
 
   return (
     <>
-      <ReceiptHistoryList receipts={data.results} />
+      <ReceiptHistoryList receipts={receipts} />
     </>
   );
 }

@@ -31,12 +31,16 @@ const receiptsSlice = createSlice({
   name: "receipts",
   initialState: {
     data: [],
+    selectedReceipt: null,
     status: "idle",
     error: null,
   },
   reducers: {},
   extraReducers: (builder) => {
     builder
+
+      // === FETCH ALL the RECEIPTS ===
+
       .addCase(fetchReceipts.pending, (state) => {
         state.status = "loading";
         state.error = null;
@@ -48,6 +52,21 @@ const receiptsSlice = createSlice({
       .addCase(fetchReceipts.rejected, (state, action) => {
         state.status = "failed";
         state.error = action.payload || "Failed to fetch receipts.";
+      })
+
+      // === FETCH SINGLE RECEIPT ===
+
+      .addCase(fetchReceiptById.pending, (state) => {
+        state.status = "loading";
+        state.error = null;
+      })
+      .addCase(fetchReceiptById.fulfilled, (state, action) => {
+        state.status = "succeeded";
+        state.selectedReceipt = action.payload;
+      })
+      .addCase(fetchReceiptById.rejected, (state, action) => {
+        state.status = "failed";
+        state.error = action.payload || "Failed to fetch receipt by ID.";
       });
   },
 });

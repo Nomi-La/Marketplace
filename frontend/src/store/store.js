@@ -10,7 +10,7 @@ export const store = configureStore({
   reducer: {
     receipts: receiptsReducer,
     products: productsReducer,
-    supermarkets: supermarketsReducer,
+    supermarket: supermarketsReducer,
 
   },
 });

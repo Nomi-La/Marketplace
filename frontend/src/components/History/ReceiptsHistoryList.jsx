@@ -1,13 +1,32 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+// GET one specific supermarket
+import { useDispatch, useSelector } from "react-redux";
+import { fetchSupermarketById } from "../../store/slices/supermarketsSlice";
+
 const ReceiptHistoryList = ({ receipts = [] }) => {
   const [openReceiptId, setOpenReceiptId] = useState(null);
   const [modalImageUrl, setModalImageUrl] = useState(null);
-  const navigate = useNavigate();
 
-  const toggleOpen = (receiptId) => {
-    setOpenReceiptId((prevId) => (prevId === receiptId ? null : receiptId));
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  const {
+    selectedSupermarket,
+    status: supermarketStatus,
+    error: supermarketError,
+  } = useSelector((state) => state.supermarket);
+
+  const toggleOpen = (receipt) => {
+    const isCurrentlyOpen = openReceiptId === receipt.id;
+    const newOpenId = isCurrentlyOpen ? null : receipt.id;
+    setOpenReceiptId(newOpenId);
+
+    if (!isCurrentlyOpen) {
+      dispatch(fetchSupermarketById(receipt.supermarket));
+      console.log("🧾 receipt.supermarket:", receipt);
+    }
   };
 
   const goToDetails = (receiptId) => {
@@ -27,17 +46,39 @@ const ReceiptHistoryList = ({ receipts = [] }) => {
             >
               <div
                 className="relative z-10 p-4 space-y-1 text-sm"
-                onClick={() => toggleOpen(receipt.id)}
+                onClick={() => toggleOpen(receipt)}
               >
                 {/* Header */}
+
                 <div className=" text-left flex justify-between items-start">
-                  <div>
-                    <div className="text-blue-600 font-semibold">
-                      {receipt.id}
-                    </div>
-                    <div className="text-blue-800 uppercase font-bold">
-                      {receipt.supermarket_name}
-                    </div>
+                  <div className="text-blue-800 uppercase font-bold">
+                    {isOpen ? (
+                      <div className="text-sm mt-2">
+                        {supermarketStatus === "loading" && (
+                          <span className="loading loading-dots loading-sm text-primary"></span>
+                        )}
+                        {supermarketStatus === "failed" && (
+                          <p className="text-error">
+                            ❌ Failed to load supermarket:
+                            {console.log(supermarketError?.detail || supermarketError)}
+                          </p>
+                        )}
+
+                        {supermarketStatus === "succeeded" &&
+                          selectedSupermarket && (
+                            <div>
+                              <p>Supermarket: {receipt.supermarket_name}</p>
+                              <p>Address: {selectedSupermarket.address}</p>
+                              <p>
+                                🏷️ Retail chain:{" "}
+                                {selectedSupermarket.retail_chain}
+                              </p>
+                            </div>
+                          )}
+                      </div>
+                    ) : (
+                      <p>{receipt.supermarket_name}</p>
+                    )}
                   </div>
                   <div className="text-right">
                     <p className="text-sm text-gray-600">
