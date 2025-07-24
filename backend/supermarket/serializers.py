@@ -41,7 +41,7 @@ class SupermarketDefaultSerializer(serializers.ModelSerializer):
 
     def get_address(self, obj):
         if hasattr(obj, 'address') and obj.address:
-            return f'{obj.address.id} {obj.address.street} {obj.address.house_number}, {obj.address.zip_code}, {obj.address.city}.'
+            return f'<{obj.address.id}> {obj.address.street} {obj.address.house_number}, {obj.address.zip_code}, {obj.address.city}.'
         return None
 
     def create(self, validated_data):
