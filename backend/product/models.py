@@ -23,8 +23,8 @@ class ProductMarket(models.Model):
                                 related_name='product_markets')
     supermarket = models.ForeignKey('supermarket.Supermarket', on_delete=models.CASCADE,
                                     related_name='product_markets')
-    price = models.DecimalField(max_digits=10, decimal_places=2, default=0)
-    discount_price = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    price = models.DecimalField(max_digits=10, decimal_places=2, default=0, null=True)
+    discount_price = models.DecimalField(max_digits=10, decimal_places=2, default=0, null=True)
     date = models.CharField(max_length=100, default='-')
     last_price = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     last_discount_p = models.DecimalField(max_digits=10, decimal_places=2, default=0)
