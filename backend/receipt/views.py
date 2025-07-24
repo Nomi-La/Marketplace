@@ -4,13 +4,11 @@ from rest_framework.permissions import IsAuthenticated
 from receipt.models import Receipt, ReceiptProduct
 from receipt.permissions import IsAdminOwnerReceipt, IsAdminOwnerReceiptProduct
 from receipt.serializers import ReceiptSerializer, ReceiptProductSerializer
-from utils.fitler_mixin import FilterMixin
 
 
 class ReceiptListOrCreateView(ListCreateAPIView):
     serializer_class = ReceiptSerializer
     permission_classes = [IsAuthenticated]
-
 
     def get_queryset(self):
         user = self.request.user
@@ -31,7 +29,6 @@ class ReceiptGetUpdateDeleteView(RetrieveUpdateDestroyAPIView):
 class ReceiptProductListOrCreateView(ListCreateAPIView):
     serializer_class = ReceiptProductSerializer
     permission_classes = [IsAuthenticated]
-
 
     def get_queryset(self):
         user = self.request.user
