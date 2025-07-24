@@ -30,12 +30,10 @@ export default function GeneralLayout() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="flex flex-col pt-8 pb-5">
       {!shouldHideHeaderFooter && <MainHeader title={title} />}
       <div
-        className={`flex-1 bg-base-100 ${
-          !shouldHideHeaderFooter ? "pt-10" : ""
-        }`}
+        className="flex-1 bg-base-100"
       >
         <Outlet />
       </div>

@@ -36,16 +36,15 @@ const ReceiptHistoryList = ({ receipts = [] }) => {
                       {receipt.id}
                     </div>
                     <div className="text-blue-800 uppercase font-bold">
-                      {receipt.supermarket_name} {/* receipt.store.name */}
+                      {receipt.supermarket_name}
                     </div>
                   </div>
                   <div className="text-right">
                     <p className="text-sm text-gray-600">
-                      {receipt.receipt_date} {/* receipt.date */}
+                      {receipt.receipt_date}
                     </p>
                     <p className="text-xl font-bold text-green-600">
                       CHF {receipt.total}{" "}
-                      {/* receipt.payment.total_ttc.toFixed(2) */}
                     </p>
                   </div>
                 </div>
@@ -59,13 +58,11 @@ const ReceiptHistoryList = ({ receipts = [] }) => {
                   }`}
                 >
                   <div className="flex flex-col gap-3 text-sm">
-                    {/* Uploaded + Button */}
                     <div className="flex justify-between items-center">
                       <p className="font-medium">
                         <span className="font-semibold">Uploaded:</span>{" "}
                         {receipt.upload_date}
                       </p>
-                      {/* receipt.uploaded_at */}
                       <button
                         onClick={(e) => {
                           e.stopPropagation();

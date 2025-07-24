@@ -1,7 +1,5 @@
 import ReceiptHistoryList from "../../components/History/ReceiptsHistoryList";
 
-import receipts from "../../dummydata/receipt.json" //DUMMYDATA
-
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchReceipts } from "../../store/slices/receiptsSlice";
@@ -23,7 +21,6 @@ function ReceiptsHistory() {
   return (
     <>
       <ReceiptHistoryList receipts={data.results} />
-      {/* we will pass data.results when we will have receipts in our backend */}
     </>
   );
 }
