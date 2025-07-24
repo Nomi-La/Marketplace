@@ -26,7 +26,6 @@ SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "5xe@6$h6wmpehw#)-gd9cq=_!$cmnb
 # DEBUG = os.environ.get('DJANGO_DEBUG', 'True') == 'True'
 DEBUG = True
 
-
 ALLOWED_HOSTS = [
     '161.35.203.175',
     'receipt-marketplace.propulsion-learn.ch',

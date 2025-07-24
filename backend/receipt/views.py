@@ -36,6 +36,7 @@ class ReceiptProductListOrCreateView(FilterMixin, ListCreateAPIView):
     filter_fields = {
         'user': 'receipt__user__id'
     }
+
     def get_queryset(self):
         user = self.request.user
         if user.is_staff or user.is_superuser:
