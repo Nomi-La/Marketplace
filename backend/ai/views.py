@@ -8,8 +8,8 @@ from drf_yasg.utils import swagger_auto_schema
 from openai import OpenAI
 from rest_framework.decorators import api_view, permission_classes, parser_classes
 from rest_framework.parsers import MultiPartParser, FormParser
-from rest_framework.permissions import IsAuthenticated
-# from rest_framework.permissions import AllowAny
+# from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
 from .serializers import ReceiptRequestSerializer, ReceiptResponseSerializer
@@ -61,20 +61,21 @@ Expected JSON format:
   "total": float,
   "products": [
     {{
-      "name": "string",
-      "category": "string",
-      "amount": int,
-      "price": float,
-      "discount": float,
-      "total_price": float,
-      "date": "same as receipt_date",
+      "name": string or null,
+      "category": string or null,
+      "amount": int or null,
+      "price": float or null,
+      "discount": float (default is 0 if not shown),
+      "total_price": float or null,
+      "date": same as receipt_date,
+      "confidence_score": float between 0 and 1,
       "remark": string or null
     }}
   ],
   "supermarket": {{
-    "name": "string (e.g. 'Zürich Hauptbahnhof')",
+    "name": string (e.g. 'Zürich Hauptbahnhof'),
     "retail_chain": {{
-      "name": "must match one of the supported names exactly (case-insensitive)",
+      "name": must match one of the supported names exactly (case-insensitive),
       "id": must match the correct ID from the list
     }}
   }},
@@ -89,19 +90,27 @@ Product Category Rules:
 - Do not invent or guess new categories.
 - If unsure, use: "category": null
 
+Confidence & Remark Rules:
+- Each product must include a "confidence_score" between 0 and 1:
+  - 1.0 = fully confident (clear text)
+  - Below 0.7 = uncertain (e.g., blurry or partial)
+  - Below 0.4 = very uncertain or likely incorrect
+
+- Each product must also include a "remark" field:
+  - Use "abbreviation detected" if the product name appears truncated or partial
+  - Use "low confidence" if any value is blurry, uncertain, or likely inferred
+  - Use "unreadable product name" if the product name is missing or illegible
+  - Otherwise, use null
+
 Other Rules:
-- If any field cannot be confidently extracted, use `null`.
-- 'discount' should default to 0 if not visible.
+- If a field cannot be read from the receipt, use null.
+- 'discount' should default to 0 if not shown.
 - 'upload_date' is today's date.
-- Use the 'remark' field at product level to flag issues like:
-  - "abbreviation detected" for partial text
-  - "low confidence" for uncertain numbers
-  - Or null if everything looks good
-- Use the top-level 'remark' only for general issues (e.g. blurry image).
-- If the receipt is too blurry or incomplete to extract key info, return:
+- Use the top-level 'remark' only for general receipt issues (e.g. blurry or incomplete).
+- If the receipt is unreadable or too incomplete, return:
   {{ "error": "Unable to read the receipt." }}
 
-Always return clean JSON only — no markdown, no explanations, no extra text.
+Only return clean, valid JSON — no markdown or extra text.
 """
 
 
@@ -121,8 +130,8 @@ def clean_openai_json(text):
     consumes=["multipart/form-data"]
 )
 @api_view(['POST'])
-# @permission_classes([AllowAny])
-@permission_classes([IsAuthenticated])
+@permission_classes([AllowAny])
+# @permission_classes([IsAuthenticated])
 @parser_classes([MultiPartParser, FormParser])
 def analyze_receipt(request):
     serializer = ReceiptRequestSerializer(data=request.data)
