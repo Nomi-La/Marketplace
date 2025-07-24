@@ -56,8 +56,8 @@ const UploadFile = () => {
     };
 
     return (
-        <div className="flex items-center justify-center h-screen p-6 bg-white">
-            <div className="w-full max-w-md border border-dashed border-gray-300 p-6 rounded-xl text-center">
+        <div className="flex items-center justify-center h-200 p-6">
+            <div className="w-full bg-white max-w-md border border-dashed border-gray-300 p-6 rounded-xl text-center">
                 {!file && (
                     <>
                         <label
