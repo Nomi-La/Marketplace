@@ -136,6 +136,7 @@ class ReceiptProduct(models.Model):
             product.save()
 
             # product-market update:
+
             try:
                 existing_pm = ProductMarket.objects.get(product=self.product, supermarket=self.receipt.supermarket)
                 self.product_market = existing_pm
@@ -148,16 +149,21 @@ class ReceiptProduct(models.Model):
                 )
                 new_pm.save()
                 self.product_market = new_pm
+
             # product market price update
             if self.discount:
                 if self.product_market.discount_price:
                     self.product_market.last_discount_p = self.product_market.discount_price
                 self.product_market.discount_price = unit_price
+                if self.product_market.price:
+                    self.product_market.last_price = self.product_market.price
                 self.product_market.price = None
             else:
                 if self.product_market.price:
                     self.product_market.last_price = self.product_market.price
                 self.product_market.price = unit_price
+                if self.product_market.discount_price:
+                    self.product_market.last_discount_p = self.product_market.discount_price
                 self.product_market.discount_price = None
 
             self.product_market.save()
@@ -165,6 +171,7 @@ class ReceiptProduct(models.Model):
         super().save(*args, **kwargs)
 
     def delete(self, *args, **kwargs):
+        # update product
         product = self.product
         unit_price = self.calculate_unit()
         average = product.avg_price
@@ -177,8 +184,17 @@ class ReceiptProduct(models.Model):
         elif round(unit_price) == round(product.highest_price):
             product.highest_price = product.highest_last
 
-        super().delete(*args, **kwargs)
         product.save()
+
+        # update product market
+        product_market = self.product_market
+        if self.discount:
+            product_market.discount_price = product_market.last_discount_p
+        else:
+            product_market.price = product_market.last_price
+
+        product_market.save()
+        super().delete(*args, **kwargs)
 
     def __str__(self):
         return f"{self.id}> {self.product.name} on {self.receipt.receipt_date} - Receipt #{self.receipt.id} - {self.receipt.user.username}"
