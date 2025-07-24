@@ -17,8 +17,31 @@ from supermarket.models import RetailChain
 
 client = OpenAI(api_key=settings.OPENAI_API_KEY)
 
+# Allowed product categories
+ALLOWED_CATEGORIES = [
+    "Fruits & vegetables",
+    "Meat & fish",
+    "Dairy, eggs & fresh convenience food",
+    "Bread, pastries & breakfast",
+    "Pasta, condiments & canned food",
+    "Snacks & sweets",
+    "Frozen food",
+    "Drinks, coffee & tea",
+    "Wine, beer & spirits",
+    "Drugstore & cosmetics",
+    "Laundry & cleaning",
+    "Baby & kids",
+    "Pets",
+    "Household & living",
+    "Clothing & accessories"
+]
+
+# Retail chains from the database
 retail_chains = list(RetailChain.objects.all().values("id", "name"))
 retail_chain_map = "\n".join([f"- {r['name']} (ID: {r['id']})" for r in retail_chains])
+
+# Category list formatted for prompt
+category_list_text = "\n".join(ALLOWED_CATEGORIES)
 
 prompt = f"""
 You are a receipt parser. Analyze the receipt image and extract structured data. Return valid JSON only.
@@ -39,7 +62,7 @@ Expected JSON format:
   "products": [
     {{
       "name": "string",
-      "category": "string (e.g. 'Dairy')",
+      "category": "string",
       "amount": int,
       "price": float,
       "discount": float,
@@ -52,20 +75,33 @@ Expected JSON format:
     "name": "string (e.g. 'Zürich Hauptbahnhof')",
     "retail_chain": {{
       "name": "must match one of the supported names exactly (case-insensitive)",
-      "id": "must match the correct ID from the list"
+      "id": must match the correct ID from the list
     }}
   }},
   "remark": string or null
 }}
 
-Strict Rules:
-- If the receipt shows an unlisted chain (e.g. 'Denner'), return the error JSON.
-- Do not invent or assume names that are not listed.
-- Match based on logos or text on the receipt only if they clearly correspond to a supported chain.
-- Always return only valid JSON — no markdown or extra text.
+Product Category Rules:
+- Each product must be assigned one of the following categories (choose the best match):
 
-If the receipt is unreadable or too blurry to extract basic data, return:
-{{ "error": "Unable to read the receipt." }}
+{category_list_text}
+
+- Do not invent or guess new categories.
+- If unsure, use: "category": null
+
+Other Rules:
+- If any field cannot be confidently extracted, use `null`.
+- 'discount' should default to 0 if not visible.
+- 'upload_date' is today's date.
+- Use the 'remark' field at product level to flag issues like:
+  - "abbreviation detected" for partial text
+  - "low confidence" for uncertain numbers
+  - Or null if everything looks good
+- Use the top-level 'remark' only for general issues (e.g. blurry image).
+- If the receipt is too blurry or incomplete to extract key info, return:
+  {{ "error": "Unable to read the receipt." }}
+
+Always return clean JSON only — no markdown, no explanations, no extra text.
 """
 
 
