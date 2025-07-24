@@ -4,9 +4,11 @@ from product.models import Product
 from receipt.models import Receipt, ReceiptProduct
 from supermarket.models import Supermarket
 
+
 class SupermarketCustomSerializer(serializers.ModelSerializer):
     address = serializers.SerializerMethodField()
     retail_chain = serializers.CharField(source='retail_chain.name')
+
     class Meta:
         model = Supermarket
         fields = ['id', 'name', 'address', 'retail_chain']
@@ -35,7 +37,6 @@ class ReceiptSerializer(serializers.ModelSerializer):
         return [r_product.product.name for r_product in obj.receipt_products.all()]
 
 
-
 class ReceiptProductSerializer(serializers.ModelSerializer):
     product_name = serializers.CharField(source='product.name', read_only=True)
     receipt_name = serializers.SerializerMethodField()
@@ -53,4 +54,3 @@ class ReceiptProductSerializer(serializers.ModelSerializer):
 
     def get_supermarket(self, obj):
         return obj.receipt.supermarket.name
-
