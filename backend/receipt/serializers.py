@@ -4,21 +4,36 @@ from product.models import Product
 from receipt.models import Receipt, ReceiptProduct
 from supermarket.models import Supermarket
 
+class SupermarketCustomSerializer(serializers.ModelSerializer):
+    address = serializers.SerializerMethodField()
+    retail_chain = serializers.CharField(source='retail_chain.name')
+    class Meta:
+        model = Supermarket
+        fields = ['id', 'name', 'address', 'retail_chain']
+        read_only_fields = ['name', 'address', 'retail_chain']
+
+    def get_address(self, obj):
+        if not hasattr(obj, 'address') or obj.address is None:
+            return None
+        address = obj.address
+        return f'{address.street} {address.house_number}, {address.zip_code}, {address.city}'
+
 
 class ReceiptSerializer(serializers.ModelSerializer):
     user = serializers.CharField(source='user.username', read_only=True)
     receipt_products = serializers.SerializerMethodField()
-    supermarket_name = serializers.CharField(source='supermarket.name', read_only=True)
-    upload_date = serializers.DateTimeField(format="%d %B %Y, %H:%M", read_only=True)  # "18 July 2025, 14:32"
+    supermarkets = SupermarketCustomSerializer(source='supermarket', read_only=True)
     supermarket = serializers.PrimaryKeyRelatedField(queryset=Supermarket.objects.all(), write_only=True)
+    upload_date = serializers.DateTimeField(format="%d %B %Y, %H:%M", read_only=True)  # "18 July 2025, 14:32"
 
     class Meta:
         model = Receipt
-        fields = ['id', 'user', 'image', 'supermarket', 'supermarket_name', 'total', 'receipt_date', 'upload_date',
+        fields = ['id', 'user', 'image', 'supermarkets', 'supermarket', 'total', 'receipt_date', 'upload_date',
                   'receipt_products']
 
     def get_receipt_products(self, obj):
         return [r_product.product.name for r_product in obj.receipt_products.all()]
+
 
 
 class ReceiptProductSerializer(serializers.ModelSerializer):
@@ -38,3 +53,4 @@ class ReceiptProductSerializer(serializers.ModelSerializer):
 
     def get_supermarket(self, obj):
         return obj.receipt.supermarket.name
+
