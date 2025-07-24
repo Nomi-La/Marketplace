@@ -7,12 +7,10 @@ from receipt.serializers import ReceiptSerializer, ReceiptProductSerializer
 from utils.fitler_mixin import FilterMixin
 
 
-class ReceiptListOrCreateView(FilterMixin, ListCreateAPIView):
+class ReceiptListOrCreateView(ListCreateAPIView):
     serializer_class = ReceiptSerializer
     permission_classes = [IsAuthenticated]
-    filter_fields = {
-        'user': 'user__id'
-    }
+
 
     def get_queryset(self):
         user = self.request.user
@@ -30,12 +28,10 @@ class ReceiptGetUpdateDeleteView(RetrieveUpdateDestroyAPIView):
     permission_classes = [IsAdminOwnerReceipt]  # including read only
 
 
-class ReceiptProductListOrCreateView(FilterMixin, ListCreateAPIView):
+class ReceiptProductListOrCreateView(ListCreateAPIView):
     serializer_class = ReceiptProductSerializer
     permission_classes = [IsAuthenticated]
-    filter_fields = {
-        'user': 'receipt__user__id'
-    }
+
 
     def get_queryset(self):
         user = self.request.user
