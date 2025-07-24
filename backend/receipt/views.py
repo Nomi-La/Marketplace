@@ -4,11 +4,15 @@ from rest_framework.permissions import IsAuthenticated
 from receipt.models import Receipt, ReceiptProduct
 from receipt.permissions import IsAdminOwnerReceipt, IsAdminOwnerReceiptProduct
 from receipt.serializers import ReceiptSerializer, ReceiptProductSerializer
+from utils.fitler_mixin import FilterMixin
 
 
-class ReceiptListOrCreateView(ListCreateAPIView):
+class ReceiptListOrCreateView(FilterMixin, ListCreateAPIView):
     serializer_class = ReceiptSerializer
     permission_classes = [IsAuthenticated]
+    filter_fields = {
+        'user': 'user__id'
+    }
 
     def get_queryset(self):
         user = self.request.user
@@ -26,10 +30,12 @@ class ReceiptGetUpdateDeleteView(RetrieveUpdateDestroyAPIView):
     permission_classes = [IsAdminOwnerReceipt]  # including read only
 
 
-class ReceiptProductListOrCreateView(ListCreateAPIView):
+class ReceiptProductListOrCreateView(FilterMixin, ListCreateAPIView):
     serializer_class = ReceiptProductSerializer
     permission_classes = [IsAuthenticated]
-
+    filter_fields = {
+        'user': 'receipt__user__id'
+    }
     def get_queryset(self):
         user = self.request.user
         if user.is_staff or user.is_superuser:
