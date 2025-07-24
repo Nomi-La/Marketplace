@@ -9,16 +9,29 @@ from openai import OpenAI
 from rest_framework.decorators import api_view, permission_classes, parser_classes
 from rest_framework.parsers import MultiPartParser, FormParser
 from rest_framework.permissions import IsAuthenticated
+# from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
 from .serializers import ReceiptRequestSerializer, ReceiptResponseSerializer
+from supermarket.models import RetailChain
 
 client = OpenAI(api_key=settings.OPENAI_API_KEY)
 
-prompt = """
-You are a receipt parser. Analyze the receipt image and extract structured data in the following format. Return valid JSON.
+retail_chains = list(RetailChain.objects.all().values("id", "name"))
+retail_chain_map = "\n".join([f"- {r['name']} (ID: {r['id']})" for r in retail_chains])
 
-Always return valid JSON in this format:
+prompt = f"""
+You are a receipt parser. Analyze the receipt image and extract structured data. Return valid JSON only.
+
+IMPORTANT: Only support the following retail chains. Do not accept or guess other names.
+
+Supported Retail Chains:
+{retail_chain_map}
+
+If the receipt comes from a chain that is not in this list, return:
+{{ "error": "Unsupported retail chain. Only the provided retail chains are supported." }}
+
+Expected JSON format:
 {{
   "receipt_date": "YYYY-MM-DD",
   "upload_date": "YYYY-MM-DD",
@@ -26,41 +39,33 @@ Always return valid JSON in this format:
   "products": [
     {{
       "name": "string",
-      "category": "string (assign a reasonable category, e.g. 'Dairy', 'Bakery', 'Drinks', 'Household')",
+      "category": "string (e.g. 'Dairy')",
       "amount": int,
       "price": float,
-      "discount": float (default is 0 if not shown),
+      "discount": float,
       "total_price": float,
       "date": "same as receipt_date",
-      "remark": string or null  // e.g. "abbreviation detected", or null if no remark
+      "remark": string or null
     }}
   ],
   "supermarket": {{
-    "name": "string (e.g. 'Solothurn Rosengarten')",
+    "name": "string (e.g. 'Zürich Hauptbahnhof')",
     "retail_chain": {{
-      "name": "string (e.g. 'Coop', 'Migros')"
+      "name": "must match one of the supported names exactly (case-insensitive)",
+      "id": "must match the correct ID from the list"
     }}
   }},
-  "remark": string or null  // optional top-level remark, e.g. "some fields could not be extracted", or null if all looks good
+  "remark": string or null
 }}
 
-Rules:
-- If a field cannot be read from the receipt, use null.
-- 'discount' should default to 0 if no discount is visible.
-- 'upload_date' is today’s date.
-- 'category' is not on the receipt; you must infer it from the product name.
-- Use the 'remark' field (at product level) to capture uncertainty about individual entries:
-  - If the product name includes abbreviations or partial text → "abbreviation detected"
-  - If a value (like price or amount) is inferred with low confidence → e.g. "low confidence"
-  - Otherwise, set 'remark' to null.
+Strict Rules:
+- If the receipt shows an unlisted chain (e.g. 'Denner'), return the error JSON.
+- Do not invent or assume names that are not listed.
+- Match based on logos or text on the receipt only if they clearly correspond to a supported chain.
+- Always return only valid JSON — no markdown or extra text.
 
-- Use the top-level 'remark' to capture any general uncertainty:
-  - For example, if the supermarket name is missing, date unreadable, or receipt is blurry in places → "receipt partially unreadable", etc.
-  - If everything was parsed confidently, set it to null.
-
-- If the receipt is too blurry or incomplete to extract basic data (like date, total, and at least one product), return:
-  {{ "error": "Unable to read the receipt." }}
-- Return only valid JSON, with no explanation or text outside it.
+If the receipt is unreadable or too blurry to extract basic data, return:
+{{ "error": "Unable to read the receipt." }}
 """
 
 
@@ -80,9 +85,11 @@ def clean_openai_json(text):
     consumes=["multipart/form-data"]
 )
 @api_view(['POST'])
+# @permission_classes([AllowAny])
 @permission_classes([IsAuthenticated])
 @parser_classes([MultiPartParser, FormParser])
 def analyze_receipt(request):
+    # return Response(retail_chains_json)
     serializer = ReceiptRequestSerializer(data=request.data)
     if not serializer.is_valid():
         return Response(serializer.errors, status=400)
