@@ -13,7 +13,8 @@ class ProductListOrCreateView(FilterMixin, ListCreateAPIView):
     serializer_class = ProductDefaultSerializer
     permission_classes = [IsAuthenticated]
     filter_fields = {
-        "name": 'name__icontains',  # product name
+        "name": 'name__icontains',
+        'category': 'category__icontains'
     }
 
 
