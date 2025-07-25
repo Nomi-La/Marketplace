@@ -21,6 +21,13 @@ class SupermarketCustomSerializer(serializers.ModelSerializer):
         return f'{address.street} {address.house_number}, {address.zip_code}, {address.city}'
 
 
+class ProductCustomSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Product
+        fields = ['id', 'name', 'category', 'avg_price', "lowest_price", "highest_price", "update_date"]
+        read_only_fields = ['name', 'category', 'avg_price', "lowest_price", "highest_price", "update_date"]
+
+
 class ReceiptSerializer(serializers.ModelSerializer):
     user = serializers.CharField(source='user.username', read_only=True)
     receipt_products = serializers.SerializerMethodField()
@@ -38,6 +45,7 @@ class ReceiptSerializer(serializers.ModelSerializer):
 
 
 class ReceiptProductSerializer(serializers.ModelSerializer):
+    product_info = ProductCustomSerializer(source='product', read_only=True)
     product_name = serializers.CharField(source='product.name', read_only=True)
     receipt_name = serializers.SerializerMethodField()
     supermarket = serializers.SerializerMethodField()
@@ -46,8 +54,9 @@ class ReceiptProductSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = ReceiptProduct
-        fields = ['id', 'product_name', 'product', 'amount', 'price', 'discount', 'total_price', 'receipt_name',
-                  'receipt', 'supermarket']
+        fields = ['id', 'product_name',  # "product_name"
+                  'product', 'amount', 'price', 'discount', 'total_price', 'receipt_name',
+                  'receipt', 'supermarket', 'product_info']
 
     def get_receipt_name(self, obj):
         return f'{obj.receipt.id}# {obj.receipt.user.username}, {obj.receipt.receipt_date}'
