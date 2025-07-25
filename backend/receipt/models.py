@@ -130,11 +130,14 @@ class ReceiptProduct(models.Model):
             if product.lowest_price:
                 if product.lowest_price > unit_price:
                     product.lowest_price = round(unit_price, 2)
-                    product.supermarket_last = product.supermarket.id
+                    if product.supermarket:
+                        product.supermarket_last = product.supermarket.id
                     product.supermarket = self.receipt.supermarket
 
             else:
                 product.lowest_price = round(unit_price, 2)
+                product.supermarket_last = product.supermarket.id
+                product.supermarket = self.receipt.supermarket
 
             if product.highest_price:
                 product.highest_price = round(
@@ -191,6 +194,8 @@ class ReceiptProduct(models.Model):
                 product.supermarket = Supermarket.objects.get(id=super_id)
             except Supermarket.DoesNotExist:
                 product.supermarket = None
+        else:
+            product.supermarket = None
 
         if round(unit_price) == round(product.lowest_price):
             product.lowest_price = product.lowest_last
