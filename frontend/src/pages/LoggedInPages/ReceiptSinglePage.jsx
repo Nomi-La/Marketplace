@@ -15,19 +15,21 @@ const SingleReceiptPage = () => {
   const { selectedReceipt, status, error } = useSelector(
     (state) => state.receipts
   );
-  const receiptProducts = useSelector((state) => state.receiptProducts.data);
 
-  
+  const receiptProducts = useSelector((state) => state.receiptProducts.data.results)
+
+
   useEffect(() => {
     dispatch(fetchReceiptById(receiptId));
     dispatch(fetchReceiptProductById(serachParamID))
   }, [dispatch, receiptId]);
 
-  if (status === "loading") return <p>Loading receipt...</p>;
+  if (status === "loading") return <span className="loading loading-dots loading-xl"></span>;
   if (status === "failed") return <p>Error: {error}</p>;
   if (!selectedReceipt) return <p>No receipt found.</p>;
 
-  console.log(JSON.stringify(selectedReceipt, null, 2));
+/*   console.log(JSON.stringify(selectedReceipt, null, 2));
+  console.log(JSON.stringify(receiptProducts, null, 2)); */
 
   return (
     <div>
