@@ -17,6 +17,11 @@ class AddressGetCreateView(ListCreateAPIView):
             return Address.objects.all()
         return Address.objects.filter(Q(user=user) | Q(supermarket__isnull=False))
 
+    def perform_create(self, serializer):
+        if not serializer.validated_data.get('supermarket'):
+            serializer.save(user=self.request.user)
+        else:
+            serializer.save()
 
 class AddressGetPatchDeleteView(RetrieveUpdateDestroyAPIView):
     queryset = Address.objects.all()
