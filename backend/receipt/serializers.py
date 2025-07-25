@@ -54,7 +54,7 @@ class ReceiptProductSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = ReceiptProduct
-        fields = ['id', 'product_name',  # "product_name"
+        fields = ['id', 'product_name', 'unit_price',
                   'product', 'amount', 'price', 'discount', 'total_price', 'receipt_name',
                   'receipt', 'supermarket', 'product_info']
 
