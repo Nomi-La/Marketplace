@@ -9,7 +9,8 @@ class ProductDefaultSerializer(serializers.ModelSerializer):
     retail_chains = serializers.SerializerMethodField()
     products_count = serializers.SerializerMethodField()
     supermarket = SupermarketCustomSerializer(read_only=True)
-
+    lowest_price = serializers.SerializerMethodField()
+    highest_price = serializers.SerializerMethodField()
     class Meta:
         model = Product
         fields = ['id', 'name', 'category', 'avg_price', 'highest_price', 'lowest_price', 'supermarket',
@@ -21,6 +22,26 @@ class ProductDefaultSerializer(serializers.ModelSerializer):
 
     def get_products_count(self, obj):
         return obj.receipt_products.all().count()
+
+    def get_lowest_price(self, obj):
+        if obj.lowest_price:
+            return {
+                "price": obj.lowest_price.price,
+                "discount": obj.lowest_price.discount,
+                "supermarket": obj.lowest_price.supermarket.name,
+                "date": obj.lowest_price.date,
+            }
+        return 0
+
+    def get_highest_price(self, obj):
+        if obj.highest_price:
+            return {
+                "price": obj.highest_price.price,
+                "discount": obj.highest_price.discount,
+                "supermarket": obj.highest_price.supermarket.name,
+                "date": obj.highest_price.date,
+            }
+        return 0
 
 
 class ProductMarketSerializer(serializers.ModelSerializer):

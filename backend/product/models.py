@@ -27,6 +27,9 @@ class Price(models.Model):
                                     blank=True, null=True,
                                     related_name='best_products')
     last_price = models.ForeignKey('self', on_delete=models.SET_NULL, null=True, blank=True, related_name='next_prices')
+    product = models.ForeignKey(Product, on_delete=models.CASCADE,
+                                related_name='prices', null=True, blank=True)
+    discount = models.BooleanField(default=False)
 
     def __str__(self):
         label = "-"
@@ -35,21 +38,21 @@ class Price(models.Model):
         elif hasattr(self, 'high'):
             label = 'Highest'
 
-        product_name = self.receipt_product.product.name.title() if self.receipt_product else "-"
+        product_name = self.product.name.title() if self.product else "-"
         supermarket_name = self.supermarket.name.title() if self.supermarket else "-"
+        discount = '| discount!' if self.discount else ''
 
-        return f'{product_name}, ({label}) <<<{self.price}>>> | {self.date} | {supermarket_name}'
+        return f'{product_name}, ({label}) <<<{self.price}>>> | {self.date} | {supermarket_name} {discount}'
 
 class ProductMarket(models.Model):
     product = models.ForeignKey(Product, on_delete=models.CASCADE,
                                 related_name='product_markets')
     supermarket = models.ForeignKey('supermarket.Supermarket', on_delete=models.CASCADE,
                                     related_name='product_markets')
-    price = models.DecimalField(max_digits=10, decimal_places=2, default=0, null=True)
-    discount_price = models.DecimalField(max_digits=10, decimal_places=2, default=0, null=True)
     date = models.CharField(max_length=100, default='-')
-    last_price = models.DecimalField(max_digits=10, decimal_places=2, default=0)
-    last_discount_p = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    price = models.OneToOneField('Price', on_delete=models.SET_NULL,
+                                        related_name='product_market', null=True)
+
 
     def __str__(self):
         return f'{self.id}> {self.product.name.title()}, {self.supermarket.name}'

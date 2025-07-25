@@ -117,6 +117,7 @@ class ReceiptProduct(models.Model):
         if self._state.adding:
             # save the unit price
             self.unit_price = unit_price
+            discount = True if self.discount else False
 
             # product *price* update
             if product.avg_price:
@@ -126,42 +127,48 @@ class ReceiptProduct(models.Model):
 
             if product.lowest_price:
                 if product.lowest_price.price > unit_price:
-                    new_low = Price(supermarket=self.receipt.supermarket,
+                    new_low = Price(product=self.product,
+                                    supermarket=self.receipt.supermarket,
                                     price=round(unit_price, 2),
                                     last_price=product.lowest_price,
                                     date=self.receipt.receipt_date,
-                                    receipt_product=self)
+                                    discount=discount)
                     new_low.save()
                     product.lowest_price = new_low
+                    self.price_pitch = new_low
 
             else:
-                new_low = Price(supermarket=self.receipt.supermarket,
+                new_low = Price(product=self.product,
+                                supermarket=self.receipt.supermarket,
                                 price=round(unit_price, 2),
                                 date=self.receipt.receipt_date,
-                                receipt_product=self)
+                                    discount=discount)
                 new_low.save()
                 product.lowest_price = new_low
+                self.price_pitch = new_low
 
             if product.highest_price:
                 if product.highest_price.price < unit_price:
-                    new_high = Price(
+                    new_high = Price(product=self.product,
                                     supermarket=self.receipt.supermarket,
                                     price=round(unit_price, 2),
                                     last_price=product.highest_price,
                                     date=self.receipt.receipt_date,
-                                    receipt_product=self)
+                                    discount=discount)
                     new_high.save()
                     product.highest_price = new_high
+                    self.price_pitch = new_high
 
 
             else:
-                new_high = Price(
+                new_high = Price(product=self.product,
                                  supermarket=self.receipt.supermarket,
                                  price=round(unit_price, 2),
                                  date=self.receipt.receipt_date,
-                                 receipt_product=self)
+                                    discount=discount)
                 new_high.save()
                 product.highest_price = new_high
+                self.price_pitch = new_high
 
 
             product.save()
@@ -181,20 +188,25 @@ class ReceiptProduct(models.Model):
                 self.product_market = new_pm
 
             # product market price update
-            if self.discount:
-                if self.product_market.discount_price:
-                    self.product_market.last_discount_p = self.product_market.discount_price
-                self.product_market.discount_price = unit_price
-                if self.product_market.price:
-                    self.product_market.last_price = self.product_market.price
-                self.product_market.price = None
+            if self.product_market:
+                new_price = Price(price=self.unit_price,
+                                  date=self.receipt.receipt_date,
+                                  last_price=self.product_market.price,
+                                  supermarket=self.product_market.supermarket,
+                                  discount=discount
+                                  )
+                new_price.save()
+                self.product_market.price = new_price
+
             else:
-                if self.product_market.price:
-                    self.product_market.last_price = self.product_market.price
-                self.product_market.price = unit_price
-                if self.product_market.discount_price:
-                    self.product_market.last_discount_p = self.product_market.discount_price
-                self.product_market.discount_price = None
+                new_price = Price(price=self.unit_price,
+                                  date=self.receipt.receipt_date,
+                                  last_price=self.product_market.price,
+                                  supermarket=self.product_market.supermarket,
+                                  discount=discount
+                                  )
+                new_price.save()
+                self.product_market.price = new_price
 
             self.product_market.save()
 
@@ -221,14 +233,11 @@ class ReceiptProduct(models.Model):
         product.save()
 
         # update product market
-        product_market = self.product_market
-        if product_market:
-            if self.discount:
-                product_market.discount_price = product_market.last_discount_p
-            else:
-                product_market.price = product_market.last_price
-
-        product_market.save()
+        if self.product_market:
+            to_delete = self.product_market.price
+            self.product_market.price = to_delete.last_price
+            to_delete.delete()
+            self.product_market.save()
         super().delete(*args, **kwargs)
 
     def __str__(self):
