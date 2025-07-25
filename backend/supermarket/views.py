@@ -4,6 +4,7 @@ from rest_framework.permissions import IsAuthenticated
 from supermarket.models import RetailChain, Supermarket
 from supermarket.permissions import IsAdminOrReadOnly
 from supermarket.serializers import RetailChainSerializer, SupermarketDefaultSerializer
+from utils.fitler_mixin import FilterMixin
 
 
 class RetailChainGetOrCreateView(ListCreateAPIView):
@@ -18,7 +19,7 @@ class RetailChainGetPatchDeleteView(RetrieveUpdateDestroyAPIView):
     permission_classes = [IsAdminOrReadOnly]
 
 
-class SupermarketGetOrCreateView(ListCreateAPIView):
+class SupermarketGetOrCreateView(FilterMixin, ListCreateAPIView):
     queryset = Supermarket.objects.all()
     serializer_class = SupermarketDefaultSerializer
     permission_classes = [IsAuthenticated]

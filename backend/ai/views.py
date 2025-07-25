@@ -12,8 +12,8 @@ from rest_framework.parsers import MultiPartParser, FormParser
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
-from .serializers import ReceiptRequestSerializer, ReceiptResponseSerializer
 from supermarket.models import RetailChain
+from .serializers import ReceiptRequestSerializer, ReceiptResponseSerializer
 
 client = OpenAI(api_key=settings.OPENAI_API_KEY)
 
