@@ -235,7 +235,8 @@ class ReceiptProduct(models.Model):
         # update product market
         if self.product_market:
             to_delete = self.product_market.price
-            self.product_market.price = to_delete.last_price
+            if self.product_market.price.receipt_product == self:
+                self.product_market.price = to_delete.last_price
             to_delete.delete()
             self.product_market.save()
         super().delete(*args, **kwargs)
