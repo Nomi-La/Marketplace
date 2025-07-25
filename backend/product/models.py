@@ -1,6 +1,8 @@
 from django.core.exceptions import ValidationError
 from django.db import models
 
+from supermarket.models import Supermarket
+
 
 class Product(models.Model):
     name = models.CharField(max_length=100)
@@ -11,6 +13,10 @@ class Product(models.Model):
     lowest_last = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     highest_last = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     update_date = models.DateTimeField(auto_now=True)
+    supermarket = models.ForeignKey(Supermarket, on_delete=models.SET_NULL,
+                                    blank=True, null=True,
+                                    related_name='best_products')
+    supermarket_last = models.IntegerField(blank=True, null=True)
 
     # number of comparison -each receipt count as 1.
 
