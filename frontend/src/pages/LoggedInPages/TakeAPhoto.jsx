@@ -21,7 +21,7 @@ const TakeAPhoto = () => {
     try {
       const response = await fetch(
         //"http://localhost:8000/backend/api/ai/analyze-receipt/",
-        "https://receipt-marketplace.propulsion-learn.ch/backend/api/ai/analyze-receipt",
+        "https://receipt-marketplace.propulsion-learn.ch/backend/api/ai/analyze-receipt/",
         {
           method: "POST",
           /* headers: {
