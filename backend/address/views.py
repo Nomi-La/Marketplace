@@ -23,6 +23,7 @@ class AddressGetCreateView(ListCreateAPIView):
         else:
             serializer.save()
 
+
 class AddressGetPatchDeleteView(RetrieveUpdateDestroyAPIView):
     queryset = Address.objects.all()
     serializer_class = AddressSerializer
