@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
+
 import NativeCamera from "../../components/TakeAPhoto/NativeCamera";
 import PhotoPreview from "../../components/TakeAPhoto/PhotoPreview";
 import CropperView from "../../components/TakeAPhoto/CropperView";
@@ -7,6 +9,8 @@ const TakeAPhoto = () => {
   const [photo, setPhoto] = useState(null);
   const [cropping, setCropping] = useState(false);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+
+  const navigate = useNavigate();
 
   const handleSave = async (photoData) => {
     setIsAnalyzing(true);
@@ -38,6 +42,7 @@ const TakeAPhoto = () => {
       }
 
       console.log("Result:", result);
+      navigate("/receipt/edit", { state: { receiptData: result } });
     } catch (err) {
       console.error("Upload error", err);
     } finally {

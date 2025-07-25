@@ -26,6 +26,7 @@ import CreateAccount from "../pages/RegistrationPages/CreateAcoount.jsx";
 import ConfirmationPage from "../pages/RegistrationPages/ConfirmationPage.jsx";
 import ResetConfirmation from "../pages/RegistrationPages/ResetConfirmation.jsx";
 import ResetPassword from "../pages/RegistrationPages/ResetPassword.jsx";
+import EditReceiptPage from "../pages/LoggedInPages/EditReceiptPage.jsx";
 
 const PageRoutes = () => {
   return (
@@ -45,6 +46,7 @@ const PageRoutes = () => {
           <Route path="receipts/:receiptId" element={<SingleReceiptPage />} />
           <Route path="take-photo" element={<TakePhoto />} />
           <Route path="upload-file" element={<UploadFile />} />
+          <Route path="receipt/edit" element={<EditReceiptPage />} />
         </Route>
 
         <Route path="/auth" element={<AuthLayout />}></Route>
