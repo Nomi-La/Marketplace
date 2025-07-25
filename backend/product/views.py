@@ -1,9 +1,8 @@
-from rest_framework.generics import ListCreateAPIView, RetrieveUpdateDestroyAPIView, UpdateAPIView
+from rest_framework.generics import ListCreateAPIView, RetrieveUpdateDestroyAPIView
 from rest_framework.permissions import IsAuthenticated
 
 from product.models import Product, ProductMarket
-from product.permissions import OnlyAdminDelete
-from product.serializers import ProductDefaultSerializer, ProductMarketSerializer, ProductPatchNameSerializer
+from product.serializers import ProductDefaultSerializer, ProductMarketSerializer
 from supermarket.permissions import IsAdminOrReadOnly
 from utils.fitler_mixin import FilterMixin
 
@@ -22,6 +21,7 @@ class ProductGetPatchDeleteView(RetrieveUpdateDestroyAPIView):
     queryset = Product.objects.all()
     serializer_class = ProductDefaultSerializer
     permission_classes = [IsAdminOrReadOnly]
+
 
 # class ProductPatchNameView(UpdateAPIView):
 #     queryset = Product.objects.all()

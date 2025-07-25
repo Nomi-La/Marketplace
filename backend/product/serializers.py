@@ -1,4 +1,5 @@
 from rest_framework import serializers
+
 from product.models import Product, ProductMarket
 from supermarket.models import Supermarket
 
@@ -18,6 +19,7 @@ class ProductDefaultSerializer(serializers.ModelSerializer):
     def get_products_count(self, obj):
         return obj.receipt_products.all().count()
 
+
 class ProductMarketSerializer(serializers.ModelSerializer):
     receipt_products = serializers.SerializerMethodField()
     product = serializers.PrimaryKeyRelatedField(queryset=Product.objects.all(), write_only=True)
@@ -34,7 +36,6 @@ class ProductMarketSerializer(serializers.ModelSerializer):
 
     def get_receipt_products(self, obj):
         return obj.receipt_products.all().count()
-
 
 # class ProductPatchNameSerializer(serializers.ModelSerializer):
 #     retail_chains = serializers.SerializerMethodField()
