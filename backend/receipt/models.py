@@ -1,7 +1,7 @@
 from django.core.exceptions import ValidationError
 from django.db import models
 
-from product.models import Product, ProductMarket
+from product.models import Product, ProductMarket, Price
 from project import settings
 from supermarket.models import Supermarket
 
@@ -69,6 +69,7 @@ class ReceiptProduct(models.Model):
                                        null=True)
     unit_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
 
+
     class Meta:
         unique_together = ('receipt', 'product')
 
@@ -113,37 +114,55 @@ class ReceiptProduct(models.Model):
 
         unit_price = self.calculate_unit()
 
-        product.highest_last = product.highest_price
-        product.lowest_last = product.lowest_price
-
         if self._state.adding:
             # save the unit price
             self.unit_price = unit_price
 
-            # product update
+            # product *price* update
             if product.avg_price:
                 product.avg_price = round((unit_price + product.avg_price) / 2, 2)
             else:
                 product.avg_price = round(unit_price, 2)
 
             if product.lowest_price:
-                if product.lowest_price > unit_price:
-                    product.lowest_price = round(unit_price, 2)
-                    if product.supermarket:
-                        product.supermarket_last = product.supermarket.id
-                    product.supermarket = self.receipt.supermarket
+                if product.lowest_price.price > unit_price:
+                    new_low = Price(supermarket=self.receipt.supermarket,
+                                    price=round(unit_price, 2),
+                                    last_price=product.lowest_price,
+                                    date=self.receipt.receipt_date,
+                                    receipt_product=self)
+                    new_low.save()
+                    product.lowest_price = new_low
 
             else:
-                product.lowest_price = round(unit_price, 2)
-                if product.supermarket:
-                    product.supermarket_last = product.supermarket.id
-                product.supermarket = self.receipt.supermarket
+                new_low = Price(supermarket=self.receipt.supermarket,
+                                price=round(unit_price, 2),
+                                date=self.receipt.receipt_date,
+                                receipt_product=self)
+                new_low.save()
+                product.lowest_price = new_low
 
             if product.highest_price:
-                product.highest_price = round(
-                    unit_price if product.highest_price < unit_price else product.highest_price, 2)
+                if product.highest_price.price < unit_price:
+                    new_high = Price(
+                                    supermarket=self.receipt.supermarket,
+                                    price=round(unit_price, 2),
+                                    last_price=product.highest_price,
+                                    date=self.receipt.receipt_date,
+                                    receipt_product=self)
+                    new_high.save()
+                    product.highest_price = new_high
+
+
             else:
-                product.highest_price = round(unit_price, 2)
+                new_high = Price(
+                                 supermarket=self.receipt.supermarket,
+                                 price=round(unit_price, 2),
+                                 date=self.receipt.receipt_date,
+                                 receipt_product=self)
+                new_high.save()
+                product.highest_price = new_high
+
 
             product.save()
 
@@ -188,29 +207,26 @@ class ReceiptProduct(models.Model):
         average = product.avg_price
         reversed_average = (average * 2) - unit_price
         product.avg_price = reversed_average
-        super_id = self.product.supermarket_last
-        if super_id:
-            try:
-                product.supermarket = Supermarket.objects.get(id=super_id)
-            except Supermarket.DoesNotExist:
-                product.supermarket = None
-        else:
-            product.supermarket = None
 
-        if round(unit_price) == round(product.lowest_price):
-            product.lowest_price = product.lowest_last
+        if product.lowest_price and product.lowest_price.receipt_product == self:
+            to_delete = product.lowest_price
+            product.lowest_price = to_delete.last_price
+            to_delete.delete()
 
-        elif round(unit_price) == round(product.highest_price):
-            product.highest_price = product.highest_last
+        if product.highest_price and product.highest_price.receipt_product==self:
+            to_delete = product.highest_price
+            product.highest_price = to_delete.last_price
+            to_delete.delete()
 
         product.save()
 
         # update product market
         product_market = self.product_market
-        if self.discount:
-            product_market.discount_price = product_market.last_discount_p
-        else:
-            product_market.price = product_market.last_price
+        if product_market:
+            if self.discount:
+                product_market.discount_price = product_market.last_discount_p
+            else:
+                product_market.price = product_market.last_price
 
         product_market.save()
         super().delete(*args, **kwargs)
