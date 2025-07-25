@@ -38,7 +38,7 @@ class Receipt(models.Model):
                                                   receipt_date=self.receipt_date, total=self.total)
 
         if similar_receipts.exists():
-            raise ValueError("The receipt already exists!")
+            raise ValidationError("The receipt already exists!")
         super().save(*args, **kwargs)
 
 
@@ -67,6 +67,7 @@ class ReceiptProduct(models.Model):
                                        related_name='receipt_products',
                                        blank=True,
                                        null=True)
+    unit_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
 
     class Meta:
         unique_together = ('receipt', 'product')
@@ -87,7 +88,7 @@ class ReceiptProduct(models.Model):
         elif self.receipt.supermarket.retail_chain.name == 'Coop':
             unit_price = total / amount
         else:
-            raise ValueError("Supermarket retail chain is not valid yet.")
+            raise ValidationError("Supermarket retail chain is not valid yet.")
 
         return unit_price
 
@@ -100,7 +101,6 @@ class ReceiptProduct(models.Model):
         # convenient to use:
         product = self.product
         amount = self.amount
-        unit_price = self.calculate_unit()
 
         existing = ReceiptProduct.objects.filter(receipt=self.receipt, product=self.product)
         if self.pk:
@@ -111,10 +111,15 @@ class ReceiptProduct(models.Model):
         if amount == 0:
             raise ValueError("Amount cannot be zero – a product must be purchased in a positive quantity.")
 
+        unit_price = self.calculate_unit()
+
         product.highest_last = product.highest_price
         product.lowest_last = product.lowest_price
 
         if self._state.adding:
+            # save the unit price
+            self.unit_price = unit_price
+
             # product update
             if product.avg_price:
                 product.avg_price = round((unit_price + product.avg_price) / 2, 2)
@@ -122,10 +127,16 @@ class ReceiptProduct(models.Model):
                 product.avg_price = round(unit_price, 2)
 
             if product.lowest_price:
-                product.lowest_price = round(unit_price if product.lowest_price > unit_price else product.lowest_price,
-                                             2)
+                if product.lowest_price > unit_price:
+                    product.lowest_price = round(unit_price, 2)
+                    if product.supermarket:
+                        product.supermarket_last = product.supermarket.id
+                    product.supermarket = self.receipt.supermarket
+
             else:
                 product.lowest_price = round(unit_price, 2)
+                product.supermarket_last = product.supermarket.id
+                product.supermarket = self.receipt.supermarket
 
             if product.highest_price:
                 product.highest_price = round(
@@ -140,7 +151,6 @@ class ReceiptProduct(models.Model):
             try:
                 existing_pm = ProductMarket.objects.get(product=self.product, supermarket=self.receipt.supermarket)
                 self.product_market = existing_pm
-                existing_pm.save()
 
             except ProductMarket.DoesNotExist:
                 new_pm = ProductMarket(
@@ -177,6 +187,14 @@ class ReceiptProduct(models.Model):
         average = product.avg_price
         reversed_average = (average * 2) - unit_price
         product.avg_price = reversed_average
+        super_id = self.product.supermarket_last
+        if super_id:
+            try:
+                product.supermarket = Supermarket.objects.get(id=super_id)
+            except Supermarket.DoesNotExist:
+                product.supermarket = None
+        else:
+            product.supermarket = None
 
         if round(unit_price) == round(product.lowest_price):
             product.lowest_price = product.lowest_last

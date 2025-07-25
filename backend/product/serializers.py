@@ -1,16 +1,19 @@
 from rest_framework import serializers
 
 from product.models import Product, ProductMarket
+from receipt.serializers import SupermarketCustomSerializer
 from supermarket.models import Supermarket
 
 
 class ProductDefaultSerializer(serializers.ModelSerializer):
     retail_chains = serializers.SerializerMethodField()
     products_count = serializers.SerializerMethodField()
+    supermarket = SupermarketCustomSerializer(read_only=True)
 
     class Meta:
         model = Product
-        fields = ['id', 'name', 'category', 'lowest_price', 'avg_price', 'highest_price', 'retail_chains',
+        fields = ['id', 'name', 'category', 'avg_price', 'highest_price', 'lowest_price', 'supermarket',
+                  'retail_chains',
                   'products_count']
 
     def get_retail_chains(self, obj):
