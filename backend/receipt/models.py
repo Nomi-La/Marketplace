@@ -135,7 +135,7 @@ class ReceiptProduct(models.Model):
 
             else:
                 product.lowest_price = round(unit_price, 2)
-                if product.supermarket.id:
+                if product.supermarket:
                     product.supermarket_last = product.supermarket.id
                 product.supermarket = self.receipt.supermarket
 
