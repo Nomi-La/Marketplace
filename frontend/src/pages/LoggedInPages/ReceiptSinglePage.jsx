@@ -1,20 +1,26 @@
 import { useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect } from "react";
+
 import { fetchReceiptById } from "../../store/slices/receiptsSlice";
+import { fetchReceiptProductById } from "../../store/slices/receiptProductsSlice";
 
 import ReceiptForm from "../../components/Receipt/ReceiptForm";
 
 const SingleReceiptPage = () => {
   const { receiptId } = useParams();
-  const dispatch = useDispatch();
+  const serachParamID = `?id=${receiptId}`
 
+  const dispatch = useDispatch();
   const { selectedReceipt, status, error } = useSelector(
     (state) => state.receipts
   );
+  const receiptProducts = useSelector((state) => state.receiptProducts.data);
 
+  
   useEffect(() => {
     dispatch(fetchReceiptById(receiptId));
+    dispatch(fetchReceiptProductById(serachParamID))
   }, [dispatch, receiptId]);
 
   if (status === "loading") return <p>Loading receipt...</p>;
@@ -25,8 +31,7 @@ const SingleReceiptPage = () => {
 
   return (
     <div>
-      <h2>Receipt {receiptId}</h2>
-      <ReceiptForm receipt={selectedReceipt} />
+      <ReceiptForm receipt={selectedReceipt} products={receiptProducts} />
     </div>
   );
 };
