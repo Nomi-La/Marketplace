@@ -12,7 +12,8 @@ class ProductDefaultSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Product
-        fields = ['id', 'name', 'category', 'avg_price', 'highest_price', 'lowest_price', 'supermarket', 'retail_chains',
+        fields = ['id', 'name', 'category', 'avg_price', 'highest_price', 'lowest_price', 'supermarket',
+                  'retail_chains',
                   'products_count']
 
     def get_retail_chains(self, obj):

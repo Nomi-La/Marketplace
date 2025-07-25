@@ -4,7 +4,6 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('product', '0013_product_supermarket_product_supermarket_last_and_more'),
     ]

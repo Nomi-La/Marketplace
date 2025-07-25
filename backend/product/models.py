@@ -14,9 +14,10 @@ class Product(models.Model):
     highest_last = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     update_date = models.DateTimeField(auto_now=True)
     supermarket = models.ForeignKey(Supermarket, on_delete=models.SET_NULL,
-                                       blank=True, null=True,
-                                       related_name='best_products')
+                                    blank=True, null=True,
+                                    related_name='best_products')
     supermarket_last = models.IntegerField(blank=True, null=True)
+
     # number of comparison -each receipt count as 1.
 
     def __str__(self):
@@ -33,7 +34,6 @@ class ProductMarket(models.Model):
     date = models.CharField(max_length=100, default='-')
     last_price = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     last_discount_p = models.DecimalField(max_digits=10, decimal_places=2, default=0)
-
 
     def __str__(self):
         return f'{self.id}> {self.product.name.title()}, {self.supermarket.name}'

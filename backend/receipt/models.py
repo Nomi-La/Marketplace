@@ -102,7 +102,6 @@ class ReceiptProduct(models.Model):
         product = self.product
         amount = self.amount
 
-
         existing = ReceiptProduct.objects.filter(receipt=self.receipt, product=self.product)
         if self.pk:
             existing = existing.exclude(pk=self.pk)
