@@ -46,7 +46,7 @@ class ReceiptSerializer(serializers.ModelSerializer):
 
 class ReceiptProductSerializer(serializers.ModelSerializer):
     product_info = ProductCustomSerializer(source='product', read_only=True)
-    # product_name = serializers.CharField(source='product.name', read_only=True)
+    product_name = serializers.CharField(source='product.name', read_only=True)
     receipt_name = serializers.SerializerMethodField()
     supermarket = serializers.SerializerMethodField()
     product = serializers.PrimaryKeyRelatedField(queryset=Product.objects.all(), write_only=True)
@@ -54,9 +54,9 @@ class ReceiptProductSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = ReceiptProduct
-        fields = ['id', 'product_info',  # "product_name"
+        fields = ['id', 'product_name',  # "product_name"
                   'product', 'amount', 'price', 'discount', 'total_price', 'receipt_name',
-                  'receipt', 'supermarket']
+                  'receipt', 'supermarket', 'product_info']
 
     def get_receipt_name(self, obj):
         return f'{obj.receipt.id}# {obj.receipt.user.username}, {obj.receipt.receipt_date}'
