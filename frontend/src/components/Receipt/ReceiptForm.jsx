@@ -6,13 +6,17 @@ const ReceiptForm = ({ receipt = [], products }) => {
   if (!receipt) return <p>No receipt found</p>;
   if (!products?.length) return <p>No products found</p>;
 
+  /*   const score = p.product_info?.avg_price
+    ? p.price / p.product_info.avg_price
+    : 1;
+
   const getScoreColor = (score) => {
     if (score >= 0.95) return "bg-green-500";
-    if (score >= 0.80) return "bg-yellow-400";
+    if (score >= 0.8) return "bg-yellow-400";
     if (score >= 0.65) return "bg-blue-400";
-    if (score >= 0.40) return "bg-orange-400";
+    if (score >= 0.4) return "bg-orange-400";
     return "bg-red-500";
-  };
+  }; */
 
   return (
     <div className="p-4 max-w-md mx-auto space-y-6">
@@ -22,7 +26,9 @@ const ReceiptForm = ({ receipt = [], products }) => {
       <div className="space-y-2 bg-white p-4 rounded shadow">
         <div className="flex justify-between text-sm">
           <span className="text-gray-500">Supermarket</span>
-          <span className="font-medium">{products[0]?.supermarket || "N/A"}</span>
+          <span className="font-medium">
+            {products[0]?.supermarket || "N/A"}
+          </span>
         </div>
 
         <div className="flex justify-between text-sm">
@@ -64,20 +70,78 @@ const ReceiptForm = ({ receipt = [], products }) => {
           </thead>
           <tbody>
             {products.map((p, index) => {
-              const score = parseFloat(p.score || 0);
-              const scoreColor = getScoreColor(score);
+              const avg = Number(p.product_info?.avg_price || 0);
+              const lowest = Number(p.product_info?.lowest_price || 0);
+              const price = Number(p.price || 0);
+              const score = avg > 0 ? price / avg : 1;
+
+              const getScoreColor = (s) => {
+                if (s < 0.6) return "bg-green-500";
+                if (s < 0.8) return "bg-blue-400";
+                if (s <= 1.0) return "bg-yellow-400";
+                if (s <= 1.2) return "bg-orange-400";
+                return "bg-red-500";
+              };
 
               return (
                 <tr key={p.id}>
-                  <td className="text-left">{String(index + 1).padStart(2, "0")}</td>
-                  <td className="text-left">{Math.floor(Number(p.amount) || 1)}</td>
+                  <td className="text-left">
+                    {String(index + 1).padStart(2, "0")}
+                  </td>
+                  <td className="text-left">{Math.floor(Number(p.amount))}</td>
                   <td className="text-left">{p.product_name}</td>
-                  <td className="text-right">CHF {Number(p.price).toFixed(2)}</td>
+                  <td className="text-right">CHF {price.toFixed(2)}</td>
                   <td className="text-center">
-                    <div
-                      className={`w-4 h-4 rounded-full mx-auto ${scoreColor}`}
-                      title={`Score: ${score}`}
-                    />
+                    <div className="dropdown dropdown-left">
+                      <div
+                        tabIndex={0}
+                        role="button"
+                        className={`w-4 h-4 rounded-full ${getScoreColor(
+                          score
+                        )} mx-auto`}
+                      ></div>
+                      <div
+                        tabIndex={0}
+                        className="dropdown-content z-[1] w-60 bg-base-100 rounded-box p-3 shadow space-y-1 text-left text-sm"
+                      >
+                        <p className="font-semibold">
+                          📊 Score:{" "}
+                          <span className="text-primary">
+                            {score.toFixed(2)}
+                          </span>
+                        </p>
+                        <p>
+                          You paid:{" "}
+                          <span className="font-medium">
+                            CHF {price.toFixed(2)}
+                          </span>
+                        </p>
+                        <p>
+                          Market avg:{" "}
+                          <span className="font-medium">
+                            CHF {avg.toFixed(2)}
+                          </span>
+                        </p>
+                        <p>
+                          Lowest price:{" "}
+                          <span className="font-medium">
+                            CHF {lowest.toFixed(2)}
+                          </span>
+                        </p>
+                        <hr className="my-1" />
+                        <p className="text-gray-500 italic">
+                          {score < 0.6
+                            ? "Excellent deal!"
+                            : score < 0.8
+                            ? "Good price."
+                            : score <= 1.0
+                            ? "About market average."
+                            : score <= 1.2
+                            ? "Slightly overpriced."
+                            : "Expensive!"}
+                        </p>
+                      </div>
+                    </div>
                   </td>
                 </tr>
               );
