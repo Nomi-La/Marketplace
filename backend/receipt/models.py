@@ -69,7 +69,6 @@ class ReceiptProduct(models.Model):
                                        null=True)
     unit_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
 
-
     class Meta:
         unique_together = ('receipt', 'product')
 
@@ -142,7 +141,7 @@ class ReceiptProduct(models.Model):
                                 supermarket=self.receipt.supermarket,
                                 price=round(unit_price, 2),
                                 date=self.receipt.receipt_date,
-                                    discount=discount)
+                                discount=discount)
                 new_low.save()
                 product.lowest_price = new_low
                 self.price_pitch = new_low
@@ -150,11 +149,11 @@ class ReceiptProduct(models.Model):
             if product.highest_price:
                 if product.highest_price.price < unit_price:
                     new_high = Price(product=self.product,
-                                    supermarket=self.receipt.supermarket,
-                                    price=round(unit_price, 2),
-                                    last_price=product.highest_price,
-                                    date=self.receipt.receipt_date,
-                                    discount=discount)
+                                     supermarket=self.receipt.supermarket,
+                                     price=round(unit_price, 2),
+                                     last_price=product.highest_price,
+                                     date=self.receipt.receipt_date,
+                                     discount=discount)
                     new_high.save()
                     product.highest_price = new_high
                     self.price_pitch = new_high
@@ -165,11 +164,10 @@ class ReceiptProduct(models.Model):
                                  supermarket=self.receipt.supermarket,
                                  price=round(unit_price, 2),
                                  date=self.receipt.receipt_date,
-                                    discount=discount)
+                                 discount=discount)
                 new_high.save()
                 product.highest_price = new_high
                 self.price_pitch = new_high
-
 
             product.save()
 
@@ -225,7 +223,7 @@ class ReceiptProduct(models.Model):
             product.lowest_price = to_delete.last_price
             to_delete.delete()
 
-        if product.highest_price and product.highest_price.receipt_product==self:
+        if product.highest_price and product.highest_price.receipt_product == self:
             to_delete = product.highest_price
             product.highest_price = to_delete.last_price
             to_delete.delete()

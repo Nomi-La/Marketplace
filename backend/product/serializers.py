@@ -11,6 +11,7 @@ class ProductDefaultSerializer(serializers.ModelSerializer):
     supermarket = SupermarketCustomSerializer(read_only=True)
     lowest_price = serializers.SerializerMethodField()
     highest_price = serializers.SerializerMethodField()
+
     class Meta:
         model = Product
         fields = ['id', 'name', 'category', 'avg_price', 'highest_price', 'lowest_price', 'supermarket',

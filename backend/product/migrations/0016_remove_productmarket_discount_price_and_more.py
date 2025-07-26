@@ -5,7 +5,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('product', '0015_remove_product_highest_last_and_more'),
         ('receipt', '0006_receiptproduct_unit_price'),
@@ -32,7 +31,8 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='price',
             name='receipt_product',
-            field=models.OneToOneField(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, related_name='price_pitch', to='receipt.receiptproduct'),
+            field=models.OneToOneField(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE,
+                                       related_name='price_pitch', to='receipt.receiptproduct'),
         ),
         migrations.AlterField(
             model_name='price',
@@ -42,11 +42,13 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='price',
             name='product',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, related_name='prices', to='product.product'),
+            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE,
+                                    related_name='prices', to='product.product'),
         ),
         migrations.AlterField(
             model_name='productmarket',
             name='price',
-            field=models.OneToOneField(null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='product_market', to='product.price'),
+            field=models.OneToOneField(null=True, on_delete=django.db.models.deletion.SET_NULL,
+                                       related_name='product_market', to='product.price'),
         ),
     ]

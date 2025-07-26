@@ -5,7 +5,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('product', '0014_remove_productmarket_unique_product_market'),
         ('supermarket', '0001_initial'),
@@ -34,19 +33,24 @@ class Migration(migrations.Migration):
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('price', models.DecimalField(decimal_places=2, default=0, max_digits=10)),
                 ('date', models.CharField(default=0, max_length=10)),
-                ('last_price', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='next_prices', to='product.price')),
-                ('product', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='prices', to='product.product')),
-                ('supermarket', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, related_name='best_products', to='supermarket.supermarket')),
+                ('last_price', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL,
+                                                 related_name='next_prices', to='product.price')),
+                ('product', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='prices',
+                                              to='product.product')),
+                ('supermarket', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE,
+                                                  related_name='best_products', to='supermarket.supermarket')),
             ],
         ),
         migrations.AlterField(
             model_name='product',
             name='highest_price',
-            field=models.OneToOneField(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='high', to='product.price'),
+            field=models.OneToOneField(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL,
+                                       related_name='high', to='product.price'),
         ),
         migrations.AlterField(
             model_name='product',
             name='lowest_price',
-            field=models.OneToOneField(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='low', to='product.price'),
+            field=models.OneToOneField(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL,
+                                       related_name='low', to='product.price'),
         ),
     ]

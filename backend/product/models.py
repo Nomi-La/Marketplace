@@ -1,26 +1,28 @@
 from django.core.exceptions import ValidationError
 from django.db import models
+
 from supermarket.models import Supermarket
+
 
 class Product(models.Model):
     name = models.CharField(max_length=100)
     category = models.CharField(max_length=100, blank=True)
     avg_price = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     lowest_price = models.OneToOneField('Price', on_delete=models.SET_NULL,
-                                blank=True, null=True, related_name='low')
+                                        blank=True, null=True, related_name='low')
     highest_price = models.OneToOneField('Price', on_delete=models.SET_NULL,
-                                blank=True, null=True, related_name='high')
+                                         blank=True, null=True, related_name='high')
     update_date = models.DateTimeField(auto_now=True)
-
-
 
     # number of comparison -each receipt count as 1.
 
     def __str__(self):
         return f'{self.id} {self.name.title()}'
 
+
 class Price(models.Model):
-    receipt_product = models.OneToOneField('receipt.ReceiptProduct', on_delete=models.CASCADE, related_name='price_pitch', null=True, blank=True)
+    receipt_product = models.OneToOneField('receipt.ReceiptProduct', on_delete=models.CASCADE,
+                                           related_name='price_pitch', null=True, blank=True)
     price = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     date = models.CharField(max_length=10, default='-')
     supermarket = models.ForeignKey(Supermarket, on_delete=models.CASCADE,
@@ -44,6 +46,7 @@ class Price(models.Model):
 
         return f'{product_name}, ({label}) <<<{self.price}>>> | {self.date} | {supermarket_name} {discount}'
 
+
 class ProductMarket(models.Model):
     product = models.ForeignKey(Product, on_delete=models.CASCADE,
                                 related_name='product_markets')
@@ -51,8 +54,7 @@ class ProductMarket(models.Model):
                                     related_name='product_markets')
     date = models.CharField(max_length=100, default='-')
     price = models.OneToOneField('Price', on_delete=models.SET_NULL,
-                                        related_name='product_market', null=True)
-
+                                 related_name='product_market', null=True)
 
     def __str__(self):
         return f'{self.id}> {self.product.name.title()}, {self.supermarket.name}'
