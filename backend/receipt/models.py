@@ -158,7 +158,6 @@ class ReceiptProduct(models.Model):
                     product.highest_price = new_high
                     self.price_pitch = new_high
 
-
             else:
                 new_high = Price(product=self.product,
                                  supermarket=self.receipt.supermarket,
