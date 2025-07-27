@@ -1,7 +1,9 @@
+from datetime import datetime
+
 from django.core.exceptions import ValidationError
 from django.db import models
 
-from product.models import Product, ProductMarket
+from product.models import Product, ProductMarket, Price
 from project import settings
 from supermarket.models import Supermarket
 
@@ -23,6 +25,7 @@ class Receipt(models.Model):
     a cleaned and validated date.
     """
     receipt_date = models.CharField(max_length=100)
+    parsed_date = models.DateField(blank=True, null=True)
 
     @property
     def products(self):
@@ -36,9 +39,15 @@ class Receipt(models.Model):
     def save(self, *args, **kwargs):
         similar_receipts = Receipt.objects.filter(user=self.user, supermarket=self.supermarket,
                                                   receipt_date=self.receipt_date, total=self.total)
-
         if similar_receipts.exists():
             raise ValidationError("The receipt already exists!")
+
+        # try to parse date
+        try:
+            self.parsed_date = datetime.strptime(self.receipt_date[:10], "%d/%m/%Y").date()
+        except Exception:
+            self.parsed_date = None
+
         super().save(*args, **kwargs)
 
 
@@ -68,6 +77,8 @@ class ReceiptProduct(models.Model):
                                        blank=True,
                                        null=True)
     unit_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
+    price_info = models.OneToOneField(Price, on_delete=models.CASCADE,
+                                      related_name='receipt_product')
 
     class Meta:
         unique_together = ('receipt', 'product')
@@ -93,11 +104,6 @@ class ReceiptProduct(models.Model):
         return unit_price
 
     def save(self, *args, **kwargs):
-        """
-        Override the default save method to automatically calculate total_price
-        based on amount, price, and discount before saving the object to the database.
-        """
-
         # convenient to use:
         product = self.product
         amount = self.amount
@@ -113,45 +119,55 @@ class ReceiptProduct(models.Model):
 
         unit_price = self.calculate_unit()
 
-        product.highest_last = product.highest_price
-        product.lowest_last = product.lowest_price
-
         if self._state.adding:
+
             # save the unit price
             self.unit_price = unit_price
+            discount = True if self.discount else False
+
+            # create a new price for this receipt
+            my_price = Price(price=unit_price,
+                             discount=discount,
+                             date=self.receipt.parsed_date,
+                             )
+            my_price.save()
+            self.price_info = my_price
+            my_price.save()
 
             # product update
+
+            # add to average price
             if product.avg_price:
                 product.avg_price = round((unit_price + product.avg_price) / 2, 2)
             else:
                 product.avg_price = round(unit_price, 2)
 
-            if product.lowest_price:
-                if product.lowest_price > unit_price:
-                    product.lowest_price = round(unit_price, 2)
-                    if product.supermarket:
-                        product.supermarket_last = product.supermarket.id
-                    product.supermarket = self.receipt.supermarket
+            # lowest price
+            if product.lowest_price:  # if lower
+                if product.lowest_price.price >= unit_price:
+                    my_price.last_low = product.lowest_price
+                    product.lowest_price = my_price
 
-            else:
-                product.lowest_price = round(unit_price, 2)
-                if product.supermarket:
-                    product.supermarket_last = product.supermarket.id
-                product.supermarket = self.receipt.supermarket
+            else:  # if 0
+                product.lowest_price = my_price
 
-            if product.highest_price:
-                product.highest_price = round(
-                    unit_price if product.highest_price < unit_price else product.highest_price, 2)
-            else:
-                product.highest_price = round(unit_price, 2)
+            # highest price
+            if product.highest_price:  # if higher
+                if product.highest_price.price <= unit_price:
+                    my_price.last_high = product.highest_price
+                    product.highest_price = my_price
 
+            else:  # if 0
+                product.highest_price = my_price
+
+            my_price.save()
             product.save()
 
             # product-market update:
-
-            try:
+            try:  # create or save product market
                 existing_pm = ProductMarket.objects.get(product=self.product, supermarket=self.receipt.supermarket)
                 self.product_market = existing_pm
+                self.product_market.save()
 
             except ProductMarket.DoesNotExist:
                 new_pm = ProductMarket(
@@ -160,60 +176,126 @@ class ReceiptProduct(models.Model):
                 )
                 new_pm.save()
                 self.product_market = new_pm
+                self.product_market.save()
 
             # product market price update
-            if self.discount:
-                if self.product_market.discount_price:
-                    self.product_market.last_discount_p = self.product_market.discount_price
-                self.product_market.discount_price = unit_price
-                if self.product_market.price:
-                    self.product_market.last_price = self.product_market.price
-                self.product_market.price = None
-            else:
-                if self.product_market.price:
-                    self.product_market.last_price = self.product_market.price
-                self.product_market.price = unit_price
-                if self.product_market.discount_price:
-                    self.product_market.last_discount_p = self.product_market.discount_price
-                self.product_market.discount_price = None
+            if self.product_market.price:  # if price - save last
+                self.price_info.last_pm_price = self.product_market.price
 
+            self.product_market.price = self.price_info
+
+            self.price_info.save()
             self.product_market.save()
 
         super().save(*args, **kwargs)
 
     def delete(self, *args, **kwargs):
-        # update product
+
+        # update product:
         product = self.product
+
+        # update average
         unit_price = self.calculate_unit()
         average = product.avg_price
         reversed_average = (average * 2) - unit_price
-        product.avg_price = reversed_average
-        super_id = self.product.supermarket_last
-        if super_id:
-            try:
-                product.supermarket = Supermarket.objects.get(id=super_id)
-            except Supermarket.DoesNotExist:
-                product.supermarket = None
-        else:
-            product.supermarket = None
+        if reversed_average > 0:
+            product.avg_price = reversed_average
 
-        if round(unit_price) == round(product.lowest_price):
-            product.lowest_price = product.lowest_last
+        # handle price
+        price = self.price_info
 
-        elif round(unit_price) == round(product.highest_price):
-            product.highest_price = product.highest_last
+        # if lowest- update
+        if product.lowest_price and product.lowest_price == price:
+            product.lowest_price = price.last_low
+
+        # if highest -update
+        if product.highest_price and product.highest_price == price:
+            product.highest_price = price.last_high
 
         product.save()
 
         # update product market
-        product_market = self.product_market
-        if self.discount:
-            product_market.discount_price = product_market.last_discount_p
-        else:
-            product_market.price = product_market.last_price
+        if hasattr(price, 'product_market') and price.product_market:
+            self.product_market.price = price.last_pm_price
+            self.product_market.save()
 
-        product_market.save()
+        # deal with price cache
+
+        if hasattr(price, 'next_low') and hasattr(price, 'last_low'):
+            next_low = price.next_low
+            last_low = price.last_low
+
+            price.next_low = None
+            price.last_low = None
+            price.save()
+
+            if next_low:
+                next_low.last_low = last_low
+                next_low.save()
+
+            if last_low:
+                last_low.next_low = next_low
+                last_low.save()
+
+        if hasattr(price, 'next_high') and hasattr(price, 'last_high'):
+            last_high = price.last_high
+            next_high = price.next_high
+
+            price.last_high = None
+            price.next_high = None
+            price.save()
+
+            if last_high:
+                last_high.next_high = next_high
+                last_high.save()
+
+            if next_high:
+                next_high.last_high = last_high
+                next_high.save()
+
+        if hasattr(price, 'next_pm_price') and hasattr(price, 'last_pm_price'):
+            last_pm_price = price.last_pm_price
+            next_pm_price = price.next_pm_price
+
+            price.last_pm_price = None
+            price.next_pm_price = None
+            price.save()
+
+            if last_pm_price:
+                last_pm_price.next_pm_price = next_pm_price
+                last_pm_price.save()
+
+            if next_pm_price:
+                next_pm_price.last_pm_price = last_pm_price
+                next_pm_price.save()
+
+        price.delete()
         super().delete(*args, **kwargs)
 
     def __str__(self):
         return f"{self.id}> {self.product.name} on {self.receipt.receipt_date} - Receipt #{self.receipt.id} - {self.receipt.user.username}"
+
+    # to use in the future
+    def get_price_history(self):
+        prices = []
+        current = self.product.lowest_price
+        while current:
+            prices.append(current)
+            current = current.last_low
+        return prices
+
+    def get_high_price_history(self):
+        prices = []
+        current = self.product.highest_price
+        while current:
+            prices.append(current)
+            current = current.last_high
+        return prices
+
+    def get_market_price_history(self):
+        prices = []
+        current = self.product_market.price
+        while current:
+            prices.append(current)
+            current = current.last_pm_price
+        return prices

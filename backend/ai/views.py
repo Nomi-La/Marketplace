@@ -37,8 +37,13 @@ ALLOWED_CATEGORIES = [
 ]
 
 # Retail chains from the database
-retail_chains = list(RetailChain.objects.all().values("id", "name"))
-retail_chain_map = "\n".join([f"- {r['name']} (ID: {r['id']})" for r in retail_chains])
+# Philippe: this code had to change in order to make first migrations for supermarket after reset the data base. Nomi.
+try:
+    retail_chains = list(RetailChain.objects.all().values("id", "name"))
+    retail_chain_map = "\n".join([f"- {r['name']} (ID: {r['id']})" for r in retail_chains])
+except Exception:
+    retail_chains = []
+    retail_chain_map = ""
 
 # Category list formatted for prompt
 category_list_text = "\n".join(ALLOWED_CATEGORIES)
