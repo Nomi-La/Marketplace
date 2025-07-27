@@ -103,22 +103,19 @@ class ReceiptProduct(models.Model):
 
         return unit_price
 
-    def connect_chain(self, price):
-        if hasattr(price, 'next_low') and hasattr(price, 'last_low'):
-            next_low = price.next_low
-            last_low = price.last_low
+    def connect_chain(self, price, next_type, last_type):
+        next_obj = getattr(price, next_type, None)
+        last_obj = getattr(price, last_type, None)
 
-            price.next_low = None
-            price.last_low = None
-            price.save()
+        setattr(price, next_type, None)
+        setattr(price, last_type, None)
+        price.save()
 
-            if next_low:
-                next_low.last_low = last_low
-                next_low.save()
-
-            if last_low:
-                last_low.next_low = next_low
-                last_low.save()
+        if next_obj and last_obj:
+            setattr(next_obj, last_type, last_obj)
+            setattr(last_obj, next_type, next_obj)
+            next_obj.save()
+            last_obj.save()
 
     def save(self, *args, **kwargs):
         # convenient to use:
@@ -149,7 +146,6 @@ class ReceiptProduct(models.Model):
                              )
             my_price.save()
             self.price_info = my_price
-            my_price.save()
             price = self.price_info
 
 
@@ -221,7 +217,7 @@ class ReceiptProduct(models.Model):
         else:
             product.avg_price = 0
 
-        # handle price
+        # handle product price - pitch
         # if lowest- update
         if product.lowest_price and product.lowest_price == price:
             product.lowest_price = price.last_low
@@ -238,54 +234,9 @@ class ReceiptProduct(models.Model):
             self.product_market.save()
 
         # deal with price cache
-
-        if hasattr(price, 'next_low') and hasattr(price, 'last_low'):
-            next_low = price.next_low
-            last_low = price.last_low
-
-            price.next_low = None
-            price.last_low = None
-            price.save()
-
-            if next_low:
-                next_low.last_low = last_low
-                next_low.save()
-
-            if last_low:
-                last_low.next_low = next_low
-                last_low.save()
-
-        if hasattr(price, 'next_high') and hasattr(price, 'last_high'):
-            last_high = price.last_high
-            next_high = price.next_high
-
-            price.last_high = None
-            price.next_high = None
-            price.save()
-
-            if last_high:
-                last_high.next_high = next_high
-                last_high.save()
-
-            if next_high:
-                next_high.last_high = last_high
-                next_high.save()
-
-        if hasattr(price, 'next_pm_price') and hasattr(price, 'last_pm_price'):
-            last_pm_price = price.last_pm_price
-            next_pm_price = price.next_pm_price
-
-            price.last_pm_price = None
-            price.next_pm_price = None
-            price.save()
-
-            if last_pm_price:
-                last_pm_price.next_pm_price = next_pm_price
-                last_pm_price.save()
-
-            if next_pm_price:
-                next_pm_price.last_pm_price = last_pm_price
-                next_pm_price.save()
+        self.connect_chain(price, 'next_low', 'last_low')
+        self.connect_chain(price, 'next_high', 'last_high')
+        self.connect_chain(price, 'next_pm_price', 'last_pm_price')
 
         price.delete()
         super().delete(*args, **kwargs)
