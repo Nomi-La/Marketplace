@@ -5,7 +5,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
     dependencies = [
@@ -19,9 +18,13 @@ class Migration(migrations.Migration):
                 ('price', models.DecimalField(decimal_places=2, default=0, max_digits=10)),
                 ('discount', models.BooleanField(default=False)),
                 ('date', models.DateField(blank=True, null=True)),
-                ('last_high', models.OneToOneField(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='next_high', to='product.price')),
-                ('last_low', models.OneToOneField(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='next_low', to='product.price')),
-                ('last_pm_price', models.OneToOneField(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='next_pm_price', to='product.price')),
+                ('last_high', models.OneToOneField(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL,
+                                                   related_name='next_high', to='product.price')),
+                ('last_low', models.OneToOneField(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL,
+                                                  related_name='next_low', to='product.price')),
+                ('last_pm_price',
+                 models.OneToOneField(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL,
+                                      related_name='next_pm_price', to='product.price')),
             ],
         ),
         migrations.CreateModel(
@@ -32,16 +35,23 @@ class Migration(migrations.Migration):
                 ('category', models.CharField(blank=True, max_length=100)),
                 ('avg_price', models.DecimalField(decimal_places=2, default=0, max_digits=10)),
                 ('update_date', models.DateTimeField(auto_now=True)),
-                ('highest_price', models.OneToOneField(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='high', to='product.price')),
-                ('lowest_price', models.OneToOneField(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='low', to='product.price')),
+                ('highest_price',
+                 models.OneToOneField(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL,
+                                      related_name='high', to='product.price')),
+                ('lowest_price',
+                 models.OneToOneField(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL,
+                                      related_name='low', to='product.price')),
             ],
         ),
         migrations.CreateModel(
             name='ProductMarket',
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('price', models.OneToOneField(null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='product_market', to='product.price')),
-                ('product', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='product_markets', to='product.product')),
+                ('price', models.OneToOneField(null=True, on_delete=django.db.models.deletion.SET_NULL,
+                                               related_name='product_market', to='product.price')),
+                ('product',
+                 models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='product_markets',
+                                   to='product.product')),
             ],
         ),
     ]

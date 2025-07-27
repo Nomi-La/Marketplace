@@ -26,12 +26,14 @@ class ReceiptSerializer(serializers.ModelSerializer):
     receipt_products = serializers.SerializerMethodField()
     supermarket_data = SupermarketCustomSerializer(source='supermarket', read_only=True)
     supermarket = serializers.CharField(source='supermarket.name', read_only=True)
-    supermarket_id = serializers.PrimaryKeyRelatedField(source='supermarket', queryset=Supermarket.objects.all(), write_only=True)
+    supermarket_id = serializers.PrimaryKeyRelatedField(source='supermarket', queryset=Supermarket.objects.all(),
+                                                        write_only=True)
     upload_date = serializers.DateTimeField(format="%d %B %Y, %H:%M", read_only=True)  # "18 July 2025, 14:32"
 
     class Meta:
         model = Receipt
-        fields = ['id', 'user', 'image', 'total', 'supermarket', 'receipt_date', 'parsed_date', 'supermarket_id', 'upload_date',
+        fields = ['id', 'user', 'image', 'total', 'supermarket', 'receipt_date', 'parsed_date', 'supermarket_id',
+                  'upload_date',
                   'supermarket_data', 'receipt_products']
 
     def get_receipt_products(self, obj):
@@ -77,4 +79,3 @@ class ReceiptProductSerializer(serializers.ModelSerializer):
             "discount": obj.discount,
             "total_price": obj.total_price
         }
-
