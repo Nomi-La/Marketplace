@@ -103,6 +103,20 @@ class ReceiptProduct(models.Model):
 
         return unit_price
 
+    def connect_chain(self, price, next_type, last_type):
+        next_obj = getattr(price, next_type, None)
+        last_obj = getattr(price, last_type, None)
+
+        setattr(price, next_type, None)
+        setattr(price, last_type, None)
+        price.save()
+
+        if next_obj and last_obj:
+            setattr(next_obj, last_type, last_obj)
+            setattr(last_obj, next_type, next_obj)
+            next_obj.save()
+            last_obj.save()
+
     def save(self, *args, **kwargs):
         # convenient to use:
         product = self.product
@@ -121,7 +135,7 @@ class ReceiptProduct(models.Model):
 
         if self._state.adding:
 
-            # save the unit price
+            # save the unit price (and discount)
             self.unit_price = unit_price
             discount = True if self.discount else False
 
@@ -132,10 +146,9 @@ class ReceiptProduct(models.Model):
                              )
             my_price.save()
             self.price_info = my_price
-            my_price.save()
+            price = self.price_info
 
             # product update
-
             # add to average price
             if product.avg_price:
                 product.avg_price = round((unit_price + product.avg_price) / 2, 2)
@@ -180,11 +193,11 @@ class ReceiptProduct(models.Model):
 
             # product market price update
             if self.product_market.price:  # if price - save last
-                self.price_info.last_pm_price = self.product_market.price
+                price.last_pm_price = self.product_market.price
 
-            self.product_market.price = self.price_info
+            self.product_market.price = price
 
-            self.price_info.save()
+            price.save()
             self.product_market.save()
 
         super().save(*args, **kwargs)
@@ -193,17 +206,17 @@ class ReceiptProduct(models.Model):
 
         # update product:
         product = self.product
-
-        # update average
-        unit_price = self.calculate_unit()
-        average = product.avg_price
-        reversed_average = (average * 2) - unit_price
-        if reversed_average > 0:
-            product.avg_price = reversed_average
-
-        # handle price
         price = self.price_info
 
+        # update average
+        all_unit_prices = [rp.unit_price for rp in product.receipt_products.exclude(pk=self.pk)]
+
+        if all_unit_prices:
+            product.avg_price = round(sum(all_unit_prices) / len(all_unit_prices), 2)
+        else:
+            product.avg_price = 0
+
+        # handle product price - pitch
         # if lowest- update
         if product.lowest_price and product.lowest_price == price:
             product.lowest_price = price.last_low
@@ -220,54 +233,9 @@ class ReceiptProduct(models.Model):
             self.product_market.save()
 
         # deal with price cache
-
-        if hasattr(price, 'next_low') and hasattr(price, 'last_low'):
-            next_low = price.next_low
-            last_low = price.last_low
-
-            price.next_low = None
-            price.last_low = None
-            price.save()
-
-            if next_low:
-                next_low.last_low = last_low
-                next_low.save()
-
-            if last_low:
-                last_low.next_low = next_low
-                last_low.save()
-
-        if hasattr(price, 'next_high') and hasattr(price, 'last_high'):
-            last_high = price.last_high
-            next_high = price.next_high
-
-            price.last_high = None
-            price.next_high = None
-            price.save()
-
-            if last_high:
-                last_high.next_high = next_high
-                last_high.save()
-
-            if next_high:
-                next_high.last_high = last_high
-                next_high.save()
-
-        if hasattr(price, 'next_pm_price') and hasattr(price, 'last_pm_price'):
-            last_pm_price = price.last_pm_price
-            next_pm_price = price.next_pm_price
-
-            price.last_pm_price = None
-            price.next_pm_price = None
-            price.save()
-
-            if last_pm_price:
-                last_pm_price.next_pm_price = next_pm_price
-                last_pm_price.save()
-
-            if next_pm_price:
-                next_pm_price.last_pm_price = last_pm_price
-                next_pm_price.save()
+        self.connect_chain(price, 'next_low', 'last_low')
+        self.connect_chain(price, 'next_high', 'last_high')
+        self.connect_chain(price, 'next_pm_price', 'last_pm_price')
 
         price.delete()
         super().delete(*args, **kwargs)
