@@ -1,6 +1,6 @@
+from rest_framework.exceptions import PermissionDenied
 from rest_framework.generics import ListCreateAPIView, RetrieveUpdateDestroyAPIView
 from rest_framework.permissions import IsAuthenticated
-
 from receipt.models import Receipt, ReceiptProduct
 from receipt.permissions import IsAdminOwnerReceipt, IsAdminOwnerReceiptProduct
 from receipt.serializers import ReceiptSerializer, ReceiptProductSerializer
@@ -22,13 +22,17 @@ class ReceiptListOrCreateView(ListCreateAPIView):
 
 
 class ReceiptGetUpdateDeleteView(RetrieveUpdateDestroyAPIView):
-    queryset = Receipt.objects.all()
     serializer_class = ReceiptSerializer
     permission_classes = [IsAdminOwnerReceipt]  # including read only
 
+    def get_queryset(self):
+        user = self.request.user
+        if user.is_staff or user.is_superuser:
+            return Receipt.objects.all()
+        return Receipt.objects.filter(user=user)
+
 
 class ReceiptProductListOrCreateView(FilterMixin, ListCreateAPIView):
-    queryset = ReceiptProduct.objects.all()
     serializer_class = ReceiptProductSerializer
     permission_classes = [IsAuthenticated]
     filter_fields = {
@@ -36,8 +40,28 @@ class ReceiptProductListOrCreateView(FilterMixin, ListCreateAPIView):
         'name': "product__name__icontains"
     }
 
+    def get_queryset(self):
+        user = self.request.user
+        if user.is_staff or user.is_superuser:
+            return ReceiptProduct.objects.all()
+        return ReceiptProduct.objects.filter(receipt__user=user)
+
+    def perform_create(self, serializer):
+        receipt = serializer.validated_data['receipt']
+        user = self.request.user
+
+        if receipt.user != user:
+            raise PermissionDenied("You are not allowed to add products to someone else's receipt.")
+
+        serializer.save()
+
 
 class ReceiptProductGetUpdateDeleteView(RetrieveUpdateDestroyAPIView):
-    queryset = ReceiptProduct.objects.all()
     serializer_class = ReceiptProductSerializer
     permission_classes = [IsAdminOwnerReceiptProduct]  # or read only
+
+    def get_queryset(self):
+        user = self.request.user
+        if user.is_staff or user.is_superuser:
+            return ReceiptProduct.objects.all()
+        return ReceiptProduct.objects.filter(receipt__user=user)
