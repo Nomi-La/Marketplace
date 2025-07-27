@@ -6,7 +6,7 @@ from supermarket.models import Supermarket
 
 class Product(models.Model):
     name = models.CharField(max_length=100)
-    category = models.CharField(max_length=100, blank=True)
+    category = models.CharField(max_length=100, default='')
     avg_price = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     lowest_price = models.OneToOneField('Price', on_delete=models.SET_NULL,
                                         blank=True, null=True, related_name='low')

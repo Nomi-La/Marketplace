@@ -7,40 +7,47 @@ from supermarket.models import Supermarket
 
 class ProductDefaultSerializer(serializers.ModelSerializer):
     retail_chains = serializers.SerializerMethodField()
-    products_count = serializers.SerializerMethodField()
-    supermarket = SupermarketCustomSerializer(read_only=True)
+    receipt_products = serializers.SerializerMethodField()
     lowest_price = serializers.SerializerMethodField()
     highest_price = serializers.SerializerMethodField()
+    update_date = serializers.DateTimeField(format="%d/%m/%Y", read_only=True)
 
     class Meta:
         model = Product
-        fields = ['id', 'name', 'category', 'avg_price', 'highest_price', 'lowest_price', 'supermarket',
-                  'retail_chains',
-                  'products_count']
+        fields = ['id', 'name', 'category', 'avg_price', 'update_date',
+                  'lowest_price', 'highest_price', 'receipt_products', 'retail_chains']
 
     def get_retail_chains(self, obj):
         return [r_chain.name for r_chain in obj.retail_chains.all()]
 
-    def get_products_count(self, obj):
+    def get_receipt_products(self, obj):
         return obj.receipt_products.all().count()
 
     def get_lowest_price(self, obj):
         if obj.lowest_price:
+            if obj.lowest_price.receipt_product and obj.lowest_price.receipt_product.receipt:
+                supermarket_data = SupermarketCustomSerializer(obj.lowest_price.receipt_product.receipt.supermarket).data
+            else:
+                supermarket_data = None
             return {
                 "price": obj.lowest_price.price,
                 "discount": obj.lowest_price.discount,
-                "supermarket": obj.lowest_price.supermarket.name,
-                "date": obj.lowest_price.date,
+                "date": obj.lowest_price.date.strftime("%d/%m/%Y") if obj.lowest_price.date else None,
+                "supermarket": supermarket_data,
             }
         return 0
 
     def get_highest_price(self, obj):
         if obj.highest_price:
+            if obj.highest_price.receipt_product and obj.highest_price.receipt_product.receipt:
+                supermarket_data = SupermarketCustomSerializer(obj.highest_price.receipt_product.receipt.supermarket).data
+            else:
+                supermarket_data = None
             return {
                 "price": obj.highest_price.price,
                 "discount": obj.highest_price.discount,
-                "supermarket": obj.highest_price.supermarket.name,
-                "date": obj.highest_price.date,
+                "date": obj.highest_price.date.strftime("%d/%m/%Y") if obj.highest_price.date else None,
+                "supermarket": supermarket_data,
             }
         return 0
 
@@ -61,20 +68,3 @@ class ProductMarketSerializer(serializers.ModelSerializer):
 
     def get_receipt_products(self, obj):
         return obj.receipt_products.all().count()
-
-# class ProductPatchNameSerializer(serializers.ModelSerializer):
-#     retail_chains = serializers.SerializerMethodField()
-#     products_count = serializers.SerializerMethodField()
-#
-#     class Meta:
-#         model = Product
-#         fields = ['id', 'name', 'category', 'lowest_price', 'avg_price', 'highest_price', 'retail_chains',
-#                   'products_count']
-#         read_only_fields = ['id', 'category', 'lowest_price', 'avg_price', 'highest_price', 'retail_chains',
-#                   'products_count']
-#
-#     def get_retail_chains(self, obj):
-#         return [r_chain.name for r_chain in obj.retail_chains.all()]
-#
-#     def get_products_count(self, obj):
-#         return obj.receipt_products.all().count()
