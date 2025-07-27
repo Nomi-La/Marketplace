@@ -1,16 +1,177 @@
+import { useState } from "react";
 
+const ReceiptForm = ({ receipt = [], products }) => {
+  const [modalImageUrl, setModalImageUrl] = useState(null);
 
+  if (!receipt) return <p>No receipt found</p>;
+  if (!products?.length) return <p>No products found</p>;
 
-const ReceiptForm = ({ receipt }) => {
-  if (!receipt) {
-    return <p>Loading receipt data...</p>;
-  }
+  /*   const score = p.product_info?.avg_price
+    ? p.price / p.product_info.avg_price
+    : 1;
+
+  const getScoreColor = (score) => {
+    if (score >= 0.95) return "bg-green-500";
+    if (score >= 0.8) return "bg-yellow-400";
+    if (score >= 0.65) return "bg-blue-400";
+    if (score >= 0.4) return "bg-orange-400";
+    return "bg-red-500";
+  }; */
 
   return (
-    <div>
-      <h2>Edit Receipt #{receipt.id}</h2>
-      {/* il resto del form */}
+    <div className="p-4 max-w-md mx-auto space-y-6">
+      <h2 className="text-xl font-semibold text-center">Receipt Details</h2>
+
+      {/* Extracted Info */}
+      <div className="space-y-2 bg-white p-4 rounded shadow">
+        <div className="flex justify-between text-sm">
+          <span className="text-gray-500">Supermarket</span>
+          <span className="font-medium">
+            {products[0]?.supermarket || "N/A"}
+          </span>
+        </div>
+
+        <div className="flex justify-between text-sm">
+          <span className="text-gray-500">Receipt Date</span>
+          <span className="font-medium">{receipt.receipt_date}</span>
+        </div>
+
+        <div className="flex justify-between text-sm">
+          <span className="text-gray-500">Total</span>
+          <span className="font-medium">CHF {receipt.total}</span>
+        </div>
+
+        {/* Image thumbnail */}
+        <div className="justify-self-center w-1/2 max-h-48 mt-4 bg-gray-200 flex justify-center items-center rounded">
+          <img
+            src={receipt.image || "/placeholder.png"}
+            alt="Receipt"
+            onClick={(e) => {
+              e.stopPropagation();
+              setModalImageUrl(receipt.image);
+            }}
+            className="max-h-48 object-contain cursor-pointer hover:opacity-80 transition"
+          />
+        </div>
+      </div>
+
+      {/* Products Table */}
+      <div>
+        <h3 className="text-lg font-semibold mb-2">Line Items</h3>
+        <table className="table w-full text-sm">
+          <thead>
+            <tr>
+              <th className="text-left">#</th>
+              <th className="text-left">Qty</th>
+              <th className="text-left">Product</th>
+              <th className="text-right">Price</th>
+              <th className="text-center">Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            {products.map((p, index) => {
+              const avg = Number(p.product_info?.avg_price || 0);
+              const lowest = Number(p.product_info?.lowest_price || 0);
+              const price = Number(p.price || 0);
+              const score = avg > 0 ? price / avg : 1;
+
+              const getScoreColor = (s) => {
+                if (s < 0.6) return "bg-green-500";
+                if (s < 0.8) return "bg-blue-400";
+                if (s <= 1.0) return "bg-yellow-400";
+                if (s <= 1.2) return "bg-orange-400";
+                return "bg-red-500";
+              };
+
+              return (
+                <tr key={p.id}>
+                  <td className="text-left">
+                    {String(index + 1).padStart(2, "0")}
+                  </td>
+                  <td className="text-left">{Math.floor(Number(p.amount))}</td>
+                  <td className="text-left">{p.product_name}</td>
+                  <td className="text-right">CHF {price.toFixed(2)}</td>
+                  <td className="text-center">
+                    <div className="dropdown dropdown-left">
+                      <div
+                        tabIndex={0}
+                        role="button"
+                        className={`w-4 h-4 rounded-full ${getScoreColor(
+                          score
+                        )} mx-auto`}
+                      ></div>
+                      <div
+                        tabIndex={0}
+                        className="dropdown-content z-[1] w-60 bg-base-100 rounded-box p-3 shadow space-y-1 text-left text-sm"
+                      >
+                        <p className="font-semibold">
+                          📊 Score:{" "}
+                          <span className="text-primary">
+                            {score.toFixed(2)}
+                          </span>
+                        </p>
+                        <p>
+                          You paid:{" "}
+                          <span className="font-medium">
+                            CHF {price.toFixed(2)}
+                          </span>
+                        </p>
+                        <p>
+                          Market avg:{" "}
+                          <span className="font-medium">
+                            CHF {avg.toFixed(2)}
+                          </span>
+                        </p>
+                        <p>
+                          Lowest price:{" "}
+                          <span className="font-medium">
+                            CHF {lowest.toFixed(2)}
+                          </span>
+                        </p>
+                        <hr className="my-1" />
+                        <p className="text-gray-500 italic">
+                          {score < 0.6
+                            ? "Excellent deal!"
+                            : score < 0.8
+                            ? "Good price."
+                            : score <= 1.0
+                            ? "About market average."
+                            : score <= 1.2
+                            ? "Slightly overpriced."
+                            : "Expensive!"}
+                        </p>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      {/* MODAL IMAGE */}
+      {modalImageUrl && (
+        <div
+          className="fixed inset-0 z-50 bg-black bg-opacity-80 flex items-center justify-center"
+          onClick={() => setModalImageUrl(null)}
+        >
+          <img
+            src={modalImageUrl}
+            alt="Full receipt"
+            className="max-h-[90vh] max-w-[90vw] rounded shadow-lg"
+            onClick={(e) => e.stopPropagation()}
+          />
+          <button
+            onClick={() => setModalImageUrl(null)}
+            className="absolute top-4 right-4 text-white text-3xl font-bold hover:text-red-400"
+          >
+            ×
+          </button>
+        </div>
+      )}
     </div>
   );
 };
+
 export default ReceiptForm;
