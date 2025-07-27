@@ -44,12 +44,19 @@ class ReceiptProductSerializer(serializers.ModelSerializer):
     supermarket = SupermarketCustomSerializer(source='receipt.supermarket', read_only=True)
     product_id = serializers.PrimaryKeyRelatedField(source='product', queryset=Product.objects.all(), write_only=True)
     receipt = serializers.PrimaryKeyRelatedField(queryset=Receipt.objects.all(), write_only=True)
+    pricing = serializers.SerializerMethodField()
 
     class Meta:
         model = ReceiptProduct
         fields = ['id', 'product', 'unit_price',
-                  'product_id', 'amount', 'price', 'discount', 'total_price',
+                  'product_id', 'pricing', 'amount', 'price', 'discount', 'total_price',
                   'receipt', 'product_info', 'supermarket']
+        extra_kwargs = {
+            'amount': {'write_only': True},
+            'price': {'write_only': True},
+            'discount': {'write_only': True},
+            'total_price': {'write_only': True},
+        }
 
     def get_product_info(self, obj):
         lowest_price = obj.product.lowest_price.price if obj.product.lowest_price else 0
@@ -61,5 +68,13 @@ class ReceiptProductSerializer(serializers.ModelSerializer):
             "lowest_price": lowest_price,
             "highest_price": highest_price,
             "update_date": obj.product.update_date.strftime("%d/%m/%Y") if obj.product.update_date else None,
+        }
+
+    def get_pricing(self, obj):
+        return {
+            "amount": obj.amount,
+            "price": obj.price,
+            "discount": obj.discount,
+            "total_price": obj.total_price
         }
 
