@@ -23,7 +23,7 @@ class Product(models.Model):
 class Price(models.Model):
     price = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     discount = models.BooleanField(default=False)
-    date = models.CharField(max_length=10, default='-')
+    date = models.DateField(blank=True, null=True)
 
     last_low = models.OneToOneField('self',
                                     on_delete=models.SET_NULL,
@@ -37,17 +37,18 @@ class Price(models.Model):
                                          null=True, blank=True,
                                          related_name='next_pm_price')
 
-
-
     def __str__(self):
         label = "-"
         if hasattr(self, 'low'):
             label = 'Lowest'
         elif hasattr(self, 'high'):
             label = 'Highest'
+        try:
+            product_name = self.receipt_product.product.name.title()
+            supermarket_name = self.receipt_product.receipt.supermarket.name.title()
+        except AttributeError:
+            product_name = supermarket_name = ''
 
-        product_name = self.receipt_product.product.name.title()
-        supermarket_name = self.receipt_product.receipt.supermarket.name.title()
         discount = '| discount!' if self.discount else ''
 
         return f'{product_name}, ({label}) <<<{self.price}>>> | {self.date} | {supermarket_name} {discount}'
@@ -58,7 +59,7 @@ class ProductMarket(models.Model):
                                 related_name='product_markets')
     supermarket = models.ForeignKey('supermarket.Supermarket', on_delete=models.CASCADE,
                                     related_name='product_markets')
-    date = models.CharField(max_length=100, default='-')
+
     price = models.OneToOneField('Price', on_delete=models.SET_NULL,
                                  related_name='product_market', null=True)
 
@@ -74,7 +75,7 @@ class ProductMarket(models.Model):
                 "The product-market already exists")
         super().save(*args, **kwargs)
 
-#product = models.ForeignKey(Product, on_delete=models.CASCADE,
+# product = models.ForeignKey(Product, on_delete=models.CASCADE,
 #                            related_name='prices')
-#supermarket = models.ForeignKey(Supermarket, on_delete=models.CASCADE,
+# supermarket = models.ForeignKey(Supermarket, on_delete=models.CASCADE,
 #                                related_name='best_products')

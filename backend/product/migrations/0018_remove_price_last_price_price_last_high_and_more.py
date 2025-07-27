@@ -5,7 +5,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('product', '0017_price_last_pm_price_alter_price_last_price_and_more'),
         ('supermarket', '0001_initial'),
@@ -19,23 +18,27 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='price',
             name='last_high',
-            field=models.OneToOneField(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='next_high', to='product.price'),
+            field=models.OneToOneField(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL,
+                                       related_name='next_high', to='product.price'),
         ),
         migrations.AddField(
             model_name='price',
             name='last_low',
-            field=models.OneToOneField(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='next_low', to='product.price'),
+            field=models.OneToOneField(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL,
+                                       related_name='next_low', to='product.price'),
         ),
         migrations.AlterField(
             model_name='price',
             name='product',
-            field=models.ForeignKey(default=11, on_delete=django.db.models.deletion.CASCADE, related_name='prices', to='product.product'),
+            field=models.ForeignKey(default=11, on_delete=django.db.models.deletion.CASCADE, related_name='prices',
+                                    to='product.product'),
             preserve_default=False,
         ),
         migrations.AlterField(
             model_name='price',
             name='supermarket',
-            field=models.ForeignKey(default=11, on_delete=django.db.models.deletion.CASCADE, related_name='best_products', to='supermarket.supermarket'),
+            field=models.ForeignKey(default=11, on_delete=django.db.models.deletion.CASCADE,
+                                    related_name='best_products', to='supermarket.supermarket'),
             preserve_default=False,
         ),
     ]

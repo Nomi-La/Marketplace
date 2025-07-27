@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from django.core.exceptions import ValidationError
 from django.db import models
 
@@ -23,6 +25,7 @@ class Receipt(models.Model):
     a cleaned and validated date.
     """
     receipt_date = models.CharField(max_length=100)
+    parsed_date = models.DateField(blank=True, null=True)
 
     @property
     def products(self):
@@ -36,9 +39,15 @@ class Receipt(models.Model):
     def save(self, *args, **kwargs):
         similar_receipts = Receipt.objects.filter(user=self.user, supermarket=self.supermarket,
                                                   receipt_date=self.receipt_date, total=self.total)
-
         if similar_receipts.exists():
             raise ValidationError("The receipt already exists!")
+
+        # try to parse date
+        try:
+            self.parsed_date = datetime.strptime(self.receipt_date[:10], "%d/%m/%Y").date()
+        except Exception:
+            self.parsed_date = None
+
         super().save(*args, **kwargs)
 
 
@@ -69,7 +78,7 @@ class ReceiptProduct(models.Model):
                                        null=True)
     unit_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
     price_info = models.OneToOneField(Price, on_delete=models.CASCADE,
-                                           related_name='receipt_product')
+                                      related_name='receipt_product')
 
     class Meta:
         unique_together = ('receipt', 'product')
@@ -119,7 +128,7 @@ class ReceiptProduct(models.Model):
             # create a new price for this receipt
             my_price = Price(price=unit_price,
                              discount=discount,
-                             date=self.receipt.receipt_date,
+                             date=self.receipt.parsed_date,
                              )
             my_price.save()
             self.price_info = my_price
@@ -133,28 +142,28 @@ class ReceiptProduct(models.Model):
                 product.avg_price = round(unit_price, 2)
 
             # lowest price
-            if product.lowest_price: # if lower
+            if product.lowest_price:  # if lower
                 if product.lowest_price.price > unit_price:
                     my_price.last_low = product.lowest_price
                     product.lowest_price = my_price
 
-            else: # if 0
+            else:  # if 0
                 product.lowest_price = my_price
 
             # highest price
-            if product.highest_price: # if higher
+            if product.highest_price:  # if higher
                 if product.highest_price.price < unit_price:
                     my_price.last_high = product.highest_price
                     product.highest_price = my_price
 
-            else: # if 0
+            else:  # if 0
                 product.highest_price = my_price
 
             my_price.save()
             product.save()
 
             # product-market update:
-            try: # create or save product market
+            try:  # create or save product market
                 existing_pm = ProductMarket.objects.get(product=self.product, supermarket=self.receipt.supermarket)
                 self.product_market = existing_pm
 
@@ -167,7 +176,7 @@ class ReceiptProduct(models.Model):
                 self.product_market = new_pm
 
             # product market price update
-            if self.product_market.price: # if price - save last
+            if self.product_market.price:  # if price - save last
                 my_price.last_pm_price = self.product_market.price
 
             self.product_market.price = my_price
