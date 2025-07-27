@@ -27,6 +27,7 @@ import ConfirmationPage from "../pages/RegistrationPages/ConfirmationPage.jsx";
 import ResetConfirmation from "../pages/RegistrationPages/ResetConfirmation.jsx";
 import ResetPassword from "../pages/RegistrationPages/ResetPassword.jsx";
 import EditReceiptPage from "../pages/LoggedInPages/EditReceiptPage.jsx";
+import EditProfile from "../pages/RegistrationPages/EditProfile.jsx";
 
 const PageRoutes = () => {
   return (
@@ -57,6 +58,7 @@ const PageRoutes = () => {
         <Route path="/confirmation" element={<ConfirmationPage />}></Route>
         <Route path="/resetconfirm" element={<ResetConfirmation />}></Route>
         <Route path="/resetpass" element={<ResetPassword />}></Route>
+        <Route path="/editprofile" element={<EditProfile />}></Route>
 
         <Route path="*" element={<NotFound />} />
       </Routes>
