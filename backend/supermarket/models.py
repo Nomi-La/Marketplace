@@ -14,7 +14,7 @@ class RetailChain(models.Model):
         if self.pk:
             existing = existing.exclude(pk=self.pk)
         if existing.exists():
-            raise ValidationError(f"{self.name.title()} is already on out list!")
+            raise ValidationError(f"{self.name.title()} is already on list!")
         super().save(*args, **kwargs)
 
 
