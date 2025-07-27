@@ -68,6 +68,8 @@ class ReceiptProduct(models.Model):
                                        blank=True,
                                        null=True)
     unit_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
+    price_info = models.OneToOneField(Price, on_delete=models.CASCADE,
+                                           related_name='receipt_product')
 
     class Meta:
         unique_together = ('receipt', 'product')
@@ -93,11 +95,6 @@ class ReceiptProduct(models.Model):
         return unit_price
 
     def save(self, *args, **kwargs):
-        """
-        Override the default save method to automatically calculate total_price
-        based on amount, price, and discount before saving the object to the database.
-        """
-
         # convenient to use:
         product = self.product
         amount = self.amount
@@ -114,65 +111,50 @@ class ReceiptProduct(models.Model):
         unit_price = self.calculate_unit()
 
         if self._state.adding:
+
             # save the unit price
             self.unit_price = unit_price
             discount = True if self.discount else False
 
-            # product *price* update
+            # create a new price for this receipt
+            my_price = Price(price=unit_price,
+                             discount=discount,
+                             date=self.receipt.receipt_date,
+                             )
+            my_price.save()
+            self.price_info = my_price
+
+            # product update
+
+            # add to average price
             if product.avg_price:
                 product.avg_price = round((unit_price + product.avg_price) / 2, 2)
             else:
                 product.avg_price = round(unit_price, 2)
 
-            if product.lowest_price:
+            # lowest price
+            if product.lowest_price: # if lower
                 if product.lowest_price.price > unit_price:
-                    new_low = Price(product=self.product,
-                                    supermarket=self.receipt.supermarket,
-                                    price=round(unit_price, 2),
-                                    last_price=product.lowest_price,
-                                    date=self.receipt.receipt_date,
-                                    discount=discount)
-                    new_low.save()
-                    product.lowest_price = new_low
-                    self.price_pitch = new_low
+                    my_price.last_low = product.lowest_price
+                    product.lowest_price = my_price
 
-            else:
-                new_low = Price(product=self.product,
-                                supermarket=self.receipt.supermarket,
-                                price=round(unit_price, 2),
-                                date=self.receipt.receipt_date,
-                                discount=discount)
-                new_low.save()
-                product.lowest_price = new_low
-                self.price_pitch = new_low
+            else: # if 0
+                product.lowest_price = my_price
 
-            if product.highest_price:
+            # highest price
+            if product.highest_price: # if higher
                 if product.highest_price.price < unit_price:
-                    new_high = Price(product=self.product,
-                                     supermarket=self.receipt.supermarket,
-                                     price=round(unit_price, 2),
-                                     last_price=product.highest_price,
-                                     date=self.receipt.receipt_date,
-                                     discount=discount)
-                    new_high.save()
-                    product.highest_price = new_high
-                    self.price_pitch = new_high
+                    my_price.last_high = product.highest_price
+                    product.highest_price = my_price
 
-            else:
-                new_high = Price(product=self.product,
-                                 supermarket=self.receipt.supermarket,
-                                 price=round(unit_price, 2),
-                                 date=self.receipt.receipt_date,
-                                 discount=discount)
-                new_high.save()
-                product.highest_price = new_high
-                self.price_pitch = new_high
+            else: # if 0
+                product.highest_price = my_price
 
+            my_price.save()
             product.save()
 
             # product-market update:
-
-            try:
+            try: # create or save product market
                 existing_pm = ProductMarket.objects.get(product=self.product, supermarket=self.receipt.supermarket)
                 self.product_market = existing_pm
 
@@ -185,58 +167,72 @@ class ReceiptProduct(models.Model):
                 self.product_market = new_pm
 
             # product market price update
-            if self.product_market:
-                new_price = Price(price=self.unit_price,
-                                  date=self.receipt.receipt_date,
-                                  last_price=self.product_market.price,
-                                  supermarket=self.product_market.supermarket,
-                                  discount=discount
-                                  )
-                new_price.save()
-                self.product_market.price = new_price
+            if self.product_market.price: # if price - save last
+                my_price.last_pm_price = self.product_market.price
 
-            else:
-                new_price = Price(price=self.unit_price,
-                                  date=self.receipt.receipt_date,
-                                  last_price=self.product_market.price,
-                                  supermarket=self.product_market.supermarket,
-                                  discount=discount
-                                  )
-                new_price.save()
-                self.product_market.price = new_price
+            self.product_market.price = my_price
 
+            my_price.save()
             self.product_market.save()
 
         super().save(*args, **kwargs)
 
     def delete(self, *args, **kwargs):
-        # update product
+
+        # update product:
         product = self.product
+
+        # update average
         unit_price = self.calculate_unit()
         average = product.avg_price
         reversed_average = (average * 2) - unit_price
         product.avg_price = reversed_average
 
-        if product.lowest_price and product.lowest_price.receipt_product == self:
-            to_delete = product.lowest_price
-            product.lowest_price = to_delete.last_price
-            to_delete.delete()
+        # handle price
+        price = self.price_info
 
-        if product.highest_price and product.highest_price.receipt_product == self:
-            to_delete = product.highest_price
-            product.highest_price = to_delete.last_price
-            to_delete.delete()
+        # if lowest- update
+        if product.lowest_price and product.lowest_price == price:
+            product.lowest_price = price.last_low
+
+        # if highest -update
+        if product.highest_price and product.highest_price == price:
+            product.highest_price = price.last_high
 
         product.save()
 
         # update product market
-        if self.product_market:
-            to_delete = self.product_market.price
-            if self.product_market.price.receipt_product == self:
-                self.product_market.price = to_delete.last_price
-            to_delete.delete()
-            self.product_market.save()
+        if price.product_market:
+            price.product_market.price = price.last_pm_price
+            price.product_market.save()
+
+        price.delete()
         super().delete(*args, **kwargs)
 
     def __str__(self):
         return f"{self.id}> {self.product.name} on {self.receipt.receipt_date} - Receipt #{self.receipt.id} - {self.receipt.user.username}"
+
+    # to use in the future
+    def get_price_history(self):
+        prices = []
+        current = self.product.lowest_price
+        while current:
+            prices.append(current)
+            current = current.last_low
+        return prices
+
+    def get_high_price_history(self):
+        prices = []
+        current = self.product.highest_price
+        while current:
+            prices.append(current)
+            current = current.last_high
+        return prices
+
+    def get_market_price_history(self):
+        prices = []
+        current = self.product_market.price
+        while current:
+            prices.append(current)
+            current = current.last_pm_price
+        return prices

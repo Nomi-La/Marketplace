@@ -21,17 +21,23 @@ class Product(models.Model):
 
 
 class Price(models.Model):
-    receipt_product = models.OneToOneField('receipt.ReceiptProduct', on_delete=models.CASCADE,
-                                           related_name='price_pitch', null=True, blank=True)
     price = models.DecimalField(max_digits=10, decimal_places=2, default=0)
-    date = models.CharField(max_length=10, default='-')
-    supermarket = models.ForeignKey(Supermarket, on_delete=models.CASCADE,
-                                    blank=True, null=True,
-                                    related_name='best_products')
-    last_price = models.ForeignKey('self', on_delete=models.SET_NULL, null=True, blank=True, related_name='next_prices')
-    product = models.ForeignKey(Product, on_delete=models.CASCADE,
-                                related_name='prices', null=True, blank=True)
     discount = models.BooleanField(default=False)
+    date = models.CharField(max_length=10, default='-')
+
+    last_low = models.OneToOneField('self',
+                                    on_delete=models.SET_NULL,
+                                    null=True, blank=True,
+                                    related_name='next_low')
+    last_high = models.OneToOneField('self',
+                                     on_delete=models.SET_NULL,
+                                     null=True, blank=True,
+                                     related_name='next_high')
+    last_pm_price = models.OneToOneField('self', on_delete=models.SET_NULL,
+                                         null=True, blank=True,
+                                         related_name='next_pm_price')
+
+
 
     def __str__(self):
         label = "-"
@@ -40,8 +46,8 @@ class Price(models.Model):
         elif hasattr(self, 'high'):
             label = 'Highest'
 
-        product_name = self.product.name.title() if self.product else "-"
-        supermarket_name = self.supermarket.name.title() if self.supermarket else "-"
+        product_name = self.receipt_product.product.name.title()
+        supermarket_name = self.receipt_product.receipt.supermarket.name.title()
         discount = '| discount!' if self.discount else ''
 
         return f'{product_name}, ({label}) <<<{self.price}>>> | {self.date} | {supermarket_name} {discount}'
@@ -67,3 +73,8 @@ class ProductMarket(models.Model):
             raise ValidationError(
                 "The product-market already exists")
         super().save(*args, **kwargs)
+
+#product = models.ForeignKey(Product, on_delete=models.CASCADE,
+#                            related_name='prices')
+#supermarket = models.ForeignKey(Supermarket, on_delete=models.CASCADE,
+#                                related_name='best_products')
