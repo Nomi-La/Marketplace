@@ -5,7 +5,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('product', '0002_initial'),
     ]
@@ -19,11 +18,13 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='price',
             name='last_price',
-            field=models.OneToOneField(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='next_price', to='product.price'),
+            field=models.OneToOneField(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL,
+                                       related_name='next_price', to='product.price'),
         ),
         migrations.AddField(
             model_name='price',
             name='product',
-            field=models.OneToOneField(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, related_name='added_price', to='product.product'),
+            field=models.OneToOneField(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE,
+                                       related_name='added_price', to='product.product'),
         ),
     ]

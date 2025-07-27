@@ -148,7 +148,6 @@ class ReceiptProduct(models.Model):
             self.price_info = my_price
             price = self.price_info
 
-
             # product update
             # add to average price
             if product.avg_price:
