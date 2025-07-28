@@ -1,20 +1,14 @@
-import { Outlet, /* useNavigate */ } from "react-router-dom";
-/* import { useSelector } from "react-redux";
-import { useEffect } from "react"; */
+import { Outlet, Navigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 
-export const ProtectedRoutes = () => {
-  /* const accessToken = useSelector((store) => store.loggedInUser.accessToken);
-  const navigate = useNavigate();
+const ProtectedRoutes = () => {
+  const access = useSelector((state) => state.auth.access);
 
-  useEffect(() => {
-    if (accessToken === null) return navigate("/");
-  }, [accessToken, navigate]); */
+  if (!access) {
+    return <Navigate to="/signin" replace />;
+  }
 
-  return (
-    <main>
-      <Outlet />
-    </main>
-  );
+  return <Outlet />;
 };
 
 export default ProtectedRoutes;
