@@ -14,7 +14,7 @@ class RetailChain(models.Model):
         if self.pk:
             existing = existing.exclude(pk=self.pk)
         if existing.exists():
-            raise ValidationError(f"{self.name.title()} is already on list!")
+            raise ValueError(f"{self.name.title()} is already on list!")
         super().save(*args, **kwargs)
 
 
@@ -31,7 +31,7 @@ class Supermarket(models.Model):
         if self.pk:
             existing = existing.exclude(pk=self.pk)
         if existing.exists():
-            raise ValidationError("Supermarket on this name already exists!!")
+            raise ValueError("Supermarket on this name already exists!!")
 
         # if we have an address
         if getattr(self, 'address', None):
@@ -39,6 +39,6 @@ class Supermarket(models.Model):
             if self.pk:
                 existing2 = existing2.exclude(pk=self.pk)
             if existing2.exists():
-                raise ValidationError("Supermarket already exists!!")
+                raise ValueError("Supermarket already exists!!")
 
         super().save(*args, **kwargs)
