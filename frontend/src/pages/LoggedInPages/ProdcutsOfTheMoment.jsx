@@ -16,7 +16,8 @@ function ProductsOfTheMoment() {
   if (status === "loading")
     return <span className="loading loading-dots loading-xl"></span>;
   if (status === "failed") return <p>Error {error.detail}</p>;
-  let products = Array.isArray(data) ? data : data?.results || [];
+  let products = data.results;
+  console.log(products);
 
   return (
     <div className="w-full h-full flex flex-col">

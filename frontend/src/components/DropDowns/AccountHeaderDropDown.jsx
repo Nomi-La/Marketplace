@@ -6,11 +6,21 @@ import accountIcon from "../../assets/icons/account.png";
 import settingIcon from "../../assets/icons/settings.png";
 import LogoutIcon from "../../assets/icons/logoutRed.png";
 
+import { useDispatch } from "react-redux";
+import { logout } from "../../store/slices/authSlice";
+
 const AccountHeaderDropDown = () => {
   const navigate = useNavigate();
+
+  const dispatch = useDispatch();
   const goTo = (path) => {
     setIsOpen(false);
     navigate(path);
+  };
+
+  const handleLogout = () => {
+    dispatch(logout());
+    navigate("/");
   };
 
   const location = useLocation();
@@ -75,7 +85,7 @@ const AccountHeaderDropDown = () => {
           </li>
           <li>
             <button
-              onClick={() => goTo("/")}
+              onClick={() => handleLogout()}
               className="flex items-center justify-between w-full gap-2"
             >
               <img src={LogoutIcon} alt="Logout" className="w-6 h-6" />

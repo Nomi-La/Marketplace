@@ -129,7 +129,7 @@ class ReceiptProduct(models.Model):
             raise ValidationError("The product already exists on that receipt")
 
         if amount == 0:
-            raise ValueError("Amount cannot be zero – a product must be purchased in a positive quantity.")
+            raise ValidationError("Amount cannot be zero – a product must be purchased in a positive quantity.")
 
         unit_price = self.calculate_unit()
 

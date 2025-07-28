@@ -34,7 +34,7 @@ function MainHeader({ title }) {
           onClick={() => navigate(-1)}
           className="text-left text-sm text-primary hover:text-secondary"
         >
-          <img src={backIcon} alt="back Icon" className="w-8 h-8"/>
+          <img src={backIcon} alt="back Icon" className="w-8 h-8" />
         </button>
 
         {/* Center: title */}

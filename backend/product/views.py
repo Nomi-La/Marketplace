@@ -1,3 +1,5 @@
+from django.core.exceptions import ValidationError
+from rest_framework import serializers
 from rest_framework.generics import ListCreateAPIView, RetrieveUpdateDestroyAPIView
 from rest_framework.permissions import IsAuthenticated
 
@@ -15,6 +17,12 @@ class ProductListOrCreateView(FilterMixin, ListCreateAPIView):
         "name": 'name__icontains',
         'category': 'category__icontains'
     }
+
+    def perform_create(self, serializer):
+        try:
+            serializer.save()
+        except ValidationError as e:
+            raise serializers.ValidationError(str(e))
 
 
 class ProductGetPatchDeleteView(RetrieveUpdateDestroyAPIView):

@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
 
-const HistorySection = ({ receipts }) => {
+const HistorySection = ({ receipts = [] }) => {
   const latestReceipts = [...receipts]
-    .sort((a, b) => new Date(b.date) - new Date(a.date))
+    .sort((a, b) => new Date(b.parsed_date) - new Date(a.parsed_date))
     .slice(0, 3);
 
   return (
@@ -15,20 +15,27 @@ const HistorySection = ({ receipts }) => {
           History
         </Link>
       </li>
+
       {latestReceipts.map((receipt) => (
-        <li className="list-row" key={receipt.receipt_id}>
-          <div className="text-left">
-            <div>{receipt.receipt_id}</div>
-            <div className="uppercase font-semibold opacity-60">
-              {receipt.store.name}
-            </div>
-          </div>
-          <div className="text-right">
-            <p className="text-sm text-gray-600">
-              {new Date(receipt.date).toLocaleDateString()}
+        <li className="list-row" key={receipt.id}>
+          <div className="text-left space-y-1">
+            <p className="font-bold text-blue-700">
+              {receipt.supermarket_data?.name || receipt.supermarket}
             </p>
+            <p className="text-sm text-blue-500">
+              {receipt.supermarket_data?.address || ""}
+            </p>
+            <p className="text-xs text-gray-500">
+              Receipt date: {receipt.receipt_date}
+            </p>
+          </div>
+
+          <div className="text-right flex flex-col justify-between items-end">
             <p className="text-xl font-bold text-green-600">
-              CHF {receipt.payment.total_ttc.toFixed(2)}
+              CHF {parseFloat(receipt.total).toFixed(2)}
+            </p>
+            <p className="text-xs text-gray-400">
+              Uploaded: {receipt.upload_date}
             </p>
           </div>
         </li>
@@ -36,6 +43,5 @@ const HistorySection = ({ receipts }) => {
     </ul>
   );
 };
-// inspired by List (second column grows - default) - ListComponent DaisyUI
-export default HistorySection;
 
+export default HistorySection;
