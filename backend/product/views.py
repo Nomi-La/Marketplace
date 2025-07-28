@@ -41,6 +41,8 @@ class ProductMarketListCreateView(FilterMixin, ListCreateAPIView):
     serializer_class = ProductMarketSerializer
     permission_classes = [IsAuthenticated]
     filter_fields = {
+        'product__name': 'product__name__icontains',
+        'product': 'product__id',
         'supermarket': 'supermarket__name__icontains',  # supermarket name
         # supermarket city | street | zip_code
         'supermarket_address': ['supermarket__address__street__icontains',
