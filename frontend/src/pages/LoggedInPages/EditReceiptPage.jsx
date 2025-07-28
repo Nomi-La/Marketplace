@@ -1,255 +1,427 @@
 import { useLocation } from "react-router-dom";
 import { useState } from "react";
 import { X } from "lucide-react";
+import { validateSupermarketAddress } from "../../utils/validateAdress";
+import { getOrCreateSupermarket } from "../../utils/getOrCreateSupermarket";
+import { getOrCreateProduct } from "../../utils/getOrCreateProduct";
+import { v4 as uuidv4 } from "uuid";
+import axiosInstance from "../../axiosRequest/axiosInstance";
 
 const categories = [
-  "Fruits & vegetables",
-  "Meat & fish",
-  "Dairy, eggs & fresh convenience food",
-  "Bread, pastries & breakfast",
-  "Pasta, condiments & canned food",
-  "Snacks & sweets",
-  "Frozen food",
-  "Drinks, coffee & tea",
-  "Wine, beer & spirits",
-  "Drugstore & cosmetics",
-  "Laundry & cleaning",
-  "Baby & kids",
-  "Pets",
-  "Household & living",
-  "Clothing & accessories",
+    "Fruits & vegetables",
+    "Meat & fish",
+    "Dairy, eggs & fresh convenience food",
+    "Bread, pastries & breakfast",
+    "Pasta, condiments & canned food",
+    "Snacks & sweets",
+    "Frozen food",
+    "Drinks, coffee & tea",
+    "Wine, beer & spirits",
+    "Drugstore & cosmetics",
+    "Laundry & cleaning",
+    "Baby & kids",
+    "Pets",
+    "Household & living",
+    "Clothing & accessories",
 ];
 
 const EditReceiptPage = () => {
-  const { state } = useLocation();
-  const [receipt, setReceipt] = useState(
-    state?.receiptData || { products: [] }
-  );
-  const [confirmed, setConfirmed] = useState(false);
+    const { state } = useLocation();
+    const [receipt, setReceipt] = useState(
+        state?.receiptData || { products: [] }
+    );
+    const photoBlob = state?.photoBlob || null;
+    const [confirmed, setConfirmed] = useState(false);
+    const [addressData, setAddressData] = useState(null);
 
-  const updateGeneral = (field, value) => {
-    setReceipt((prev) => ({ ...prev, [field]: value }));
-  };
+    const updateGeneral = (field, value) => {
+        setReceipt((prev) => ({ ...prev, [field]: value }));
+    };
 
-  const updateSupermarket = (field, value) => {
-    setReceipt((prev) => ({
-      ...prev,
-      supermarket: {
-        ...prev.supermarket,
-        [field]: value,
-      },
-    }));
-  };
+    const updateSupermarket = (field, value) => {
+        setReceipt((prev) => ({
+            ...prev,
+            supermarket: {
+                ...prev.supermarket,
+                [field]: value,
+            },
+        }));
+    };
 
-  const updateProduct = (index, field, value) => {
-    const updated = [...receipt.products];
-    updated[index][field] = value;
-    setReceipt((prev) => ({ ...prev, products: updated }));
-  };
+    const updateProduct = (index, field, value) => {
+        const updated = [...receipt.products];
+        updated[index][field] = value;
+        setReceipt((prev) => ({ ...prev, products: updated }));
+    };
 
-  const addProduct = () => {
-    setReceipt((prev) => ({
-      ...prev,
-      products: [
-        ...prev.products,
-        {
-          name: "",
-          category: null,
-          amount: 1,
-          price: 0,
-          discount: 0,
-          total_price: 0,
-          date: prev.receipt_date,
-          confidence_score: 1,
-          remark: null,
-        },
-      ],
-    }));
-  };
+    const addProduct = () => {
+        setReceipt((prev) => ({
+            ...prev,
+            products: [
+                ...prev.products,
+                {
+                    name: "",
+                    category: null,
+                    amount: 1,
+                    price: 0,
+                    discount: 0,
+                    total_price: 0,
+                    date: prev.receipt_date,
+                    confidence_score: 1,
+                    remark: null,
+                },
+            ],
+        }));
+    };
 
-  const handleSubmit = async () => {
-    try {
-      console.log("Submitting receipt:", receipt);
+    const safeParseIntOrDefault = (value, fallback = 1) => {
+        const parsed = parseInt(value);
+        return isNaN(parsed) ? fallback : parsed;
+    };
 
-      // You can continue saving the receipt here if needed
-      // await fetch("/api/save-receipt", { method: "POST", body: JSON.stringify(receipt) });
-    } catch (err) {
-      console.error(err);
-    }
-  };
+    const handleSubmit = async () => {
+        try {
+            console.log("Submitting receipt:", receipt);
 
-  const deleteProduct = (index) => {
-    const updated = [...receipt.products];
-    updated.splice(index, 1);
-    setReceipt((prev) => ({ ...prev, products: updated }));
-  };
+            // 1) Validate the address
+            const retailChainName =
+                receipt.supermarket?.retail_chain?.name || "";
+            const retailChainId = receipt.supermarket?.retail_chain?.id;
+            const supermarketName = receipt.supermarket?.name || "";
 
-  return (
-    <div className="p-4 max-w-md mx-auto space-y-6">
-      <h2 className="text-xl font-semibold">Confirm Receipt</h2>
+            if (retailChainName && supermarketName) {
+                const addressResult = await validateSupermarketAddress(
+                    retailChainName,
+                    supermarketName
+                );
 
-      {/* General Info */}
-      <div className="space-y-2 bg-white p-4 rounded shadow">
-        <div>
-          <label className="label text-sm text-gray-600">Retail Chain</label>
-          <div className="text-base font-medium">
-            {receipt.supermarket?.retail_chain?.name || "Unknown"}
-          </div>
-        </div>
+                if (addressResult && !addressResult.error) {
+                    console.log("Validated Address Result:", addressResult);
 
-        <div>
-          <label className="label text-sm">Supermarket Name</label>
-          <input
-            className="input input-bordered w-full"
-            value={receipt.supermarket?.name || ""}
-            onChange={(e) => updateSupermarket("name", e.target.value)}
-          />
-        </div>
+                    const formattedAddress = {
+                        street: addressResult.street || "",
+                        house_number: safeParseIntOrDefault(
+                            addressResult.houseNumber,
+                            1
+                        ),
+                        zip_code: addressResult.zipcode || "",
+                        city: addressResult.city || "",
+                        lat: addressResult.lat || "",
+                        lng: addressResult.lon || "",
+                    };
 
-        <div>
-          <label className="label text-sm">Receipt Date</label>
-          <input
-            type="date"
-            className="input input-bordered w-full"
-            value={receipt.receipt_date}
-            onChange={(e) => updateGeneral("receipt_date", e.target.value)}
-          />
-        </div>
+                    setAddressData(formattedAddress);
 
-        <div>
-          <label className="label text-sm">Total</label>
-          <input
-            type="number"
-            step="0.01"
-            className="input input-bordered w-full"
-            value={receipt.total}
-            onChange={(e) => updateGeneral("total", parseFloat(e.target.value))}
-          />
-        </div>
-      </div>
+                    // 2) Get or create Supermarket. Get the ID back.
+                    const supermarketPayload = {
+                        name: supermarketName,
+                        retail_chain: retailChainId,
+                        address_create: formattedAddress,
+                    };
 
-      {/* Products */}
-      <div>
-        <h3 className="text-lg font-semibold mb-2">Products</h3>
-        {receipt.products.map((product, i) => (
-          <div
-            key={i}
-            className="relative bg-white p-3 rounded shadow space-y-2 mb-4"
-          >
-            <button
-              className="absolute top-2 right-2 text-red-500 hover:text-red-700"
-              onClick={() => deleteProduct(i)}
-              aria-label="Delete Product"
-            >
-              <X size={25} />
-            </button>
-            <div>
-              <label className="label text-sm text-gray-600">
-                Product Name
-              </label>
-              <input
-                className="input input-bordered w-full"
-                value={product.name || ""}
-                onChange={(e) => updateProduct(i, "name", e.target.value)}
-              />
+                    const supermarketId = await getOrCreateSupermarket(
+                        supermarketPayload
+                    );
+                    console.log("Supermarket ID:", supermarketId);
+
+                    // 3) Generate a receipt.
+                    if (!photoBlob) {
+                        console.error(
+                            "No photo blob available for receipt image."
+                        );
+                        return;
+                    }
+                    const uniqueFilename = `receipt_${uuidv4()}.jpg`;
+
+                    const formData = new FormData();
+                    formData.append("supermarket_id", supermarketId);
+                    formData.append("total", receipt.total || 0);
+                    formData.append(
+                        "receipt_date",
+                        receipt.receipt_date ||
+                            new Date().toISOString().split("T")[0]
+                    );
+                    formData.append("image", photoBlob, uniqueFilename);
+
+                    try {
+                        const response = await axiosInstance.post(
+                            "receipts/",
+                            formData,
+                            {
+                                headers: {
+                                    "Content-Type": "multipart/form-data",
+                                },
+                            }
+                        );
+
+                        console.log(
+                            "Receipt successfully created:",
+                            response.data
+                        );
+
+                        // 4) get or create all products and receipt products.
+                        const receiptId = response.data.id;
+
+                        for (const product of receipt.products) {
+                            try {
+                                const productId = await getOrCreateProduct(
+                                    product.name
+                                );
+
+                                const receiptProductPayload = {
+                                    product_id: productId,
+                                    amount: product.amount || 1,
+                                    price: product.price || 0,
+                                    discount: product.discount || 0,
+                                    total_price: product.total_price || 0,
+                                    receipt: receiptId,
+                                };
+
+                                await axiosInstance.post(
+                                    "receipts/receipt-products/",
+                                    receiptProductPayload
+                                );
+                                console.log(
+                                    `Product "${product.name}" linked to receipt.`
+                                );
+                            } catch (err) {
+                                console.error(
+                                    "Failed to create receipt-product for:",
+                                    product.name,
+                                    err
+                                );
+                            }
+                        }
+                    } catch (error) {
+                        console.error("Failed to submit receipt:", error);
+                    }
+
+                    // Here you can include `supermarketId` in the final payload if needed
+                    // e.g., send to a receipt POST endpoint
+                } else {
+                    console.warn("No valid address found.");
+                    setAddressData(null);
+                }
+            } else {
+                console.warn("Missing retail chain or supermarket name.");
+                setAddressData(null);
+            }
+        } catch (err) {
+            console.error("Error during validation:", err);
+        }
+    };
+
+    const deleteProduct = (index) => {
+        const updated = [...receipt.products];
+        updated.splice(index, 1);
+        setReceipt((prev) => ({ ...prev, products: updated }));
+    };
+
+    return (
+        <div className="p-4 max-w-md mx-auto space-y-6">
+            <h2 className="text-xl font-semibold">Confirm Receipt</h2>
+
+            {/* General Info */}
+            <div className="space-y-2 bg-white p-4 rounded shadow">
+                <div>
+                    <label className="label text-sm text-gray-600">
+                        Retail Chain
+                    </label>
+                    <div className="text-base font-medium">
+                        {receipt.supermarket?.retail_chain?.name || "Unknown"}
+                    </div>
+                </div>
+
+                <div>
+                    <label className="label text-sm">Supermarket Name</label>
+                    <input
+                        className="input input-bordered w-full"
+                        value={receipt.supermarket?.name || ""}
+                        onChange={(e) =>
+                            updateSupermarket("name", e.target.value)
+                        }
+                    />
+                </div>
+
+                <div>
+                    <label className="label text-sm">Receipt Date</label>
+                    <input
+                        type="date"
+                        className="input input-bordered w-full"
+                        value={receipt.receipt_date}
+                        onChange={(e) =>
+                            updateGeneral("receipt_date", e.target.value)
+                        }
+                    />
+                </div>
+
+                <div>
+                    <label className="label text-sm">Total</label>
+                    <input
+                        type="number"
+                        step="0.01"
+                        className="input input-bordered w-full"
+                        value={receipt.total}
+                        onChange={(e) =>
+                            updateGeneral("total", parseFloat(e.target.value))
+                        }
+                    />
+                </div>
             </div>
 
+            {/* Products */}
             <div>
-              <label className="label text-sm text-gray-600">Category</label>
-              <select
-                className="select select-bordered w-full"
-                value={product.category || ""}
-                onChange={(e) => updateProduct(i, "category", e.target.value)}
-              >
-                <option value="">Select category</option>
-                {categories.map((cat) => (
-                  <option key={cat} value={cat}>
-                    {cat}
-                  </option>
+                <h3 className="text-lg font-semibold mb-2">Products</h3>
+                {receipt.products.map((product, i) => (
+                    <div
+                        key={i}
+                        className="relative bg-white p-3 rounded shadow space-y-2 mb-4"
+                    >
+                        <button
+                            className="absolute top-2 right-2 text-red-500 hover:text-red-700"
+                            onClick={() => deleteProduct(i)}
+                            aria-label="Delete Product"
+                        >
+                            <X size={25} />
+                        </button>
+                        <div>
+                            <label className="label text-sm text-gray-600">
+                                Product Name
+                            </label>
+                            <input
+                                className="input input-bordered w-full"
+                                value={product.name || ""}
+                                onChange={(e) =>
+                                    updateProduct(i, "name", e.target.value)
+                                }
+                            />
+                        </div>
+
+                        <div>
+                            <label className="label text-sm text-gray-600">
+                                Category
+                            </label>
+                            <select
+                                className="select select-bordered w-full"
+                                value={product.category || ""}
+                                onChange={(e) =>
+                                    updateProduct(i, "category", e.target.value)
+                                }
+                            >
+                                <option value="">Select category</option>
+                                {categories.map((cat) => (
+                                    <option key={cat} value={cat}>
+                                        {cat}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+
+                        <div>
+                            <label className="label text-sm text-gray-600">
+                                Amount
+                            </label>
+                            <input
+                                type="number"
+                                className="input input-bordered w-full"
+                                value={product.amount}
+                                onChange={(e) =>
+                                    updateProduct(
+                                        i,
+                                        "amount",
+                                        parseInt(e.target.value)
+                                    )
+                                }
+                            />
+                        </div>
+
+                        <div>
+                            <label className="label text-sm text-gray-600">
+                                Price
+                            </label>
+                            <input
+                                type="number"
+                                step="0.01"
+                                className="input input-bordered w-full"
+                                value={product.price}
+                                onChange={(e) =>
+                                    updateProduct(
+                                        i,
+                                        "price",
+                                        parseFloat(e.target.value)
+                                    )
+                                }
+                            />
+                        </div>
+
+                        <div>
+                            <label className="label text-sm text-gray-600">
+                                Discount
+                            </label>
+                            <input
+                                type="number"
+                                step="0.01"
+                                className="input input-bordered w-full"
+                                value={product.discount || 0}
+                                onChange={(e) =>
+                                    updateProduct(
+                                        i,
+                                        "discount",
+                                        parseFloat(e.target.value)
+                                    )
+                                }
+                            />
+                        </div>
+
+                        <div>
+                            <label className="label text-sm text-gray-600">
+                                Total Price
+                            </label>
+                            <input
+                                type="number"
+                                step="0.01"
+                                className="input input-bordered w-full"
+                                value={product.total_price || ""}
+                                onChange={(e) =>
+                                    updateProduct(
+                                        i,
+                                        "total_price",
+                                        parseFloat(e.target.value)
+                                    )
+                                }
+                            />
+                        </div>
+                    </div>
                 ))}
-              </select>
+
+                <button className="btn btn-outline w-full" onClick={addProduct}>
+                    + Add Product
+                </button>
             </div>
+            <div className="mt-6 space-y-4">
+                <label className="flex items-start gap-2 text-sm">
+                    <input
+                        type="checkbox"
+                        className="checkbox checkbox-primary mt-1"
+                        checked={confirmed}
+                        onChange={() => setConfirmed(!confirmed)}
+                    />
+                    <span>
+                        I confirm that the above data is accurate and has been
+                        validated.
+                    </span>
+                </label>
 
-            <div>
-              <label className="label text-sm text-gray-600">Amount</label>
-              <input
-                type="number"
-                className="input input-bordered w-full"
-                value={product.amount}
-                onChange={(e) =>
-                  updateProduct(i, "amount", parseInt(e.target.value))
-                }
-              />
+                <button
+                    className="btn btn-primary w-full"
+                    disabled={!confirmed}
+                    onClick={handleSubmit}
+                >
+                    Submit Receipt
+                </button>
             </div>
-
-            <div>
-              <label className="label text-sm text-gray-600">Price</label>
-              <input
-                type="number"
-                step="0.01"
-                className="input input-bordered w-full"
-                value={product.price}
-                onChange={(e) =>
-                  updateProduct(i, "price", parseFloat(e.target.value))
-                }
-              />
-            </div>
-
-            <div>
-              <label className="label text-sm text-gray-600">Discount</label>
-              <input
-                type="number"
-                step="0.01"
-                className="input input-bordered w-full"
-                value={product.discount || 0}
-                onChange={(e) =>
-                  updateProduct(i, "discount", parseFloat(e.target.value))
-                }
-              />
-            </div>
-
-            <div>
-              <label className="label text-sm text-gray-600">Total Price</label>
-              <input
-                type="number"
-                step="0.01"
-                className="input input-bordered w-full"
-                value={product.total_price || ""}
-                onChange={(e) =>
-                  updateProduct(i, "total_price", parseFloat(e.target.value))
-                }
-              />
-            </div>
-          </div>
-        ))}
-
-        <button className="btn btn-outline w-full" onClick={addProduct}>
-          + Add Product
-        </button>
-      </div>
-      <div className="mt-6 space-y-4">
-        <label className="flex items-start gap-2 text-sm">
-          <input
-            type="checkbox"
-            className="checkbox checkbox-primary mt-1"
-            checked={confirmed}
-            onChange={() => setConfirmed(!confirmed)}
-          />
-          <span>
-            I confirm that the above data is accurate and has been validated.
-          </span>
-        </label>
-
-        <button
-          className="btn btn-primary w-full"
-          disabled={!confirmed}
-          onClick={handleSubmit}
-        >
-          Submit Receipt
-        </button>
-      </div>
-    </div>
-  );
+        </div>
+    );
 };
 
 export default EditReceiptPage;
