@@ -1,6 +1,8 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const ReceiptForm = ({ receipt = [], products }) => {
+  const navigate = useNavigate();
   const [modalImageUrl, setModalImageUrl] = useState(null);
 
   if (!receipt) return <p>No receipt found</p>;
@@ -43,14 +45,13 @@ const ReceiptForm = ({ receipt = [], products }) => {
 
       {/* Products Table */}
       <div>
-        <h3 className="text-lg font-semibold mb-2">Line Items</h3>
+        <h3 className="text-lg font-semibold mb-2">Products</h3>
         <table className="table w-full text-sm">
           <thead>
             <tr>
               <th className="text-left">#</th>
-              <th className="text-left">Qty</th>
               <th className="text-left">Product</th>
-              <th className="text-right">Price</th>
+              <th className="text-right">Unit Price</th>
               <th className="text-center">Score</th>
             </tr>
           </thead>
@@ -75,11 +76,57 @@ const ReceiptForm = ({ receipt = [], products }) => {
                   <td className="text-left">
                     {String(index + 1).padStart(2, "0")}
                   </td>
-                  <td className="text-left">
-                    {Math.floor(Number(p.pricing.amount))}
+                  <td className="text-left relative">
+                    
+                    <div className="dropdown ml-2 inline-block">
+                      <div
+                        tabIndex={0}
+                        role="button"
+                        className="text-blue-500 text-sm cursor-pointer"
+                      >
+                       {p.product}
+                      </div>
+                      <div
+                        tabIndex={0}
+                        className="dropdown-content z-[1] w-64 bg-base-100 rounded-box p-4 shadow space-y-2 text-left text-sm"
+                      >
+                        <p>
+                          <span className="font-semibold">Total:</span> CHF{" "}
+                          {parseFloat(p.pricing?.total_price || 0).toFixed(2)}{" "}
+                          <span className="text-gray-500">
+                            ({p.pricing?.amount} pcs)
+                          </span>
+                        </p>
+                        <p>
+                          <span className="font-semibold">Discount:</span>{" "}
+                          {p.pricing?.discount && p.pricing.price
+                            ? `${(
+                                (p.pricing.discount /
+                                  (p.pricing.price * p.pricing.amount)) *
+                                100
+                              ).toFixed(1)}%`
+                            : "0.0%"}
+                        </p>
+                        <p>
+                          <span className="font-semibold">Category:</span>{" "}
+                          {p.product_info?.category || "N/A"}
+                        </p>
+                        <p>
+                          <span className="font-semibold">Updated:</span>{" "}
+                          {p.product_info?.update_date || "-"}
+                        </p>
+                        <button
+                          className="btn btn-sm btn-outline w-full"
+                          onClick={() => navigate(`/products/${p.id}`)}
+                        >
+                          View Product
+                        </button>
+                      </div>
+                    </div>
                   </td>
-                  <td className="text-left">{p.product}</td>
-                  <td className="text-right">{p.pricing.price} CHF</td>
+                  <td className="text-right">
+                    {p.unit_price} CHF
+                  </td>
                   <td className="text-center">
                     <div className="dropdown dropdown-left">
                       <div
