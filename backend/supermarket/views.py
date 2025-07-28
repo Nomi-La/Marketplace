@@ -1,3 +1,5 @@
+from django.core.exceptions import ValidationError
+from rest_framework import serializers
 from rest_framework.generics import ListCreateAPIView, RetrieveUpdateDestroyAPIView
 from rest_framework.permissions import IsAuthenticated
 
@@ -11,6 +13,12 @@ class RetailChainGetOrCreateView(ListCreateAPIView):
     queryset = RetailChain.objects.all()
     serializer_class = RetailChainSerializer
     permission_classes = [IsAdminOrReadOnly]
+
+    def perform_create(self, serializer):
+        try:
+            serializer.save()
+        except ValidationError as e:
+            raise serializers.ValidationError(str(e))
 
 
 class RetailChainGetPatchDeleteView(RetrieveUpdateDestroyAPIView):
@@ -33,6 +41,12 @@ class SupermarketGetOrCreateView(FilterMixin, ListCreateAPIView):
 
         'id': 'id',  # supermarket id -unique
     }
+
+    def perform_create(self, serializer):
+        try:
+            serializer.save()
+        except ValidationError as e:
+            raise serializers.ValidationError(str(e))
 
 
 class SupermarketGetPatchDeleteView(RetrieveUpdateDestroyAPIView):

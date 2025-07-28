@@ -1,3 +1,5 @@
+from django.core.exceptions import ValidationError
+from rest_framework import serializers
 from rest_framework.generics import ListCreateAPIView, RetrieveUpdateDestroyAPIView
 from rest_framework.permissions import IsAuthenticated
 
@@ -16,6 +18,12 @@ class ProductListOrCreateView(FilterMixin, ListCreateAPIView):
         'category': 'category__icontains'
     }
 
+    def perform_create(self, serializer):
+        try:
+            serializer.save()
+        except ValidationError as e:
+            raise serializers.ValidationError(str(e))
+
 
 class ProductGetPatchDeleteView(RetrieveUpdateDestroyAPIView):
     queryset = Product.objects.all()
@@ -33,6 +41,8 @@ class ProductMarketListCreateView(FilterMixin, ListCreateAPIView):
     serializer_class = ProductMarketSerializer
     permission_classes = [IsAuthenticated]
     filter_fields = {
+        'product__name': 'product__name__icontains',
+        'product': 'product__id',
         'supermarket': 'supermarket__name__icontains',  # supermarket name
         # supermarket city | street | zip_code
         'supermarket_address': ['supermarket__address__street__icontains',
