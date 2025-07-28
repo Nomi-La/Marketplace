@@ -6,7 +6,7 @@ export const fetchReceipts = createAsyncThunk(
   "receipts/fetchReceipts",
   async (_, thunkAPI) => {
     try {
-      const res = await axiosInstance.get("/receipts");
+      const res = await axiosInstance.get(`/receipts`);
       return res.data;
     } catch (error) {
       return thunkAPI.rejectWithValue(error.response?.data || error.message);

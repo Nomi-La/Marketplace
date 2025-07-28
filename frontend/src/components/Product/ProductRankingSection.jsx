@@ -25,7 +25,6 @@ const ProductRankingSection = ({ products = [] }) => {
         {/* Left Side - Product name and supermarket name */}
         {sortedProducts.map((product, index) => (
           <li className="list-row" key={product.id}>
-            {console.log(product)}
             <div
               className="list-col-grow text-left cursor-pointer hover:bg-base-200 p-2 rounded"
               onClick={() => navigate(`/products/${product.id}`)}

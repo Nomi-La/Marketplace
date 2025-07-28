@@ -43,9 +43,11 @@ const authSlice = createSlice({
         state.status = "succeeded";
         state.access = action.payload.access;
         state.refresh = action.payload.refresh;
+        state.user = action.payload.user;
 
         localStorage.setItem("access", action.payload.access);
         localStorage.setItem("refresh", action.payload.refresh);
+        localStorage.setItem('user', JSON.stringify(action.payload.user));
       })
       .addCase(loginUser.rejected, (state, action) => {
         state.status = "failed";
