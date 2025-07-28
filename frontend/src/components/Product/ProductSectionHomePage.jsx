@@ -43,9 +43,7 @@ const ProductSection = ({ products = [] }) => {
               ${product.lowest_info.supermarket.address}
               `}
             </div>
-            <div>
-              Price of {product.lowest_info.date}
-            </div>
+            <div>Price of {product.lowest_info.date}</div>
           </div>
           <div className="text-right flex-cols space-y-3">
             <p className="text-sm text-gray-600 font-semibold">
@@ -54,7 +52,7 @@ const ProductSection = ({ products = [] }) => {
             <p className="text-xl font-bold text-green-600">
               {`${product.lowest_info.price} CHF`}
               <br />
-            {(() => {
+              {(() => {
                 const saving = getSavingPercentage(
                   product.avg_price,
                   product.lowest_info.price
