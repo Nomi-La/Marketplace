@@ -22,7 +22,7 @@ const SingleReceiptPage = () => {
   useEffect(() => {
     dispatch(fetchReceiptById(receiptId));
     dispatch(fetchReceiptProductById(serachParamID))
-  }, [dispatch, receiptId]);
+  }, [dispatch, receiptId, serachParamID]);
 
   if (status === "loading") return <span className="loading loading-dots loading-xl"></span>;
   if (status === "failed") return <p>Error: {error}</p>;

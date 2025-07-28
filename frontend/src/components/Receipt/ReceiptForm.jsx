@@ -6,17 +6,6 @@ const ReceiptForm = ({ receipt = [], products }) => {
   if (!receipt) return <p>No receipt found</p>;
   if (!products?.length) return <p>No products found</p>;
 
-  /*   const score = p.product_info?.avg_price
-    ? p.price / p.product_info.avg_price
-    : 1;
-
-  const getScoreColor = (score) => {
-    if (score >= 0.95) return "bg-green-500";
-    if (score >= 0.8) return "bg-yellow-400";
-    if (score >= 0.65) return "bg-blue-400";
-    if (score >= 0.4) return "bg-orange-400";
-    return "bg-red-500";
-  }; */
 
   return (
     <div className="p-4 max-w-md mx-auto space-y-6">
@@ -27,7 +16,7 @@ const ReceiptForm = ({ receipt = [], products }) => {
         <div className="flex justify-between text-sm">
           <span className="text-gray-500">Supermarket</span>
           <span className="font-medium">
-            {products[0]?.supermarket || "N/A"}
+            {receipt.supermarket}
           </span>
         </div>
 
@@ -69,10 +58,11 @@ const ReceiptForm = ({ receipt = [], products }) => {
             </tr>
           </thead>
           <tbody>
+            {/* having more info on click on the name or on the lane of the single product */}
             {products.map((p, index) => {
               const avg = Number(p.product_info?.avg_price || 0);
               const lowest = Number(p.product_info?.lowest_price || 0);
-              const price = Number(p.price || 0);
+              const price = Number(p.pricing.price || 0);
               const score = avg > 0 ? price / avg : 1;
 
               const getScoreColor = (s) => {
@@ -88,9 +78,9 @@ const ReceiptForm = ({ receipt = [], products }) => {
                   <td className="text-left">
                     {String(index + 1).padStart(2, "0")}
                   </td>
-                  <td className="text-left">{Math.floor(Number(p.amount))}</td>
-                  <td className="text-left">{p.product_name}</td>
-                  <td className="text-right">CHF {price.toFixed(2)}</td>
+                  <td className="text-left">{Math.floor(Number(p.pricing.amount))}</td>
+                  <td className="text-left">{p.product}</td>
+                  <td className="text-right">{p.pricing.price} CHF</td>
                   <td className="text-center">
                     <div className="dropdown dropdown-left">
                       <div
@@ -113,7 +103,7 @@ const ReceiptForm = ({ receipt = [], products }) => {
                         <p>
                           You paid:{" "}
                           <span className="font-medium">
-                            CHF {price.toFixed(2)}
+                            CHF {p.pricing.price}
                           </span>
                         </p>
                         <p>

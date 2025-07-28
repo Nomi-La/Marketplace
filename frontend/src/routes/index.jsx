@@ -2,9 +2,9 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 // Layouts
 import GeneralLayout from "../layouts/GeneralLayout.jsx";
-import AuthLayout from "../layouts/AuthLayout.jsx";
+import PublicLayout from "../layouts/PublicLayout.jsx";
 
-/* import ProtectedRoutes from "./ProtectedRoutes"; */
+import ProtectedRoutes from "./ProtectedRoutes";
 
 // Main Pages
 import NotFound from "../pages/NotFound";
@@ -33,32 +33,37 @@ const PageRoutes = () => {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<GeneralLayout />}>
+        {/* Public layout routes */}
+        <Route path="/" element={<PublicLayout />}>
           <Route path="" element={<LandingPage />} />
-          <Route path="home/" element={<Home />} />
-          <Route path="settings/" element={<Settings />} />
-          <Route path="account/" element={<Account />} />
-          <Route
-            path="products/of-the-moment"
-            element={<ProductsOfTheMoment />}
-          />
-          <Route path="products/:productId" element={<SingleProductPage />} />
-          <Route path="receipts/history" element={<ReceiptsHistory />} />
-          <Route path="receipts/:receiptId" element={<SingleReceiptPage />} />
-          <Route path="take-photo" element={<TakePhoto />} />
-          <Route path="upload-file" element={<UploadFile />} />
-          <Route path="receipt/edit" element={<EditReceiptPage />} />
+          <Route path="signin" element={<SignIn />} />
+          <Route path="signup" element={<SignUp />} />
+          <Route path="forgpass" element={<ForgPass />} />
+          <Route path="createaccount" element={<CreateAccount />} />
+          <Route path="confirmation" element={<ConfirmationPage />} />
+          <Route path="resetconfirm" element={<ResetConfirmation />} />
+          <Route path="resetpass" element={<ResetPassword />} />
+          <Route path="editprofile" element={<EditProfile />} />
         </Route>
 
-        <Route path="/auth" element={<AuthLayout />}></Route>
-        <Route path="/signin" element={<SignIn />}></Route>
-        <Route path="/signup" element={<SignUp />}></Route>
-        <Route path="/forgpass" element={<ForgPass />}></Route>
-        <Route path="/createaccount" element={<CreateAccount />}></Route>
-        <Route path="/confirmation" element={<ConfirmationPage />}></Route>
-        <Route path="/resetconfirm" element={<ResetConfirmation />}></Route>
-        <Route path="/resetpass" element={<ResetPassword />}></Route>
-        <Route path="/editprofile" element={<EditProfile />}></Route>
+        {/* Protected routes with general layout */}
+        <Route path="/" element={<GeneralLayout />}>
+          <Route element={<ProtectedRoutes />}>
+            <Route path="home/" element={<Home />} />
+            <Route path="settings/" element={<Settings />} />
+            <Route path="account/" element={<Account />} />
+            <Route
+              path="products/of-the-moment"
+              element={<ProductsOfTheMoment />}
+            />
+            <Route path="products/:productId" element={<SingleProductPage />} />
+            <Route path="receipts/history" element={<ReceiptsHistory />} />
+            <Route path="receipts/:receiptId" element={<SingleReceiptPage />} />
+            <Route path="take-photo" element={<TakePhoto />} />
+            <Route path="upload-file" element={<UploadFile />} />
+            <Route path="receipt/edit" element={<EditReceiptPage />} />
+          </Route>
+        </Route>
 
         <Route path="*" element={<NotFound />} />
       </Routes>

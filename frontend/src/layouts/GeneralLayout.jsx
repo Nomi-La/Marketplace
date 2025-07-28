@@ -30,11 +30,9 @@ export default function GeneralLayout() {
   );
 
   return (
-    <div className="flex flex-col pt-8 pb-5">
+    <div className="flex flex-cols pt-18 pb-5">
       {!shouldHideHeaderFooter && <MainHeader title={title} />}
-      <div
-        className="flex-1 bg-base-100"
-      >
+      <div className="flex-1 bg-base-100">
         <Outlet />
       </div>
       {!shouldHideHeaderFooter && <MainFooter />}

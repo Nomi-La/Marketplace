@@ -38,10 +38,10 @@ const ReceiptHistoryList = ({ receipts = [] }) => {
                 {isOpen ? (
                   <div className="text-left flex-cols space-y-2">
                     <p className="text-blue-700 font-bold">
-                      {receipt.supermarkets.name}
+                      {receipt.supermarket}
                     </p>
                     <p className="text-blue-500 font-semibold">
-                      {receipt.supermarkets.address}
+                      {receipt.supermarket_data.address}
                     </p>
                     <div className="w-1/4 max-h-40 bg-black flex justify-center items-center rounded">
                       <img
@@ -61,7 +61,7 @@ const ReceiptHistoryList = ({ receipts = [] }) => {
                       <span className="text-blue-500 font-semibold">
                         {receipt.id} <span></span>
                       </span>
-                      {receipt.supermarkets.name}{" "}
+                      {receipt.supermarket}{" "}
                     </p>
                   </div>
                 )}
