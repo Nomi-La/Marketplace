@@ -1,35 +1,107 @@
-import { useDispatch, useSelector } from "react-redux";
-import { useEffect } from "react";
-import { useParams } from "react-router-dom";
-
-import { fetchProductById } from "../../store/slices/productsSlice";
-
+import './product.css'
+let product = {
+    "id": 3,
+    "name": "Cucamber",
+    "category": "Vegetable",
+    "avg_price": "7.50",
+    "update_date": "28/07/2025",
+    "lowest_price": "7.50",
+    "highest_price": "7.50",
+    "lowest_info": {
+        "price": "7.50",
+        "discount": true,
+        "date": "26/07/2025",
+        "supermarket": {
+            "id": 1,
+            "name": "Migros Wiedikon",
+            "address": "birmensdorfstrasse 75, 8055, Zurich",
+            "retail_chain": "Migros"
+        }
+    },
+    "highest_info": {
+        "price": "7.50",
+        "discount": true,
+        "date": "26/07/2025",
+        "supermarket": {
+            "id": 1,
+            "name": "Migros Wiedikon",
+            "address": "birmensdorfstrasse 75, 8055, Zurich",
+            "retail_chain": "Migros"
+        }
+    },
+    "receipt_products": 1,
+    "retail_chains": []
+}
 function SingleProductPage() {
-  const { productId } = useParams();
-  const dispatch = useDispatch();
-  const { data, status, error } = useSelector((state) => state.products);
 
-  useEffect(() => {
-    if (status === "idle" && productId) {
-      dispatch(fetchProductById(productId));
-    }
-  }, [dispatch, status, productId]);
+  return <>
+  <div className="outer-product">
 
-  if (status === "loading")
-    return <span className="loading loading-dots loading-xl"></span>;
-  if (status === "failed") return <p>Error {error.detail}</p>;
+      <div className="diver">
+          <h1 className="product-title">{product.name}</h1>
+      </div>
 
-  let product = data.results;
-  console.log(product);
+      <div className="diver">
+        <div className="upper-product">
+            <p className="upper-detail">Last Update: {product.update_date}</p>
+            <p className="upper-detail" style={{"text-align": "right"}}>{product.category}</p>
+            <p className="upper-detail">Comparisons: {product.receipt_products}</p>
+        </div>
+      </div>
 
-  return (
-    <div className="p-4">
-      <h1 className="text-2xl font-bold mb-4">Single Product Page</h1>
-      <pre className="bg-gray-100 p-4 rounded">
-        {JSON.stringify(data, null, 2)}
-      </pre>
-    </div>
-  );
+      <div className="diver">
+          <h3 className="product-pricing"><b className="primary">Average price: </b>{product.avg_price}</h3>
+      </div>
+
+      <div className="diver">
+          <div className="lowest-product">
+
+              <div className="lowest-sec">
+                  <p className="lowest-detail">
+                      <h3><b className="primary">Lowest price: </b>{product.lowest_info.price}</h3>
+              </p>
+
+                  <p className="lowest-detail">
+                      {product.lowest_info.discount &&
+                          <p className="discount">discount!</p>}</p>
+
+                  <p className="lowest-detail">{product.lowest_info.date}</p>
+              </div>
+
+              <div className="lowest-right">
+                  <p className="lowest-detail"><b>Supermarket</b></p>
+                  <p className="lowest-detail">{product.lowest_info.supermarket.name}</p>
+                  <p className="lowest-detail" style={{"font-size": "small"}}>
+                      {product.lowest_info.supermarket.address}
+                  </p>
+              </div>
+
+
+          </div>
+      </div>
+
+      <div className="diver">
+
+          <div className="highest-price">
+            <h3><b className="primary">Highest Price:</b> {product.highest_info.price}</h3>
+              <p style={{"text-align": "right"}}>{product.highest_info.date}</p>
+              {product.highest_info.discount && <p className="discount">discount</p>}
+
+          </div>
+
+      </div>
+
+      <div className="diver">
+          <div className="price-comparison">
+            <h3>Price comparison</h3>
+              </div>
+
+      </div>
+
+      <div className="diver">filter product by supermarket</div>
+
+          </div>
+  </>
 }
 
 export default SingleProductPage;
