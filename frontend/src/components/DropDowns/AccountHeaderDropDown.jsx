@@ -20,7 +20,7 @@ const AccountHeaderDropDown = () => {
 
   const handleLogout = () => {
     dispatch(logout());
-    navigate("/signin");
+    navigate("");
   };
 
   const location = useLocation();

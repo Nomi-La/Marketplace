@@ -1,7 +1,5 @@
 #root {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 2rem 0;
+    width: auto;
     text-align: center;
     background-color: oklch(96% 0.003 264.542);
 }

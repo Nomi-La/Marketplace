@@ -2,11 +2,11 @@ import { Link } from "react-router-dom";
 
 const LandingPage = () => {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-white text-gray-800">
+    <div>
       {/* Hero Section */}
-      <section className="max-w-6xl mx-auto px-6 py-20 flex flex-col md:flex-row items-center justify-between">
-        <div className="md:w-1/2 space-y-6">
-          <h1 className="text-4xl md:text-5xl font-bold leading-tight">
+      <section className="bg-blue-50 px-6 py-20 flex flex-col items-center justify-between space-y-10">
+        <div className="flex-cols space-y-6">
+          <h1 className="text-4xl text-gray-800 font-bold">
             Smart Receipts, Smarter Shopping
           </h1>
           <p className="text-lg text-gray-600">
@@ -15,17 +15,15 @@ const LandingPage = () => {
           </p>
           <Link
             to="/signup"
-            className="inline-block px-6 py-3 text-white bg-blue-600 hover:bg-blue-700 rounded-full shadow-md text-lg font-medium"
+            className="inline-block px-4 py-2 text-white bg-blue-600 hover:bg-blue-700 rounded-full shadow-md text-lg font-medium"
           >
             Get Started
           </Link>
         </div>
 
         {/* Screenshot placeholder */}
-        <div className="md:w-1/2 mt-10 md:mt-0">
-          <div className="w-full h-80 bg-gray-200 rounded-xl shadow-inner flex items-center justify-center text-gray-400">
-            Screenshot of receipt upload UI
-          </div>
+        <div className="w-full h-80 bg-gray-200 rounded-xl shadow-inner flex items-center justify-center text-gray-400">
+          Screenshot of receipt upload UI
         </div>
       </section>
 
@@ -76,21 +74,21 @@ const LandingPage = () => {
       </section>
 
       {/* Call to Action */}
-      <section className="py-16 px-6 bg-blue-100 text-center">
-        <h2 className="text-3xl font-bold mb-4">
+      <section className="flex-cols space-y-10 py-10 px-6 bg-blue-100 text-center">
+        <h2 className="text-3xl font-bold">
           Ready to save money on every receipt?
         </h2>
-        <p className="text-gray-700 mb-6">
+        <p className="text-gray-700">
           Join the smart shoppers who use our app to turn receipts into
           insights.
         </p>
         <Link
           to="/signup"
-          className="px-8 py-3 text-white bg-blue-600 hover:bg-blue-700 rounded-full shadow-md text-lg font-medium"
+          className="px-5 py-2 text-white bg-blue-600 hover:bg-blue-700 rounded-full shadow-md text-lg font-medium"
         >
           Sign up for free
         </Link>
-        <p className="text-center text-sm text-gray-500 mt-4">
+        <p className="text-center text-sm text-gray-500 mt-10">
           Already have an account?{" "}
           <span>
             <Link

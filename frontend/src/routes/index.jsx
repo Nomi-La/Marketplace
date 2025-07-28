@@ -2,7 +2,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 // Layouts
 import GeneralLayout from "../layouts/GeneralLayout.jsx";
-import AuthLayout from "../layouts/AuthLayout.jsx";
+import PublicLayout from "../layouts/PublicLayout.jsx";
 
 import ProtectedRoutes from "./ProtectedRoutes";
 
@@ -33,6 +33,20 @@ const PageRoutes = () => {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Public layout routes */}
+        <Route path="/" element={<PublicLayout />}>
+          <Route path="" element={<LandingPage />} />
+          <Route path="signin" element={<SignIn />} />
+          <Route path="signup" element={<SignUp />} />
+          <Route path="forgpass" element={<ForgPass />} />
+          <Route path="createaccount" element={<CreateAccount />} />
+          <Route path="confirmation" element={<ConfirmationPage />} />
+          <Route path="resetconfirm" element={<ResetConfirmation />} />
+          <Route path="resetpass" element={<ResetPassword />} />
+          <Route path="editprofile" element={<EditProfile />} />
+        </Route>
+
+        {/* Protected routes with general layout */}
         <Route path="/" element={<GeneralLayout />}>
           <Route element={<ProtectedRoutes />}>
             <Route path="home/" element={<Home />} />
@@ -49,16 +63,6 @@ const PageRoutes = () => {
             <Route path="upload-file" element={<UploadFile />} />
             <Route path="receipt/edit" element={<EditReceiptPage />} />
           </Route>
-
-          <Route path="" element={<LandingPage />} />
-          <Route path="/signin" element={<SignIn />} />
-          <Route path="/signup" element={<SignUp />} />
-          <Route path="/forgpass" element={<ForgPass />} />
-          <Route path="/createaccount" element={<CreateAccount />} />
-          <Route path="/confirmation" element={<ConfirmationPage />} />
-          <Route path="/resetconfirm" element={<ResetConfirmation />} />
-          <Route path="/resetpass" element={<ResetPassword />} />
-          <Route path="/editprofile" element={<EditProfile />} />
         </Route>
 
         <Route path="*" element={<NotFound />} />
