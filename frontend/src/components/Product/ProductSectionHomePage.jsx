@@ -36,11 +36,11 @@ const ProductSection = ({ products = [] }) => {
             </div>
             <div className="font-semibold opacity-60">
               {`
-              ${product.lowest_info.supermarket.name.toUpperCase()}
+              ${product.lowest_info?.supermarket?.name?.toUpperCase() || "Unknown Supermarket"}
               `}
               <br />
               {`
-              ${product.lowest_info.supermarket.address}
+              ${product.lowest_info?.supermarket?.address || "No address"}
               `}
             </div>
             <div>Price of {product.lowest_info.date}</div>
