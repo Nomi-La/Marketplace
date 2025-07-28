@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import userIcon from "../../assets/icons/user.png";
 import lockIcon from "../../assets/icons/lock.png";
@@ -19,6 +19,8 @@ const SignIn = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
+  const emailInputRef = useRef(null);
+
   const dispatch = useDispatch();
 
   const handleLogin = async (e) => {
@@ -29,9 +31,15 @@ const SignIn = () => {
     }
   };
 
+  useEffect(() => {
+    if (emailInputRef.current) {
+      emailInputRef.current.focus();
+    }
+  }, []);
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#d3dce6] p-4 m-0">
-      <div className="w-full max-w-sm bg-white rounded-2xl shadow-xl p-6">
+      <div className="w-full max-w-sm bg-white rounded-2xl shadow-xl p-6 mt-6">
         <div className="flex justify-center mb-4">
           <img src={signInImage} alt="Sign In" className="h-40" />
         </div>
@@ -51,6 +59,7 @@ const SignIn = () => {
               className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2"
             />
             <input
+              ref={emailInputRef}
               type="email"
               placeholder="Email"
               value={email}

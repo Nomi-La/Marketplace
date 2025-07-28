@@ -1,17 +1,25 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import emailIcon from '../../assets/icons/email.png';
-import signUpImage from '../../assets/images/SignUp.png';
+import React, { useState, useRef, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import emailIcon from "../../assets/icons/email.png";
+import signUpImage from "../../assets/images/SignUp.png";
 
 const SignUp = () => {
   const navigate = useNavigate();
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState("");
+
+  const emailInputRef = useRef(null);
+
+  useEffect(() => {
+    if (emailInputRef.current) {
+      emailInputRef.current.focus();
+    }
+  }, []);
 
   const handleSignUp = (e) => {
     e.preventDefault();
 
     // Navigate to confirmation page and pass email via state
-    navigate('/confirmation', { state: { email } });
+    navigate("/confirmation", { state: { email } });
   };
 
   return (
@@ -21,7 +29,9 @@ const SignUp = () => {
           <img src={signUpImage} alt="Sign Up" className="h-50" />
         </div>
 
-        <h2 className="text-2xl font-bold text-center text-gray-800 mb-1">Sign Up</h2>
+        <h2 className="text-2xl font-bold text-center text-gray-800 mb-1">
+          Sign Up
+        </h2>
         <p className="text-center text-sm text-gray-500 mb-6">
           Use proper information to continue
         </p>
@@ -34,6 +44,7 @@ const SignUp = () => {
               className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2"
             />
             <input
+              ref={emailInputRef}
               type="email"
               placeholder="Email address"
               value={email}
@@ -44,14 +55,15 @@ const SignUp = () => {
           </div>
 
           <p className="text-xs text-center text-gray-500">
-            By signing up, you agree to our{' '}
+            By signing up, you agree to our{" "}
             <span className="text-blue-600 underline cursor-pointer">
               Terms & Conditions
-            </span>{' '}
-            and{' '}
+            </span>{" "}
+            and{" "}
             <span className="text-blue-600 underline cursor-pointer">
               Privacy Policy
-            </span>.
+            </span>
+            .
           </p>
 
           <button
@@ -63,10 +75,10 @@ const SignUp = () => {
         </form>
 
         <p className="text-center text-sm text-gray-500 mt-4">
-          Already have an account?{' '}
+          Already have an account?{" "}
           <span
             className="text-blue-600 font-medium cursor-pointer"
-            onClick={() => navigate('/signin')}
+            onClick={() => navigate("/signin")}
           >
             Sign in
           </span>

@@ -58,6 +58,7 @@ const ReceiptForm = ({ receipt = [], products }) => {
             </tr>
           </thead>
           <tbody>
+            {/* having more info on click on the name or on the lane of the single product */}
             {products.map((p, index) => {
               const avg = Number(p.product_info?.avg_price || 0);
               const lowest = Number(p.product_info?.lowest_price || 0);
