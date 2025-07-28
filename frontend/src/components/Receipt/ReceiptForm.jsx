@@ -6,7 +6,6 @@ const ReceiptForm = ({ receipt = [], products }) => {
   if (!receipt) return <p>No receipt found</p>;
   if (!products?.length) return <p>No products found</p>;
 
-
   return (
     <div className="p-4 max-w-md mx-auto space-y-6">
       <h2 className="text-xl font-semibold text-center">Receipt Details</h2>
@@ -15,9 +14,7 @@ const ReceiptForm = ({ receipt = [], products }) => {
       <div className="space-y-2 bg-white p-4 rounded shadow">
         <div className="flex justify-between text-sm">
           <span className="text-gray-500">Supermarket</span>
-          <span className="font-medium">
-            {receipt.supermarket}
-          </span>
+          <span className="font-medium">{receipt.supermarket}</span>
         </div>
 
         <div className="flex justify-between text-sm">
@@ -78,7 +75,9 @@ const ReceiptForm = ({ receipt = [], products }) => {
                   <td className="text-left">
                     {String(index + 1).padStart(2, "0")}
                   </td>
-                  <td className="text-left">{Math.floor(Number(p.pricing.amount))}</td>
+                  <td className="text-left">
+                    {Math.floor(Number(p.pricing.amount))}
+                  </td>
                   <td className="text-left">{p.product}</td>
                   <td className="text-right">{p.pricing.price} CHF</td>
                   <td className="text-center">

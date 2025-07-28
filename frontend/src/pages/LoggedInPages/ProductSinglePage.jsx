@@ -18,7 +18,7 @@ function SingleProductPage() {
   if (status === "loading")
     return <span className="loading loading-dots loading-xl"></span>;
   if (status === "failed") return <p>Error {error.detail}</p>;
-  
+
   let product = data.results;
   console.log(product);
 
