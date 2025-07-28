@@ -1,50 +1,76 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import userIcon from '../../assets/icons/user.png';
-import lockIcon from '../../assets/icons/lock.png';
-import eyeIcon from '../../assets/icons/eye.png';
-import eyeSlashIcon from '../../assets/icons/eye-slash.png';
-import googleIcon from '../../assets/icons/google.png';
-import facebookIcon from '../../assets/icons/facebook.png';
-import signInImage from '../../assets/images/SignIn.png';
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import userIcon from "../../assets/icons/user.png";
+import lockIcon from "../../assets/icons/lock.png";
+import eyeIcon from "../../assets/icons/eye.png";
+import eyeSlashIcon from "../../assets/icons/eye-slash.png";
+import googleIcon from "../../assets/icons/google.png";
+import facebookIcon from "../../assets/icons/facebook.png";
+import signInImage from "../../assets/images/SignIn.png";
+
+import { useDispatch } from "react-redux";
+import { loginUser } from "../../store/slices/authSlice";
 
 const SignIn = () => {
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
 
-  const handleLogin = (e) => {
+  // logic behind the authentication
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const dispatch = useDispatch();
+
+  const handleLogin = async (e) => {
     e.preventDefault();
-    navigate('/home');
+    const result = await dispatch(loginUser({ email, password }));
+    if (result.meta.requestStatus === "fulfilled") {
+      navigate("/home");
+    }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#d3dce6] p-4">
+    <div className="min-h-screen flex items-center justify-center bg-[#d3dce6] p-4 m-0">
       <div className="w-full max-w-sm bg-white rounded-2xl shadow-xl p-6">
         <div className="flex justify-center mb-4">
           <img src={signInImage} alt="Sign In" className="h-40" />
         </div>
 
-        <h2 className="text-2xl font-bold text-center text-gray-800 mb-1">Sign In</h2>
+        <h2 className="text-2xl font-bold text-center text-gray-800 mb-1">
+          Sign In
+        </h2>
         <p className="text-center text-sm text-gray-500 mb-6">
           Enter your username and password to continue
         </p>
 
         <form onSubmit={handleLogin} className="space-y-4">
           <div className="relative">
-            <img src={userIcon} alt="user" className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2" />
+            <img
+              src={userIcon}
+              alt="user"
+              className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2"
+            />
             <input
-              type="text"
-              placeholder="Username"
+              type="email"
+              placeholder="Email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               required
               className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-400"
             />
           </div>
 
           <div className="relative">
-            <img src={lockIcon} alt="lock" className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2" />
+            <img
+              src={lockIcon}
+              alt="lock"
+              className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2"
+            />
             <input
-              type={showPassword ? 'text' : 'password'}
+              type={showPassword ? "text" : "password"}
               placeholder="Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
               required
               className="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-400"
             />
@@ -58,14 +84,14 @@ const SignIn = () => {
 
           <div
             className="text-right text-sm text-blue-600 cursor-pointer"
-            onClick={() => navigate('/forgpass')}
+            onClick={() => navigate("/forgpass")}
           >
             Forgot password?
           </div>
 
           <button
             type="submit"
-            className="w-full bg-gradient-to-r from-blue-600 to-indigo-800 text-white py-2 rounded-full font-semibold shadow-md"
+            className="w-full bg-gradient-to-r from-blue-600 to-indigo-800 text-white py-2 rounded-full font-semibold shadow-md cursor-pointer"
           >
             Login
           </button>
@@ -89,10 +115,10 @@ const SignIn = () => {
         </div>
 
         <p className="text-center text-sm text-gray-500">
-          Haven’t any account?{' '}
+          Haven’t any account?{" "}
           <span
             className="text-blue-600 font-medium cursor-pointer"
-            onClick={() => navigate('/signup')}
+            onClick={() => navigate("/signup")}
           >
             Sign up
           </span>
