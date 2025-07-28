@@ -1,4 +1,6 @@
+from django.core.exceptions import ValidationError
 from django.db.models import Q
+from rest_framework import serializers
 from rest_framework.generics import ListCreateAPIView, RetrieveUpdateDestroyAPIView
 from rest_framework.permissions import IsAuthenticated
 
@@ -18,10 +20,14 @@ class AddressGetCreateView(ListCreateAPIView):
         return Address.objects.filter(Q(user=user) | Q(supermarket__isnull=False))
 
     def perform_create(self, serializer):
-        if not serializer.validated_data.get('supermarket'):
-            serializer.save(user=self.request.user)
-        else:
-            serializer.save()
+        try:
+            if not serializer.validated_data.get('supermarket'):
+                serializer.save(user=self.request.user)
+            else:
+                serializer.save()
+
+        except ValidationError as e:
+            raise serializers.ValidationError(str(e))
 
 
 class AddressGetPatchDeleteView(RetrieveUpdateDestroyAPIView):

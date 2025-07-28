@@ -29,7 +29,7 @@ class Address(models.Model):
     def save(self, *args, **kwargs):
         # preventing one address to belong to a user and supermarket
         if self.user and self.supermarket:
-            raise ValueError('An address must belong either to a user or to a supermarket – not both.')
+            raise ValidationError('An address must belong either to a user or to a supermarket – not both.')
 
         if self.supermarket:
 
@@ -50,7 +50,7 @@ class Address(models.Model):
                 existing = existing.exclude(pk=self.pk)
 
             if existing_supermarket.exists():
-                raise ValueError("Address already exists for this supermarket!")
+                raise ValidationError("Address already exists for this supermarket!")
 
             if existing.exists():
                 Supermarket.objects.filter(id=self.supermarket.pk).delete()
@@ -62,6 +62,6 @@ class Address(models.Model):
             if self.pk:
                 existing = existing.exclude(pk=self.pk)
             if existing.exists():
-                raise ValueError("Address already exits for this user!")
+                raise ValidationError("Address already exits for this user!")
 
         super().save(*args, **kwargs)
