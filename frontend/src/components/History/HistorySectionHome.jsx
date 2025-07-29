@@ -6,12 +6,9 @@ const HistorySection = ({ receipts = [] }) => {
     .slice(0, 3);
 
   return (
-    <>
-      {/* Divider */}
-      <div className="divider" />
-
+    <div className="bg-base-200 rounded-box m-0">
       {/* Section header */}
-      <fieldset className="mb-6 border-none p-0">
+      <fieldset className="mb-6 mt-6 bg-base-200 border-none p-0">
         <legend className="text-lg font-semibold text-base-content px-2">
           <Link to="/receipts/history" className="hover:underline">
             History
@@ -20,7 +17,7 @@ const HistorySection = ({ receipts = [] }) => {
       </fieldset>
 
       {/* List of cards */}
-      <ul className="space-y-4 list-none m-0 p-2 mb-16">
+      <ul className="space-y-4 list-none m-0 p-2">
         {latestReceipts.map((r) => (
           <li
             key={r.id}
@@ -32,7 +29,7 @@ const HistorySection = ({ receipts = [] }) => {
                 <p className="card-title text-sm text-base-content uppercase">
                   {r.supermarket_data?.name || r.supermarket}
                 </p>
-                <p className="card-subtitle opacity-80">
+                <p className="card-subtitle opacity-80 capitalize">
                   {r.supermarket_data?.address || ""}
                 </p>
                 <p className="text-xs text-left text-base-content">
@@ -53,7 +50,7 @@ const HistorySection = ({ receipts = [] }) => {
           </li>
         ))}
       </ul>
-    </>
+    </div>
   );
 };
 

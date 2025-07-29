@@ -18,8 +18,8 @@ const ReceiptHistoryList = ({ receipts = [], lastReceiptRef }) => {
   };
 
   return (
-    <>
-      <ul className="list bg-base-200 rounded-box shadow-md">
+    <div className="pb-16">
+      <ul className="list bg-base-200 rounded-b-box shadow-md">
         {receipts.map((receipt, index) => {
           const isOpen = openReceiptId === receipt.id;
 
@@ -38,10 +38,10 @@ const ReceiptHistoryList = ({ receipts = [], lastReceiptRef }) => {
                 {/* LEFT PART */}
                 {isOpen ? (
                   <div className="text-left flex-cols space-y-2">
-                    <p className="text-blue-700 font-bold">
+                    <p className="text-base-content font-bold capitalize">
                       {receipt.supermarket}
                     </p>
-                    <p className="text-blue-500 font-semibold">
+                    <p className="text-base-content font-semibold capitalize">
                       {receipt.supermarket_data.address}
                     </p>
                     <div className="w-1/4 max-h-40 bg-black flex justify-center items-center rounded">
@@ -58,8 +58,8 @@ const ReceiptHistoryList = ({ receipts = [], lastReceiptRef }) => {
                   </div>
                 ) : (
                   <div className="flex-cols text-left space-y-2">
-                    <p className="text-blue-700 font-bold">
-                      <span className="text-blue-500 font-semibold">
+                    <p className="text-base-content font-bold">
+                      <span className="text-base-content font-semibold">
                         {receipt.id} <span></span>
                       </span>
                       {receipt.supermarket}{" "}
@@ -72,7 +72,7 @@ const ReceiptHistoryList = ({ receipts = [], lastReceiptRef }) => {
                     <p className="text-sm text-gray-600">
                       Date: {receipt.receipt_date}
                     </p>
-                    <p className="text-xl font-bold text-green-600">
+                    <p className="text-xl font-bold text-accent">
                       {receipt.total} CHF
                     </p>
                     <p className="font-medium">
@@ -84,7 +84,7 @@ const ReceiptHistoryList = ({ receipts = [], lastReceiptRef }) => {
                         console.log("Navigating to:", receipt.id);
                         goToDetails(receipt.id);
                       }}
-                      className="inline-block px-3 py-1 text-sm font-semibold text-white bg-primary rounded hover:bg-primary-focus transition"
+                      className="inline-block px-3 py-1 text-sm font-semibold text-white bg-primary rounded-box hover:bg-primary-focus transition"
                     >
                       View Details
                     </button>
@@ -94,7 +94,7 @@ const ReceiptHistoryList = ({ receipts = [], lastReceiptRef }) => {
                     <p className="text-sm text-gray-600">
                       {receipt.receipt_date}
                     </p>
-                    <p className="text-xl font-bold text-green-600">
+                    <p className="text-xl font-bold text-accent">
                       {receipt.total} CHF
                     </p>
                   </div>
@@ -123,7 +123,7 @@ const ReceiptHistoryList = ({ receipts = [], lastReceiptRef }) => {
           </div>
         )}
       </ul>
-    </>
+    </div>
   );
 };
 

@@ -1,11 +1,15 @@
 import { Link, useLocation } from "react-router-dom";
 
 // Icons
-import homeIcon from "../../assets/icons/home.png";
-import prodcutsRankIcon from "../../assets/icons/ranking.png";
-import cameraIcon from "../../assets/icons/camera.png";
+import {
+  HomeIcon,
+  DocumentArrowUpIcon as UploadIcon,
+  ChartBarIcon as ProductsRankIcon,
+  CameraIcon,
+  ClockIcon as HistoryIcon,
+} from "@heroicons/react/24/outline";
+
 import historyIcon from "../../assets/icons/history.png";
-import uploadIcon from "../../assets/icons/upload.png";
 
 function MainFooter() {
   const location = useLocation();
@@ -13,16 +17,15 @@ function MainFooter() {
   const isActive = (path) => location.pathname === path;
 
   return (
-    <footer className="fixed bottom-0 left-0 right-0 bg-secondary border-t border-base-300 flex justify-around items-center h-16 z-50">
+    <footer className="fixed bottom-0 left-0 right-0 bg-base-100 border-t border-base-300 flex justify-around items-center h-16 z-50">
       {/* Home */}
       <Link to="/home" className="flex flex-col items-center text-xs">
-        <img
-          src={homeIcon}
+        <HomeIcon
           alt="Home"
-          className={`w-6 h-6 ${isActive("/home") ? "opacity-100" : "opacity-50"}`}
+          className={`w-6 h-6 text-neutral ${isActive("/home") ? "opacity-100" : "opacity-50"}`}
         />
         <span
-          className={isActive("/home") ? "text-base-content" : "text-gray-500"}
+          className={isActive("/home") ? "text-base-content" : "text-neutral"}
         >
           Home
         </span>
@@ -35,16 +38,15 @@ function MainFooter() {
         to="/products/of-the-moment"
         className="flex flex-col items-center text-xs"
       >
-        <img
-          src={prodcutsRankIcon}
+        <ProductsRankIcon
           alt="Product-of-the-moment"
-          className={`w-6 h-6 ${isActive("/products/of-the-moment") ? "opacity-100" : "opacity-50"}`}
+          className={`w-6 h-6 text-neutral ${isActive("/products/of-the-moment") ? "opacity-100" : "opacity-50"}`}
         />
         <span
           className={
             isActive("/products/of-the-moment")
               ? "text-base-content"
-              : "text-gray-500"
+              : "text-neutral"
           }
         >
           Products
@@ -53,8 +55,8 @@ function MainFooter() {
 
       {/* Camera (floating) */}
       <Link to="/take-photo" className="relative -mt-6">
-        <div className="w-14 h-14 bg-secondary rounded-full flex items-center justify-center border border-base-200 shadow-md">
-          <img src={cameraIcon} alt="Scan" className="w-6 h-6" />
+        <div className="w-14 h-14 bg-base-100 rounded-full flex items-center justify-center border border-base-200 shadow-md">
+          <CameraIcon alt="Scan" className="w-6 h-6 text-neutral" />
         </div>
       </Link>
 
@@ -63,16 +65,13 @@ function MainFooter() {
         to="/receipts/history"
         className="flex flex-col items-center text-xs"
       >
-        <img
-          src={historyIcon}
+        <HistoryIcon
           alt="Receipts-history"
-          className={`w-6 h-6 ${isActive("/receipts/history") ? "opacity-100" : "opacity-50"}`}
+          className={`w-6 h-6 text-neutral ${isActive("/receipts/history") ? "opacity-100" : "opacity-50"}`}
         />
         <span
           className={
-            isActive("/receipts/history")
-              ? "text-base-content"
-              : "text-gray-500"
+            isActive("/receipts/history") ? "text-base-content" : "text-neutral"
           }
         >
           Receipts
@@ -81,14 +80,13 @@ function MainFooter() {
 
       {/* Upload */}
       <Link to="/upload-file" className="flex flex-col items-center text-xs">
-        <img
-          src={uploadIcon}
+        <UploadIcon
           alt="Upload"
-          className={`w-6 h-6 ${isActive("/upload-file") ? "opacity-100" : "opacity-50"}`}
+          className={`w-6 h-6 text-neutral ${isActive("/upload-file") ? "opacity-100" : "opacity-50"}`}
         />
         <span
           className={
-            isActive("/upload-file") ? "text-base-content" : "text-gray-500"
+            isActive("/upload-file") ? "text-base-content" : "text-neutral"
           }
         >
           Upload
