@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-const ReceiptHistoryList = ({ receipts = [], lastReceiptRef }) => {
+const ReceiptHistoryList = ({ receipts = [] }) => {
   const [openReceiptId, setOpenReceiptId] = useState(null);
   const [modalImageUrl, setModalImageUrl] = useState(null);
 
@@ -19,14 +19,14 @@ const ReceiptHistoryList = ({ receipts = [], lastReceiptRef }) => {
 
   return (
     <>
-      <ul className="list bg-base-100 rounded-box shadow-md">
+      <ul className="list bg-base-200 rounded-box shadow-md">
         {receipts.map((receipt, index) => {
           const isOpen = openReceiptId === receipt.id;
 
           return (
             <li
               key={receipt.id}
-              className="bg-base-100 relative border-b transition-all"
+              className="bg-base-100 relative rounded-box border border-base-300 transition-all m-1"
               ref={index === receipts.length - 1 ? lastReceiptRef : null}
             >
               <div

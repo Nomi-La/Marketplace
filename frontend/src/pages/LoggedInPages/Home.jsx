@@ -45,7 +45,7 @@ const Home = () => {
   console.log("Receipts: ", receipts);
 
   return (
-    <div className="h-full w-full flex flex-col space-y-10">
+    <div className="h-full w-full flex flex-col space-y-10 bg-base-200 pt-4 rounded-box">
       <ProductSection products={products} />
       <HistorySection receipts={receipts} />
     </div>

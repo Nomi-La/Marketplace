@@ -6,41 +6,54 @@ const HistorySection = ({ receipts = [] }) => {
     .slice(0, 3);
 
   return (
-    <ul className="list bg-base-100 rounded-box shadow-md">
-      <li className="p-4 pb-2 text-left tracking-wide">
-        <Link
-          to="/receipts/history"
-          className="text-left-base-content uppercase font-semibold"
-        >
-          History
-        </Link>
-      </li>
+    <>
+      {/* Divider */}
+      <div className="divider" />
 
-      {latestReceipts.map((receipt) => (
-        <li className="list-row" key={receipt.id}>
-          <div className="text-left space-y-1">
-            <p className="font-bold text-blue-700">
-              {receipt.supermarket_data?.name || receipt.supermarket}
-            </p>
-            <p className="text-sm text-blue-500">
-              {receipt.supermarket_data?.address || ""}
-            </p>
-            <p className="text-xs text-gray-500">
-              Receipt date: {receipt.receipt_date}
-            </p>
-          </div>
+      {/* Section header */}
+      <fieldset className="mb-6 border-none p-0">
+        <legend className="text-lg font-semibold text-base-content px-2">
+          <Link to="/receipts/history" className="hover:underline">
+            History
+          </Link>
+        </legend>
+      </fieldset>
 
-          <div className="text-right flex flex-col justify-between items-end">
-            <p className="text-xl font-bold text-green-600">
-              CHF {parseFloat(receipt.total).toFixed(2)}
-            </p>
-            <p className="text-xs text-gray-400">
-              Uploaded: {receipt.upload_date}
-            </p>
-          </div>
-        </li>
-      ))}
-    </ul>
+      {/* List of cards */}
+      <ul className="space-y-4 list-none m-0 p-2 mb-16">
+        {latestReceipts.map((r) => (
+          <li
+            key={r.id}
+            className="card bg-base-100 shadow-md border border-base-300"
+          >
+            <div className="card-body p-4 flex items-start">
+              {/* Left: name, address, date */}
+              <div className="space-y-1">
+                <p className="card-title text-sm text-base-content uppercase">
+                  {r.supermarket_data?.name || r.supermarket}
+                </p>
+                <p className="card-subtitle opacity-80">
+                  {r.supermarket_data?.address || ""}
+                </p>
+                <p className="text-xs text-left text-base-content">
+                  Receipt date: {r.receipt_date}
+                </p>
+              </div>
+
+              {/* Right: total + upload info */}
+              <div className="ml-auto flex flex-col items-end justify-start text-right">
+                <div className="text-xl font-bold text-green-600">
+                  {parseFloat(r.total).toFixed(2)} CHF
+                </div>
+                <p className="text-xs text-accent-content opacity-70">
+                  Uploaded: {r.upload_date}
+                </p>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 };
 

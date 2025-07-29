@@ -33,7 +33,7 @@ export const fetchProductById = createAsyncThunk(
   "products/fetchById",
   async (id, thunkAPI) => {
     try {
-      const res = await axiosInstance.get(`/products/${id}`);
+      const res = await axiosInstance.get(`/products/${id}/`);
       return res.data;
     } catch (error) {
       return thunkAPI.rejectWithValue(error.response?.data || error.message);

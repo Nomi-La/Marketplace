@@ -73,7 +73,6 @@ Expected JSON format:
       "discount": float (default is 0 if not shown),
       "total_price": float or null,
       "date": same as receipt_date,
-      "confidence_score": float between 0 and 1,
       "remark": string or null
     }}
   ],
@@ -95,15 +94,9 @@ Product Category Rules:
 - Do not invent or guess new categories.
 - If unsure, use: "category": null
 
-Confidence & Remark Rules:
-- Each product must include a "confidence_score" between 0 and 1:
-  - 1.0 = fully confident (clear text)
-  - Below 0.7 = uncertain (e.g., blurry or partial)
-  - Below 0.4 = very uncertain or likely incorrect
-
+Remark Rules:
 - Each product must also include a "remark" field:
   - Use "abbreviation detected" if the product name appears truncated or partial
-  - Use "low confidence" if any value is blurry, uncertain, or likely inferred
   - Use "unreadable product name" if the product name is missing or illegible
   - Otherwise, use null
 
