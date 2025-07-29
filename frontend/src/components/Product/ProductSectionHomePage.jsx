@@ -19,8 +19,8 @@ const ProductSection = ({ products = [] }) => {
     .slice(0, 2);
 
   return (
-    <>
-      <fieldset className="mb-6 border-none p-0">
+    <div className="bg-base-200 rounded-b-box m-0">
+      <fieldset className="mb-6 mt-6 border-none p-0">
         <legend className="text-lg font-semibold text-base-content px-2">
           <Link to="/products/of-the-moment/" className="hover:underline">
             Products Ranking
@@ -77,7 +77,7 @@ const ProductSection = ({ products = [] }) => {
           );
         })}
       </ul>
-    </>
+    </div>
   );
 };
 

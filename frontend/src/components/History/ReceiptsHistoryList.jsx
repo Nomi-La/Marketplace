@@ -18,8 +18,8 @@ const ReceiptHistoryList = ({ receipts = [], lastReceiptRef }) => {
   };
 
   return (
-    <>
-      <ul className="list bg-base-200 rounded-box shadow-md">
+    <div className="pb-16">
+      <ul className="list bg-base-200 rounded-b-box shadow-md">
         {receipts.map((receipt, index) => {
           const isOpen = openReceiptId === receipt.id;
 
@@ -123,7 +123,7 @@ const ReceiptHistoryList = ({ receipts = [], lastReceiptRef }) => {
           </div>
         )}
       </ul>
-    </>
+    </div>
   );
 };
 
