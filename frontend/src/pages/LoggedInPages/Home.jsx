@@ -21,8 +21,8 @@ const Home = () => {
 
   useEffect(() => {
     if (productsStatus === "idle" && receiptsStatus == "idle") {
-      dispatch(fetchProducts());
-      dispatch(fetchReceipts());
+      dispatch(fetchProducts({ page: 1, append: false }));
+      dispatch(fetchReceipts({ page: 1, append: false }));
     }
   }, [dispatch, productsStatus, receiptsStatus]);
 

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-const ReceiptForm = ({ receipt = [], products }) => {
+const ReceiptForm = ({ receipt = [], products, lastProductRef }) => {
   const navigate = useNavigate();
   const [modalImageUrl, setModalImageUrl] = useState(null);
 
@@ -58,6 +58,7 @@ const ReceiptForm = ({ receipt = [], products }) => {
           <tbody>
             {/* having more info on click on the name or on the lane of the single product */}
             {products.map((p, index) => {
+              const isLast = index === products.length - 1;
               const avg = Number(p.product_info?.avg_price || 0);
               const lowest = Number(p.product_info?.lowest_price || 0);
               const price = Number(p.pricing.price || 0);
@@ -72,19 +73,18 @@ const ReceiptForm = ({ receipt = [], products }) => {
               };
 
               return (
-                <tr key={p.id}>
+                <tr key={p.id} ref={isLast ? lastProductRef : null}>
                   <td className="text-left">
                     {String(index + 1).padStart(2, "0")}
                   </td>
                   <td className="text-left relative">
-                    
                     <div className="dropdown ml-2 inline-block">
                       <div
                         tabIndex={0}
                         role="button"
                         className="text-blue-500 text-sm cursor-pointer"
                       >
-                       {p.product}
+                        {p.product}
                       </div>
                       <div
                         tabIndex={0}
@@ -124,9 +124,7 @@ const ReceiptForm = ({ receipt = [], products }) => {
                       </div>
                     </div>
                   </td>
-                  <td className="text-right">
-                    {p.unit_price} CHF
-                  </td>
+                  <td className="text-right">{p.unit_price} CHF</td>
                   <td className="text-center">
                     <div className="dropdown dropdown-left">
                       <div

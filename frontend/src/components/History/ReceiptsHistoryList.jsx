@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-const ReceiptHistoryList = ({ receipts = [] }) => {
+const ReceiptHistoryList = ({ receipts = [], lastReceiptRef }) => {
   const [openReceiptId, setOpenReceiptId] = useState(null);
   const [modalImageUrl, setModalImageUrl] = useState(null);
 
@@ -20,13 +20,14 @@ const ReceiptHistoryList = ({ receipts = [] }) => {
   return (
     <>
       <ul className="list bg-base-100 rounded-box shadow-md">
-        {receipts.map((receipt) => {
+        {receipts.map((receipt, index) => {
           const isOpen = openReceiptId === receipt.id;
 
           return (
             <li
               key={receipt.id}
               className="bg-base-100 relative border-b transition-all"
+              ref={index === receipts.length - 1 ? lastReceiptRef : null}
             >
               <div
                 onClick={() => toggleOpen(receipt.id)}
