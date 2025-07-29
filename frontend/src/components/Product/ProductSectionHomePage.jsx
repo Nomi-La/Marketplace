@@ -62,7 +62,7 @@ const ProductSection = ({ products = [] }) => {
                     </div>
                   </div>
                   <div className="text-right space-y-1">
-                    <div className="text-xl font-bold text-green-600">
+                    <div className="text-xl font-bold text-accent">
                       {product.lowest_info.price} CHF
                     </div>
                     <div className="text-xs text-accent-content opacity-80">
