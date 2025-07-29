@@ -24,11 +24,11 @@ function MainHeader({ title }) {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 w-full z-50 border-b border-black bg-base-200 transition-transform duration-300 ${
+      className={`fixed top-0 left-0 right-0 w-full z-50 bg-base-300 shadow-md transition-transform duration-300 ${
         showHeader ? "translate-y-0" : "-translate-y-full"
-      }`}
+      } h-14`}
     >
-      <div className="grid grid-cols-3 items-center px-4 py-3">
+      <div className="grid grid-cols-3 items-center px-4 h-full">
         {/* Left: back button */}
         <button
           onClick={() => navigate(-1)}
@@ -38,7 +38,9 @@ function MainHeader({ title }) {
         </button>
 
         {/* Center: title */}
-        <h1 className="text-center text-base font-semibold">{title}</h1>
+        <h1 className="mx-2 text-[clamp(1rem,4vw,1.25rem)] leading-tight text-center text-base font-semibold">
+          {title}
+        </h1>
 
         {/* Right: account icon */}
         <div className="flex justify-end">
