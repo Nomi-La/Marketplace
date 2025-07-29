@@ -19,53 +19,63 @@ const ProductSection = ({ products = [] }) => {
     .slice(0, 3);
 
   return (
-    <ul className="list bg-base-100 rounded-box shadow-md">
-      <li className="p-4 pb-2 text-left tracking-wide">
-        <Link
-          to="/products/of-the-moment/"
-          className="text-left-base-content uppercase font-semibold"
-        >
-          Products Ranking
-        </Link>
-      </li>
-      {sortedProducts.map((product) => (
-        <li className="list-row" key={product.id}>
-          <div className="text-left flex-cols space-y-5">
-            <div className="uppercase text-lg font-semibold">
-              {product.name}
-            </div>
-            <div className="font-semibold opacity-60">
-              {`
-              ${product.lowest_info?.supermarket?.name?.toUpperCase() || "Unknown Supermarket"}
-              `}
-              <br />
-              {`
-              ${product.lowest_info?.supermarket?.address || "No address"}
-              `}
-            </div>
-            <div>Price of {product.lowest_info.date}</div>
-          </div>
-          <div className="text-right flex-cols space-y-3">
-            <p className="text-sm text-gray-600 font-semibold">
-              {`Average : ${product.avg_price} CHF`}
-            </p>
-            <p className="text-xl font-bold text-green-600">
-              {`${product.lowest_info.price} CHF`}
-              <br />
-              {(() => {
-                const saving = getSavingPercentage(
-                  product.avg_price,
-                  product.lowest_info.price
-                );
-                return saving !== null
-                  ? `saving ${saving.toFixed(1)}%`
-                  : "saving N/A";
-              })()}
-            </p>
-          </div>
-        </li>
-      ))}
-    </ul>
+    <>
+      <fieldset className="mb-6 border-none p-0">
+        <legend className="text-lg font-semibold text-base-content px-2">
+          <Link to="/products/of-the-moment/" className="hover:underline">
+            Products Ranking
+          </Link>
+        </legend>
+      </fieldset>
+
+      <ul className="space-y-4 list-none m-0 p-2">
+        {sortedProducts.map((product) => {
+          const saving = getSavingPercentage(
+            product.avg_price,
+            product.lowest_price
+          );
+          return (
+            <li
+              key={product.id}
+              className="card bg-base-100 shadow-md border border-base-300"
+            >
+              <div className="card-body p-4">
+                {/* Product title */}
+                <h3 className="text-left text-xl font-semibold text-primary capitalize">
+                  {product.name}
+                </h3>
+
+                {/* Store info */}
+                <p className="text-left text-sm opacity-70 mb-1 leading-snug">
+                  {product.lowest_info?.supermarket?.name
+                    ? product.lowest_info.supermarket.name.toUpperCase()
+                    : "UNKNOWN SUPERMARKET"}
+                  <br />
+                  {product.lowest_info?.supermarket?.address || "No address"}
+                </p>
+
+                <div className="flex justify-between items-center">
+                  <div className="text-sm text-base-content font-semibold">
+                    Average: {product.avg_price} CHF
+                  </div>
+                  <div className="text-right space-y-1">
+                    <div className="text-xl font-bold text-green-600">
+                      {product.lowest_info.price} CHF
+                    </div>
+                    <div className="text-xs text-accent-content opacity-80">
+                      {saving !== null
+                        ? `saving ${saving.toFixed(1)}%`
+                        : "saving N/A"}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </>
   );
 };
+
 export default ProductSection;
