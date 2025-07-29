@@ -20,10 +20,13 @@ const ProductRankingSection = ({ products = [] }) => {
 
   return (
     <>
-      <ul className="list bg-base-100 rounded-box shadow-md">
+      <ul className="list bg-base-200 rounded-box shadow-md">
         {/* Left Side - Product name and supermarket name */}
         {sortedProducts.map((product, index) => (
-          <li className="list-row" key={product.id}>
+          <li
+            className="list-row bg-base-100 m-1 shadow-md p-3"
+            key={product.id}
+          >
             <div
               className="list-col-grow text-left cursor-pointer hover:bg-base-200 p-2 rounded"
               onClick={() => navigate(`/products/${product.id}`)}
@@ -40,7 +43,7 @@ const ProductRankingSection = ({ products = [] }) => {
 
             {/* Right side - prices and ranking */}
             <div className="flex flex-col items-end space-y-1 text-right">
-              <p className="text-sm text-orange-500 font-semibold">
+              <p className="text-sm text-red-700 font-semibold">
                 Avg price: {Number(product.avg_price || 0).toFixed(2)} CHF
               </p>
 
