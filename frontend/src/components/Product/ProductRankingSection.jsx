@@ -20,7 +20,7 @@ const ProductRankingSection = ({ products = [] }) => {
 
   return (
     <>
-      <ul className="list bg-base-200 shadow-md">
+      <ul className="list bg-base-200 shadow-md pb-16">
         {/* Left Side - Product name and supermarket name */}
         {sortedProducts.map((product, index) => (
           <li
