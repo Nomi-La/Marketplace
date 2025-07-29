@@ -29,7 +29,7 @@ const HistorySection = ({ receipts = [] }) => {
                 <p className="card-title text-sm text-base-content uppercase">
                   {r.supermarket_data?.name || r.supermarket}
                 </p>
-                <p className="card-subtitle opacity-80">
+                <p className="card-subtitle opacity-80 capitalize">
                   {r.supermarket_data?.address || ""}
                 </p>
                 <p className="text-xs text-left text-base-content">
