@@ -26,7 +26,9 @@ const ProductRankingSection = ({ products = [] }) => {
           <li
             className="list-row bg-base-100 m-1 shadow-md p-3"
             key={product.id}
+            ref={index === sortedProducts.length - 1 ? lastItemRef : null}
           >
+
             <div
               className="list-col-grow text-left cursor-pointer hover:bg-base-200 p-2 rounded"
               onClick={() => navigate(`/products/${product.id}`)}
@@ -43,7 +45,7 @@ const ProductRankingSection = ({ products = [] }) => {
 
             {/* Right side - prices and ranking */}
             <div className="flex flex-col items-end space-y-1 text-right">
-              <p className="text-sm text-red-700 font-semibold">
+              <p className="text-sm text-orange-500 font-semibold">
                 Avg price: {Number(product.avg_price || 0).toFixed(2)} CHF
               </p>
 
