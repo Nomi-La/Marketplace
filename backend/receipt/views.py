@@ -49,8 +49,11 @@ class ReceiptProductListOrCreateView(FilterMixin, ListCreateAPIView):
     def get_queryset(self):
         user = self.request.user
         if user.is_staff or user.is_superuser:
-            return ReceiptProduct.objects.all()
-        return ReceiptProduct.objects.filter(receipt__user=user)
+            base_qs =  ReceiptProduct.objects.all()
+        else:
+            base_qs = ReceiptProduct.objects.filter(receipt__user=user)
+
+        return self.filter_queryset(base_qs)
 
     def perform_create(self, serializer):
 
