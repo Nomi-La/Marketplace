@@ -22,7 +22,7 @@ const LandingPage = () => {
           </p>
           <Link
             to="/signup"
-            className="inline-block px-4 py-2 text-primary-content bg-primary hover:bg-blue-700 rounded-full shadow-md text-lg font-medium"
+            className="btn text-primary-content bg-primary hover:bg-blue-700"
           >
             Get Started
           </Link>
@@ -92,7 +92,7 @@ const LandingPage = () => {
           </p>
           <Link
             to="/signup"
-            className="px-5 py-2 text-primary-content bg-primary hover:bg-info rounded-full shadow-md text-lg font-medium"
+            className="btn text-primary-content bg-primary hover:bg-info"
           >
             Sign up for free
           </Link>
@@ -101,7 +101,7 @@ const LandingPage = () => {
             <div className="mt-3">
               <Link
                 to="/signin"
-                className="mt-6 px-5 py-1 text-primary-content bg-primary hover:bg-info rounded-full shadow-md text-lg font-medium"
+                className="btn text-primary-content bg-primary hover:bg-info"
               >
                 Sign in
               </Link>

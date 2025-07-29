@@ -69,7 +69,7 @@ const ReceiptHistoryList = ({ receipts = [], lastReceiptRef }) => {
                 {/* RIGHT PART */}
                 {isOpen ? (
                   <div className="flex-cols text-right space-y-2">
-                    <p className="text-sm text-gray-600">
+                    <p className="text-sm text-neutral">
                       Date: {receipt.receipt_date}
                     </p>
                     <p className="text-xl font-bold text-accent">
@@ -91,7 +91,7 @@ const ReceiptHistoryList = ({ receipts = [], lastReceiptRef }) => {
                   </div>
                 ) : (
                   <div className="flex-cols text-right space-y-2">
-                    <p className="text-sm text-gray-600">
+                    <p className="text-sm text-neutral">
                       {receipt.receipt_date}
                     </p>
                     <p className="text-xl font-bold text-accent">
