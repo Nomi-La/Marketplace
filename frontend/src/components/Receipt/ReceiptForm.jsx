@@ -8,7 +8,7 @@ const ReceiptForm = ({ receipt = [], products }) => {
 
   return (
     <div className="pb-16">
-      <div className="max-w-md mx-auto space-y-6 p-2 bg-base-200 pt-4">
+      <div className="max-w-md mx-auto space-y-6 p-2 bg-base-200 pt-4 rounded-b-box">
         <h2 className="text-xl font-semibold text-center">Receipt Details</h2>
 
         {/* Extracted Info */}
