@@ -1,6 +1,8 @@
 import React, { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import emailIcon from "../../assets/icons/email.png";
+
+import { EnvelopeIcon as EmailIcon } from "@heroicons/react/24/outline";
+
 import signUpImage from "../../assets/images/SignUp.png";
 
 const SignUp = () => {
@@ -38,8 +40,7 @@ const SignUp = () => {
 
         <form onSubmit={handleSignUp} className="space-y-4">
           <div className="relative">
-            <img
-              src={emailIcon}
+            <EmailIcon
               alt="email"
               className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2"
             />

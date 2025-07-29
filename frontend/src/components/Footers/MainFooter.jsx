@@ -1,8 +1,8 @@
 import { Link, useLocation } from "react-router-dom";
 
 // Icons
-import { HomeIcon } from "@heroicons/react/24/outline";
 import {
+  HomeIcon,
   DocumentArrowUpIcon as UploadIcon,
   ChartBarIcon as ProductsRankIcon,
   CameraIcon,
