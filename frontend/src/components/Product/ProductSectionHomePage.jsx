@@ -16,7 +16,7 @@ const ProductSection = ({ products = [] }) => {
         getSavingPercentage(a.avg_price, a.lowest_price)
       );
     })
-    .slice(0, 3);
+    .slice(0, 2);
 
   return (
     <>

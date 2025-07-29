@@ -56,7 +56,7 @@ const PageRoutes = () => {
               path="products/of-the-moment"
               element={<ProductsOfTheMoment />}
             />
-            <Route path="products/:productId" element={<SingleProductPage />} />
+            <Route path="products/:id" element={<SingleProductPage />} />
             <Route path="receipts/history" element={<ReceiptsHistory />} />
             <Route path="receipts/:receiptId" element={<SingleReceiptPage />} />
             <Route path="take-photo" element={<TakePhoto />} />
