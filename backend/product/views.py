@@ -41,7 +41,7 @@ class ProductMarketListCreateView(FilterMixin, ListCreateAPIView):
     serializer_class = ProductMarketSerializer
     permission_classes = [IsAuthenticated]
     filter_fields = {
-        'product__name': 'product__name__icontains',
+        'product_name': 'product__name__icontains',
         'product': 'product__id',
         'supermarket': 'supermarket__name__icontains',  # supermarket name
         # supermarket city | street | zip_code
@@ -52,7 +52,6 @@ class ProductMarketListCreateView(FilterMixin, ListCreateAPIView):
 
         'supermarket_id': 'supermarket__id',  # supermarket id -unique
     }
-
 
 class ProductMarketGetPatchDeleteView(RetrieveUpdateDestroyAPIView):
     queryset = ProductMarket.objects.all()
