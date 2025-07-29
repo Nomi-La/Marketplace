@@ -32,7 +32,7 @@ const ProductRankingSection = ({ products = [], lastItemRef }) => {
               className="list-col-grow text-left cursor-pointer hover:bg-base-200 p-2 rounded"
               onClick={() => navigate(`/products/${product.id}`)}
             >
-              <h4 className="text-lg font-bold">
+              <h4 className="text-lg font-bold">  
                 {product.name} {index === 0 && "🥇"}
                 {index === 1 && "🥈"}
                 {index === 2 && "🥉"}

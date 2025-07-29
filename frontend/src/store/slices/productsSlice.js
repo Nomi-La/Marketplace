@@ -4,12 +4,14 @@ import axiosInstance from "../../axiosRequest/axiosInstance";
 export const fetchProducts = createAsyncThunk(
   "products/fetchProducts",
   async (args = {}, thunkAPI) => {
-    const { page = 1, append = false, searchTerm = "" } = args;
+    const { page = 1, append = false, searchTerm = "", category = "" } = args;
 
     try {
       const offset = (page - 1) * 10;
       const params = new URLSearchParams({ limit: 10, offset });
+
       if (searchTerm) params.append("name", searchTerm);
+      if (category) params.append("category", category); // ✅ aggiunto
 
       const res = await axiosInstance.get(`/products/?${params.toString()}`);
       return {
@@ -19,6 +21,7 @@ export const fetchProducts = createAsyncThunk(
         hasMore: Boolean(res.data.next),
         append,
         searchTerm,
+        category,
       };
     } catch (error) {
       return thunkAPI.rejectWithValue(
