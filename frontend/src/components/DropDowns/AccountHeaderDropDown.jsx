@@ -1,10 +1,10 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import { useState } from "react";
 
-import BarSetting from "../../assets/icons/hamburgerMenu.png";
-import accountIcon from "../../assets/icons/account.png";
-import settingIcon from "../../assets/icons/settings.png";
-import LogoutIcon from "../../assets/icons/logoutRed.png";
+import { Bars3Icon as BarSetting } from "@heroicons/react/24/outline";
+import { UserCircleIcon as AccountIcon } from "@heroicons/react/24/outline";
+import { Cog6ToothIcon as SettingsIcon } from "@heroicons/react/24/outline";
+import { ArrowRightEndOnRectangleIcon as LogoutIcon } from "@heroicons/react/24/outline";
 
 import { useDispatch } from "react-redux";
 import { logout } from "../../store/slices/authSlice";
@@ -31,10 +31,9 @@ const AccountHeaderDropDown = () => {
     <div className="relative inline-block text-left z-50">
       {/* Dropdown trigger */}
       <button onClick={() => setIsOpen((prev) => !prev)}>
-        <img
-          src={BarSetting}
+        <BarSetting
           alt="MainSetting"
-          className="w-6 h-6 cursor-pointer hover:opacity-75"
+          className="w-8 h-8 cursor-pointer hover:opacity-75 text-primary "
         />
       </button>
 
@@ -46,10 +45,9 @@ const AccountHeaderDropDown = () => {
               onClick={() => goTo("/account")}
               className="flex items-center justify-between w-full gap-2"
             >
-              <img
-                src={accountIcon}
+              <AccountIcon
                 alt="Account"
-                className={`w-6 h-6 ${
+                className={`w-6 h-6 text-gray-500 ${
                   isActive("/account") ? "opacity-100" : "opacity-50"
                 }`}
               />
@@ -67,10 +65,9 @@ const AccountHeaderDropDown = () => {
               onClick={() => goTo("/settings")}
               className="flex items-center justify-between w-full gap-2"
             >
-              <img
-                src={settingIcon}
+              <SettingsIcon
                 alt="Settings"
-                className={`w-6 h-6 ${
+                className={`w-6 h-6 text-gray-500 ${
                   isActive("/settings") ? "opacity-100" : "opacity-50"
                 }`}
               />
@@ -88,7 +85,7 @@ const AccountHeaderDropDown = () => {
               onClick={() => handleLogout()}
               className="flex items-center justify-between w-full gap-2"
             >
-              <img src={LogoutIcon} alt="Logout" className="w-6 h-6" />
+              <LogoutIcon alt="Logout" className="w-6 h-6 text-red-400" />
               <span className="text-red-400">Logout</span>
             </button>
           </li>

@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import AccountHeaderDropDown from "../DropDowns/AccountHeaderDropDown";
 
-import backIcon from "../../assets/icons/back-button.png";
+import { ArrowLeftCircleIcon as BackIcon } from "@heroicons/react/24/outline";
+
 function MainHeader({ title }) {
   const navigate = useNavigate();
   const [showHeader, setShowHeader] = useState(true);
@@ -34,11 +35,11 @@ function MainHeader({ title }) {
           onClick={() => navigate(-1)}
           className="text-left text-sm text-primary hover:text-secondary"
         >
-          <img src={backIcon} alt="back Icon" className="w-8 h-8" />
+          <BackIcon alt="back Icon" className="w-8 h-8" />
         </button>
 
         {/* Center: title */}
-        <h1 className="mx-2 text-[clamp(1rem,4vw,1.25rem)] leading-tight text-center text-base font-semibold">
+        <h1 className="mx-2 text-[clamp(1rem,4vw,1.25rem)] leading-tight text-center text-primary font-semibold">
           {title}
         </h1>
 
