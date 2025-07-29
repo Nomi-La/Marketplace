@@ -38,7 +38,7 @@ const ProductRankingSection = ({ products = [], lastItemRef }) => {
                 {index === 2 && "🥉"}
               </h4>
               <p className="text-sm text-blue-600">
-                {product.supermarket?.name || product.retail_chains || "N/A"}
+                {product.lowest_info?.supermarket?.name || product.retail_chains || "N/A"}
               </p>
             </div>
 

@@ -1,8 +1,9 @@
 import ProductRankingSection from "../../components/Product/ProductRankingSection";
 
 import { useDispatch, useSelector } from "react-redux";
-import { useEffect, useRef, useCallback } from "react";
+import { useState,useEffect, useRef, useCallback } from "react";
 
+import { useDebounce } from "../../axiosRequest/useDebounce";
 import { fetchProducts } from "../../store/slices/productsSlice";
 
 function ProductsOfTheMoment() {
@@ -11,10 +12,12 @@ function ProductsOfTheMoment() {
     (state) => state.products
   );
   const observer = useRef();
+  const [searchTerm, setSearchTerm] = useState("");
+  const debouncedSearch = useDebounce(searchTerm, 400);
 
   const lastItemRef = useCallback(
     (node) => {
-      if (status === "loading") return;
+      if (status === "loading" || !hasMore) return;
       if (observer.current) observer.current.disconnect();
 
       observer.current = new IntersectionObserver((entries) => {
@@ -29,10 +32,12 @@ function ProductsOfTheMoment() {
   );
 
   useEffect(() => {
-    if (status == "idle") dispatch(fetchProducts({ page: 1, append: false }));
-  }, [dispatch, status]);
+    dispatch(
+      fetchProducts({ page: 1, append: false, searchTerm: debouncedSearch })
+    );
+  }, [dispatch, debouncedSearch]);
 
-/*   if (status === "loading")
+  /*   if (status === "loading")
     return <span className="loading loading-dots loading-xl"></span>;
 */
 
@@ -40,9 +45,15 @@ function ProductsOfTheMoment() {
   let products = data.results;
   console.log(products);
 
-
   return (
     <div className="w-full h-full px-2 md:px-4 pt-4">
+      <input
+        type="text"
+        value={searchTerm}
+        onChange={(e) => setSearchTerm(e.target.value)}
+        placeholder="Search product name..."
+        className="input input-bordered w-full max-w-xs mb-4"
+      />
       <ProductRankingSection products={products} lastItemRef={lastItemRef} />
       {status === "loading" && hasMore && (
         <div className="text-center text-xs text-gray-400 py-2">
