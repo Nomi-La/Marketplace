@@ -49,7 +49,7 @@ class ReceiptProductListOrCreateView(FilterMixin, ListCreateAPIView):
     def get_queryset(self):
         user = self.request.user
         if user.is_staff or user.is_superuser:
-            base_qs =  ReceiptProduct.objects.all()
+            base_qs = ReceiptProduct.objects.all()
         else:
             base_qs = ReceiptProduct.objects.filter(receipt__user=user)
 
