@@ -85,6 +85,6 @@ class ReceiptProductSerializer(serializers.ModelSerializer):
         if hasattr(obj.receipt, 'parsed_date') and obj.receipt.parsed_date:
             date = obj.receipt.parsed_date.strftime("%d/%m/%Y")
         else:
-            date = obj.receipt.receipt_date.strftime("%d/%m/%Y")
-            
+            date = obj.receipt.receipt_date
+
         return f'#{obj.receipt.id}, {obj.receipt.user.username.title()}, {date}'
