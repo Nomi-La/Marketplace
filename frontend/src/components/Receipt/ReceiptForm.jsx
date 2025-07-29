@@ -93,7 +93,7 @@ const ReceiptForm = ({ receipt = [], products, lastProductRef }) => {
                         </div>
                         <div
                           tabIndex={0}
-                          className="dropdown-content z-[1] w-64 bg-base-100 rounded-box p-4 shadow space-y-2 text-left text-sm"
+                          className="dropdown-content z-[1] w-64 bg-base-100 border-1 border-base-200 rounded-box p-4 shadow space-y-2 text-left text-sm"
                         >
                           <p>
                             <span className="font-semibold">Total:</span> CHF{" "}
