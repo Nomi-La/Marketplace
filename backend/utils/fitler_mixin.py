@@ -4,8 +4,8 @@ from django.db.models import Q
 class FilterMixin:
     filter_fields = {}
 
-    def get_queryset(self):
-        queryset = super().get_queryset()
+    def filter_queryset(self, queryset):
+        qs = super().filter_queryset(queryset)
         filters = Q()
 
         for param, lookup_fields in self.filter_fields.items():
@@ -19,4 +19,4 @@ class FilterMixin:
                 else:
                     filters &= Q(**{lookup_fields: value})
 
-        return queryset.filter(filters).distinct()
+        return qs.filter(filters).distinct()
