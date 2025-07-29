@@ -45,14 +45,15 @@ class ReceiptProductSerializer(serializers.ModelSerializer):
     product = serializers.CharField(source='product.name', read_only=True)
     supermarket = SupermarketCustomSerializer(source='receipt.supermarket', read_only=True)
     product_id = serializers.PrimaryKeyRelatedField(source='product', queryset=Product.objects.all(), write_only=True)
-    receipt = serializers.PrimaryKeyRelatedField(queryset=Receipt.objects.all(), write_only=True)
+    receipt_id = serializers.PrimaryKeyRelatedField(queryset=Receipt.objects.all(), write_only=True)
     pricing = serializers.SerializerMethodField()
+    receipt = serializers.SerializerMethodField()
 
     class Meta:
         model = ReceiptProduct
-        fields = ['id', 'product', 'unit_price',
+        fields = ['id', 'product', 'unit_price', 'receipt',
                   'product_id', 'pricing', 'amount', 'price', 'discount', 'total_price',
-                  'receipt', 'product_info', 'supermarket']
+                  'receipt_id', 'product_info', 'supermarket']
         extra_kwargs = {
             'amount': {'write_only': True},
             'price': {'write_only': True},
@@ -79,3 +80,6 @@ class ReceiptProductSerializer(serializers.ModelSerializer):
             "discount": obj.discount,
             "total_price": obj.total_price
         }
+
+    def get_receipt(self, obj):
+        return f'Receipt #{obj.receipt.id}, {obj.receipt.user.username.title()}, {obj.receipt.parsed_date}'
