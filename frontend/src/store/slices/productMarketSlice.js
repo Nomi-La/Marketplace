@@ -5,7 +5,9 @@ export const fetchProductMarketsByProductId = createAsyncThunk(
   "productMarkets/fetchByProductId",
   async (productId, thunkAPI) => {
     try {
-      const res = await axiosInstance.get(`/products/market/?product=${productId}`);
+      const res = await axiosInstance.get(
+        `/products/market/?product=${productId}`
+      );
       return res.data.results;
     } catch (error) {
       return thunkAPI.rejectWithValue(error.response?.data || error.message);
@@ -17,10 +19,21 @@ export const searchProductMarketsBySupermarket = createAsyncThunk(
   "productMarkets/searchBySupermarket",
   async ({ productId, query }, thunkAPI) => {
     try {
-      const res = await axiosInstance.get(
-        `/products/market/?product=${productId}&supermarket_address=${query}`
+      const [res1, res2] = await Promise.all([
+        axiosInstance.get(
+          `/products/market/?product=${productId}&supermarket_address=${query}`
+        ),
+        axiosInstance.get(
+          `/products/market/?product=${productId}&supermarket=${query}`
+        ),
+      ]);
+
+      const merged = [...res1.data.results, ...res2.data.results];
+      const unique = Array.from(
+        new Map(merged.map((item) => [item.id, item])).values()
       );
-      return res.data.results;
+
+      return unique;
     } catch (error) {
       return thunkAPI.rejectWithValue(error.response?.data || error.message);
     }
