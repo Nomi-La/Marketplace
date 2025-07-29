@@ -82,4 +82,4 @@ class ReceiptProductSerializer(serializers.ModelSerializer):
         }
 
     def get_receipt(self, obj):
-        return f'Receipt #{obj.receipt.id}, {obj.receipt.user.username.title()}, {obj.receipt.parsed_date}'
+        return f'#{obj.receipt.id}, {obj.receipt.user.username.title()}, {obj.receipt.parsed_date.strftime("%d/%m/%Y")}'
