@@ -17,7 +17,7 @@ function MainFooter() {
   const isActive = (path) => location.pathname === path;
 
   return (
-    <footer className="fixed bottom-0 left-0 right-0 bg-secondary border-t border-base-300 flex justify-around items-center h-16 z-50">
+    <footer className="fixed bottom-0 left-0 right-0 bg-base-100 border-t border-base-300 flex justify-around items-center h-16 z-50">
       {/* Home */}
       <Link to="/home" className="flex flex-col items-center text-xs">
         <HomeIcon
@@ -55,7 +55,7 @@ function MainFooter() {
 
       {/* Camera (floating) */}
       <Link to="/take-photo" className="relative -mt-6">
-        <div className="w-14 h-14 bg-secondary rounded-full flex items-center justify-center border border-base-200 shadow-md">
+        <div className="w-14 h-14 bg-base-100 rounded-full flex items-center justify-center border border-base-200 shadow-md">
           <CameraIcon alt="Scan" className="w-6 h-6 text-neutral" />
         </div>
       </Link>

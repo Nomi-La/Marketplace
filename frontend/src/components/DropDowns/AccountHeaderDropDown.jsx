@@ -47,13 +47,13 @@ const AccountHeaderDropDown = () => {
             >
               <AccountIcon
                 alt="Account"
-                className={`w-6 h-6 text-gray-500 ${
+                className={`w-6 h-6 text-secondary ${
                   isActive("/account") ? "opacity-100" : "opacity-50"
                 }`}
               />
               <span
                 className={
-                  isActive("/account") ? "text-base-content" : "text-gray-500"
+                  isActive("/account") ? "text-base-content" : "text-secondary"
                 }
               >
                 Profile
@@ -67,13 +67,13 @@ const AccountHeaderDropDown = () => {
             >
               <SettingsIcon
                 alt="Settings"
-                className={`w-6 h-6 text-gray-500 ${
+                className={`w-6 h-6 text-secondary ${
                   isActive("/settings") ? "opacity-100" : "opacity-50"
                 }`}
               />
               <span
                 className={
-                  isActive("/settings") ? "text-base-content" : "text-gray-500"
+                  isActive("/settings") ? "text-base-content" : "text-secondary"
                 }
               >
                 Settings
