@@ -41,6 +41,8 @@ export const fetchProductById = createAsyncThunk(
   }
 );
 
+
+
 const productsSlice = createSlice({
   name: "products",
   initialState: {
