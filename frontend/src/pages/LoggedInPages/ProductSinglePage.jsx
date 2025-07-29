@@ -24,9 +24,6 @@ function SingleProductPage() {
         console.log("Error fetching product:", error);
         setLoading1(false);
         });
-    }, [id])
-
-    useEffect(() => {
         axios.get(`https://receipt-marketplace.propulsion-learn.ch/backend/api/products/market/?product=${id}/`)
         .then((response)=>{
             console.log('nomi', response.data)
@@ -40,17 +37,9 @@ function SingleProductPage() {
     }, [id])
 
     useEffect(() => {
-        if (!searchValue.trim()) {
-        setLoading3(false); // או להשאיר כ־true עד שהמשתמש יכניס משהו
-        return;
-      }
-            axios.get(`https://receipt-marketplace.propulsion-learn.ch/backend/api/supermarkets/?id=${searchValue}/`,
-            {
-      headers: {
-            Authorization: `Bearer ${localStorage.getItem("access_token")}`,      }
-    })
+            axios.get(`https://receipt-marketplace.propulsion-learn.ch/backend/api/products/market/?id=${searchValue}/`)
         .then((response)=>{
-            console.log('nomi', response.data)
+            console.log('productMarket', response.data)
             setSingleProductMarket(response.data)
             setLoading3(false);
         })
