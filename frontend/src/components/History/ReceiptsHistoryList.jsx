@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-const ReceiptHistoryList = ({ receipts = [] }) => {
+const ReceiptHistoryList = ({ receipts = [], lastReceiptRef }) => {
   const [openReceiptId, setOpenReceiptId] = useState(null);
   const [modalImageUrl, setModalImageUrl] = useState(null);
 

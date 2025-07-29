@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 
-const ProductRankingSection = ({ products = [] }) => {
+const ProductRankingSection = ({ products = [], lastItemRef}) => {
   const navigate = useNavigate();
 
   function getSavingPercentage(avg_price, lowest_price) {
@@ -19,7 +19,7 @@ const ProductRankingSection = ({ products = [] }) => {
   });
 
   return (
-    <>
+    <div className="pb-16">
       <ul className="list bg-base-200 rounded-box shadow-md">
         {/* Left Side - Product name and supermarket name */}
         {sortedProducts.map((product, index) => (
@@ -70,7 +70,7 @@ const ProductRankingSection = ({ products = [] }) => {
           </li>
         ))}
       </ul>
-    </>
+    </div>
   );
 };
 
