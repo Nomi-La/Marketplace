@@ -19,14 +19,14 @@ const ReceiptHistoryList = ({ receipts = [] }) => {
 
   return (
     <>
-      <ul className="list bg-base-100 rounded-box shadow-md">
+      <ul className="list bg-base-200 rounded-box shadow-md">
         {receipts.map((receipt) => {
           const isOpen = openReceiptId === receipt.id;
 
           return (
             <li
               key={receipt.id}
-              className="bg-base-100 relative border-b transition-all"
+              className="bg-base-100 relative rounded-box border border-base-300 transition-all m-1"
             >
               <div
                 onClick={() => toggleOpen(receipt.id)}
@@ -37,10 +37,10 @@ const ReceiptHistoryList = ({ receipts = [] }) => {
                 {/* LEFT PART */}
                 {isOpen ? (
                   <div className="text-left flex-cols space-y-2">
-                    <p className="text-blue-700 font-bold">
+                    <p className="text-base-content font-bold">
                       {receipt.supermarket}
                     </p>
-                    <p className="text-blue-500 font-semibold">
+                    <p className="text-base-content font-semibold">
                       {receipt.supermarket_data.address}
                     </p>
                     <div className="w-1/4 max-h-40 bg-black flex justify-center items-center rounded">
@@ -57,7 +57,7 @@ const ReceiptHistoryList = ({ receipts = [] }) => {
                   </div>
                 ) : (
                   <div className="flex-cols text-left space-y-2">
-                    <p className="text-blue-700 font-bold">
+                    <p className="text-base-content font-bold">
                       <span className="text-blue-500 font-semibold">
                         {receipt.id} <span></span>
                       </span>
