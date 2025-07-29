@@ -6,6 +6,7 @@ import {
   DocumentArrowUpIcon as UploadIcon,
   ChartBarIcon as ProductsRankIcon,
   CameraIcon,
+  ClockIcon as HistoryIcon,
 } from "@heroicons/react/24/outline";
 
 import historyIcon from "../../assets/icons/history.png";
@@ -64,10 +65,9 @@ function MainFooter() {
         to="/receipts/history"
         className="flex flex-col items-center text-xs"
       >
-        <img
-          src={historyIcon}
+        <HistoryIcon
           alt="Receipts-history"
-          className={`w-6 h-6 ${isActive("/receipts/history") ? "opacity-100" : "opacity-50"}`}
+          className={`w-6 h-6 text-neutral ${isActive("/receipts/history") ? "opacity-100" : "opacity-50"}`}
         />
         <span
           className={

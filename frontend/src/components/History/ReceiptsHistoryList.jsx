@@ -83,7 +83,7 @@ const ReceiptHistoryList = ({ receipts = [] }) => {
                         console.log("Navigating to:", receipt.id);
                         goToDetails(receipt.id);
                       }}
-                      className="inline-block px-3 py-1 text-sm font-semibold text-white bg-primary rounded hover:bg-primary-focus transition"
+                      className="inline-block px-3 py-1 text-sm font-semibold text-white bg-primary rounded-box hover:bg-primary-focus transition"
                     >
                       View Details
                     </button>
