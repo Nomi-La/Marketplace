@@ -53,6 +53,7 @@ class ProductMarketListCreateView(FilterMixin, ListCreateAPIView):
         'supermarket_id': 'supermarket__id',  # supermarket id -unique
     }
 
+
 class ProductMarketGetPatchDeleteView(RetrieveUpdateDestroyAPIView):
     queryset = ProductMarket.objects.all()
     serializer_class = ProductMarketSerializer
