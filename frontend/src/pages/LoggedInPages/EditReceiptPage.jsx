@@ -33,6 +33,7 @@ const EditReceiptPage = () => {
     const photoBlob = state?.photoBlob || null;
     const [confirmed, setConfirmed] = useState(false);
     const [errors, setErrors] = useState({});
+    const [generalError, setGeneralError] = useState(null);
 
     const updateGeneral = (field, value) => {
         setReceipt((prev) => ({ ...prev, [field]: value }));
@@ -149,6 +150,7 @@ const EditReceiptPage = () => {
     };
 
     const handleSubmit = async () => {
+        setGeneralError(null);
         try {
             const validationErrors = validateInputs();
             setErrors(validationErrors);
@@ -157,9 +159,6 @@ const EditReceiptPage = () => {
                 return;
             }
 
-            console.log("Submitting receipt:", receipt);
-
-            // 1) Validate the address
             const retailChainName =
                 receipt.supermarket?.retail_chain?.name || "";
             const retailChainId = receipt.supermarket?.retail_chain?.id;
@@ -171,121 +170,136 @@ const EditReceiptPage = () => {
                     supermarketName
                 );
 
-                if (addressResult && !addressResult.error) {
-                    console.log("Validated Address Result:", addressResult);
+                if (!addressResult || addressResult.error) {
+                    setErrors((prev) => ({
+                        ...prev,
+                        supermarketName:
+                            "Could not verify supermarket address.",
+                    }));
+                    setGeneralError("Address verification failed.");
+                    return;
+                }
 
-                    const formattedAddress = {
-                        street: addressResult.street || "",
-                        house_number: safeParseIntOrDefault(
-                            addressResult.houseNumber,
-                            1
-                        ),
-                        zip_code: addressResult.zipcode || "",
-                        city: addressResult.city || "",
-                        lat: addressResult.lat || "",
-                        lng: addressResult.lon || "",
-                    };
+                const formattedAddress = {
+                    street: addressResult.street || "",
+                    house_number: safeParseIntOrDefault(
+                        addressResult.houseNumber,
+                        1
+                    ),
+                    zip_code: addressResult.zipcode || "",
+                    city: addressResult.city || "",
+                    lat: addressResult.lat || "",
+                    lng: addressResult.lon || "",
+                };
 
-                    // 2) Get or create Supermarket. Get the ID back.
-                    const supermarketPayload = {
-                        name: supermarketName,
-                        retail_chain: retailChainId,
-                        address_create: formattedAddress,
-                    };
+                const supermarketPayload = {
+                    name: supermarketName,
+                    retail_chain: retailChainId,
+                    address_create: formattedAddress,
+                };
 
-                    const supermarketId = await getOrCreateSupermarket(
-                        supermarketPayload
+                const supermarketId = await getOrCreateSupermarket(
+                    supermarketPayload
+                );
+
+                if (!photoBlob) {
+                    setGeneralError("No photo available for this receipt.");
+                    return;
+                }
+
+                const uniqueFilename = `receipt_${uuidv4()}.jpg`;
+
+                const formData = new FormData();
+                formData.append("supermarket_id", supermarketId);
+                formData.append("total", receipt.total || 0);
+                formData.append(
+                    "receipt_date",
+                    receipt.receipt_date ||
+                        new Date().toISOString().split("T")[0]
+                );
+                formData.append("image", photoBlob, uniqueFilename);
+
+                let receiptId = null;
+
+                try {
+                    const response = await axiosInstance.post(
+                        "receipts/",
+                        formData,
+                        {
+                            headers: { "Content-Type": "multipart/form-data" },
+                        }
                     );
-                    console.log("Supermarket ID:", supermarketId);
+                    receiptId = response.data.id;
+                } catch (error) {
+                    if (
+                        error.response?.status === 400 &&
+                        Array.isArray(error.response?.data) &&
+                        error.response.data.some((msg) =>
+                            msg.toLowerCase().includes("receipt already exists")
+                        )
+                    ) {
+                        setGeneralError(
+                            "This receipt has already been created."
+                        );
+                    } else {
+                        setGeneralError("Failed to create the receipt.");
+                    }
+                    return;
+                }
 
-                    // 3) Generate a receipt.
-                    if (!photoBlob) {
-                        console.error(
-                            "No photo blob available for receipt image."
+                for (const product of receipt.products) {
+                    try {
+                        const productId = await getOrCreateProduct(
+                            product.name
+                        );
+                        const receiptProductPayload = {
+                            product_id: productId,
+                            amount: product.amount || 1,
+                            price: product.price || 0,
+                            discount: product.discount || 0,
+                            total_price: product.total_price || 0,
+                            receipt: receiptId,
+                        };
+
+                        await axiosInstance.post(
+                            "receipts/receipt-products/",
+                            receiptProductPayload
+                        );
+                    } catch (err) {
+                        try {
+                            await axiosInstance.delete(
+                                `receipts/${receiptId}/`
+                            );
+                        } catch (deleteErr) {
+                            console.error(
+                                "Failed to delete receipt after product error",
+                                deleteErr
+                            );
+                        }
+                        setGeneralError(
+                            `Failed to create product "${product.name}". Receipt was deleted.`
                         );
                         return;
                     }
-                    const uniqueFilename = `receipt_${uuidv4()}.jpg`;
-
-                    const formData = new FormData();
-                    formData.append("supermarket_id", supermarketId);
-                    formData.append("total", receipt.total || 0);
-                    formData.append(
-                        "receipt_date",
-                        receipt.receipt_date ||
-                            new Date().toISOString().split("T")[0]
-                    );
-                    formData.append("image", photoBlob, uniqueFilename);
-
-                    try {
-                        const response = await axiosInstance.post(
-                            "receipts/",
-                            formData,
-                            {
-                                headers: {
-                                    "Content-Type": "multipart/form-data",
-                                },
-                            }
-                        );
-
-                        console.log(
-                            "Receipt successfully created:",
-                            response.data
-                        );
-
-                        // 4) get or create all products and receipt products.
-                        const receiptId = response.data.id;
-
-                        for (const product of receipt.products) {
-                            try {
-                                const productId = await getOrCreateProduct(
-                                    product.name
-                                );
-
-                                const receiptProductPayload = {
-                                    product_id: productId,
-                                    amount: product.amount || 1,
-                                    price: product.price || 0,
-                                    discount: product.discount || 0,
-                                    total_price: product.total_price || 0,
-                                    receipt: receiptId,
-                                };
-
-                                await axiosInstance.post(
-                                    "receipts/receipt-products/",
-                                    receiptProductPayload
-                                );
-                                console.log(
-                                    `Product "${product.name}" linked to receipt.`
-                                );
-                            } catch (err) {
-                                console.error(
-                                    "Failed to create receipt-product for:",
-                                    product.name,
-                                    err
-                                );
-                            }
-                        }
-                    } catch (error) {
-                        console.error("Failed to submit receipt:", error);
-                    }
-
-                    // Here you can include `supermarketId` in the final payload if needed
-                    // e.g., send to a receipt POST endpoint
-                } else {
-                    console.warn("No valid address found.");
                 }
             } else {
-                console.warn("Missing retail chain or supermarket name.");
+                setGeneralError("Missing supermarket or retail chain name.");
             }
         } catch (err) {
-            console.error("Error during validation:", err);
+            console.error("Unexpected error during submission:", err);
+            setGeneralError("An unexpected error occurred.");
         }
     };
 
     return (
         <div className="p-4 max-w-md mx-auto space-y-6">
             <h2 className="text-xl font-semibold">Confirm Receipt</h2>
+
+            {generalError && (
+                <div className="text-red-500 text-sm text-center">
+                    {generalError}
+                </div>
+            )}
 
             <div className="space-y-2 bg-white p-4 rounded shadow">
                 <div>
