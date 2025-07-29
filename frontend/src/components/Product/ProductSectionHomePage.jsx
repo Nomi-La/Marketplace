@@ -57,6 +57,9 @@ const ProductSection = ({ products = [] }) => {
                 <div className="flex justify-between items-center">
                   <div className="text-sm text-base-content font-semibold">
                     Average: {product.avg_price} CHF
+                    <div className=" text-xs text-left mt-1 opacity-80">
+                      Price of {product.lowest_info.date}
+                    </div>
                   </div>
                   <div className="text-right space-y-1">
                     <div className="text-xl font-bold text-green-600">
