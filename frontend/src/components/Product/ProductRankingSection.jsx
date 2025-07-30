@@ -54,7 +54,7 @@ const ProductRankingSection = ({ products = [], lastItemRef }) => {
                 </div>
                 <div className="text-right">
                   <p className="stat-desc">Lowest price: </p>
-                  <p className="text-sm text-success font-semibold">
+                  <p className="text-sm text-accent font-semibold">
                     {product.lowest_price && !isNaN(product.lowest_price)
                       ? `${Number(product.lowest_price).toFixed(2)} CHF`
                       : "N/A"}
