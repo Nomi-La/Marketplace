@@ -1,12 +1,12 @@
-import { configureStore } from '@reduxjs/toolkit';
+import { configureStore } from "@reduxjs/toolkit";
 
 // reducers
-import authReducer from "./slices/authSlice"
+import authReducer from "./slices/authSlice";
 import receiptsReducer from "./slices/receiptsSlice";
-import productsReducer from "./slices/productsSlice"
-import receiptProductReducer from "./slices/receiptProductsSlice"
-import supermarketsReducer from "./slices/supermarketsSlice"
-
+import productsReducer from "./slices/productsSlice";
+import receiptProductReducer from "./slices/receiptProductsSlice";
+import supermarketsReducer from "./slices/supermarketsSlice";
+import productMarketsReducer from "./slices/productMarketSlice";
 
 export const store = configureStore({
   reducer: {
@@ -15,6 +15,6 @@ export const store = configureStore({
     products: productsReducer,
     receiptProducts: receiptProductReducer,
     supermarket: supermarketsReducer,
-
+    productMarkets: productMarketsReducer,
   },
 });

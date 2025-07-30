@@ -7,6 +7,7 @@ import { useDebounce } from "../../axiosRequest/useDebounce";
 import { fetchProducts } from "../../store/slices/productsSlice";
 
 function ProductsOfTheMoment() {
+  const [category, setCategory] = useState("");
   const dispatch = useDispatch();
   const { data, hasMore, currentPage, status, error } = useSelector(
     (state) => state.products
@@ -33,9 +34,14 @@ function ProductsOfTheMoment() {
 
   useEffect(() => {
     dispatch(
-      fetchProducts({ page: 1, append: false, searchTerm: debouncedSearch })
+      fetchProducts({
+        page: 1,
+        append: false,
+        searchTerm: debouncedSearch,
+        category,
+      })
     );
-  }, [dispatch, debouncedSearch]);
+  }, [dispatch, debouncedSearch, category]);
 
   /*   if (status === "loading")
     return <span className="loading loading-dots loading-xl"></span>;
@@ -46,8 +52,8 @@ function ProductsOfTheMoment() {
   console.log(products);
 
   return (
-    <div className="pb-16">
-      <div className="w-full h-full px-2 md:px-4 py-4 bg-base-200 rounded-b-box">
+    <div className="w-full h-full px-2 md:px-4 pt-4 bg-base-200 pb-16">
+      <div className="flex space-x-2">
         <input
           type="text"
           value={searchTerm}
@@ -55,20 +61,31 @@ function ProductsOfTheMoment() {
           placeholder="Search product name..."
           className="input input-bordered w-full max-w-xs mb-4"
         />
-        <ProductRankingSection products={products} lastItemRef={lastItemRef} />
-        {status === "loading" && hasMore && (
-          <div className="text-center text-xs text-gray-400 py-2">
-            Loading more deals...
-            <span className="loading loading-dots loading-xl"></span>
-          </div>
-        )}
-
-        {status === "failed" && (
-          <div className="text-center text-sm text-red-500 py-2">
-            Error: {error?.detail || "Something went wrong"}
-          </div>
-        )}
+        <select
+          value={category}
+          onChange={(e) => setCategory(e.target.value)}
+          className="select"
+        >
+          <option value="">All categories</option>
+          <option value="fruit">Fruit</option>
+          <option value="dairy">Dairy</option>
+          <option value="vegetable">Vegetable</option>
+          <option value="meat">Meat</option>
+        </select>
       </div>
+      <ProductRankingSection products={products} lastItemRef={lastItemRef} />
+      {status === "loading" && hasMore && (
+        <div className="text-center text-xs text-neutral py-2">
+          Loading more deals
+          <span className="loading loading-dots loading-xl"></span>
+        </div>
+      )}
+
+      {status === "failed" && (
+        <div className="text-center text-sm text-error py-2">
+          Error: {error?.detail || "Something went wrong"}
+        </div>
+      )}
     </div>
   );
 }
