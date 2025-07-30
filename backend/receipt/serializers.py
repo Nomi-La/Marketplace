@@ -45,9 +45,9 @@ class ReceiptProductSerializer(serializers.ModelSerializer):
     product = serializers.CharField(source='product.name', read_only=True)
     supermarket = SupermarketCustomSerializer(source='receipt.supermarket', read_only=True)
     product_id = serializers.PrimaryKeyRelatedField(source='product', queryset=Product.objects.all(), write_only=True)
-    receipt_id = serializers.PrimaryKeyRelatedField(queryset=Receipt.objects.all(), write_only=True)
+    receipt = serializers.PrimaryKeyRelatedField(queryset=Receipt.objects.all(), write_only=True)
     pricing = serializers.SerializerMethodField()
-    receipt = serializers.SerializerMethodField()
+    receipt_title = serializers.SerializerMethodField(source='receipt')
 
     class Meta:
         model = ReceiptProduct
@@ -82,7 +82,7 @@ class ReceiptProductSerializer(serializers.ModelSerializer):
             "total_price": obj.total_price
         }
 
-    def get_receipt(self, obj):
+    def get_receipt_title(self, obj):
         if hasattr(obj.receipt, 'parsed_date') and obj.receipt.parsed_date:
             date = obj.receipt.parsed_date.strftime("%d/%m/%Y")
         else:
