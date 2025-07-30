@@ -1,57 +1,24 @@
 import ProductRankingSection from "../../components/Product/ProductRankingSection";
-
 import { useDispatch, useSelector } from "react-redux";
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect } from "react";
 
 import { useDebounce } from "../../axiosRequest/useDebounce";
 import { fetchProducts } from "../../store/slices/productsSlice";
-
 import { categories } from "../../utils/categories";
 
 function ProductsOfTheMoment() {
-  const [category, setCategory] = useState("");
   const dispatch = useDispatch();
-  const { data, hasMore, currentPage, status, error } = useSelector(
-    (state) => state.products
-  );
-  const observer = useRef();
+  const { data, status, error } = useSelector((state) => state.products);
+  const [category, setCategory] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
+
   const debouncedSearch = useDebounce(searchTerm, 400);
 
-  const lastItemRef = useCallback(
-    (node) => {
-      if (status === "loading" || !hasMore) return;
-      if (observer.current) observer.current.disconnect();
-
-      observer.current = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting && hasMore) {
-          dispatch(fetchProducts({ page: currentPage + 1, append: true }));
-        }
-      });
-
-      if (node) observer.current.observe(node);
-    },
-    [status, hasMore, currentPage, dispatch]
-  );
-
   useEffect(() => {
-    dispatch(
-      fetchProducts({
-        page: 1,
-        append: false,
-        searchTerm: debouncedSearch,
-        category,
-      })
-    );
-  }, [dispatch, debouncedSearch, category]);
+    dispatch(fetchProducts({ category, searchTerm: debouncedSearch }));
+  }, [dispatch, category, debouncedSearch]);
 
-  /*   if (status === "loading")
-    return <span className="loading loading-dots loading-xl"></span>;
-*/
-
-  if (status === "failed") return <p>Error {error.detail}</p>;
-  let products = data.results;
-  console.log(products);
+  if (status === "failed") return <p>Error: {error?.detail}</p>;
 
   return (
     <div className="pb-16">
@@ -112,11 +79,11 @@ function ProductsOfTheMoment() {
           </div>
         </div>
 
-        <ProductRankingSection products={products} lastItemRef={lastItemRef} />
-        {status === "loading" && hasMore && (
-          <div className="text-center text-xs text-neutral py-2">
-            Loading more deals
-            <span className="loading loading-dots loading-xl"></span>
+        <ProductRankingSection products={data.results} />
+        {status === "loading" && (
+          <div className="text-center text-sm text-neutral py-4">
+            Loading best deals...
+            <span className="loading loading-dots loading-sm ml-2" />
           </div>
         )}
 

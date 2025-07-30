@@ -8,7 +8,7 @@ export const fetchProducts = createAsyncThunk(
 
     try {
       const offset = (page - 1) * 10;
-      const params = new URLSearchParams({ limit: 10, offset });
+      const params = new URLSearchParams({ limit: 50, offset });
 
       if (searchTerm) params.append("name", searchTerm);
       if (category) params.append("category", category); // ✅ aggiunto
