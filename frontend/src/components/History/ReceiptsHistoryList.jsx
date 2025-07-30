@@ -59,9 +59,6 @@ const ReceiptHistoryList = ({ receipts = [], lastReceiptRef }) => {
                 ) : (
                   <div className="flex-cols text-left space-y-2">
                     <p className="text-base-content font-bold">
-                      <span className="text-base-content font-semibold">
-                        {receipt.id} <span></span>
-                      </span>
                       {receipt.supermarket}{" "}
                     </p>
                   </div>
