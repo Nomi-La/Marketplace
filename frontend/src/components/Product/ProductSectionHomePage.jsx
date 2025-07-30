@@ -19,7 +19,7 @@ const ProductSection = ({ products = [] }) => {
     .slice(0, 3);
 
   return (
-    <div className="bg-base-200 rounded-b-box m-0 py-4">
+    <div className="bg-base-200 rounded-box m-0 py-4">
       <fieldset className="my-4 border-none p-0">
         <legend className="text-lg font-semibold text-base-content px-2">
           <Link to="/products/of-the-moment/" className="hover:underline">
@@ -41,11 +41,11 @@ const ProductSection = ({ products = [] }) => {
             >
               <div className="card-body p-4">
                 {/* Product title */}
-                <h3 className="text-left text-xl font-semibold text-primary capitalize">
-                  {product.name}
-                </h3>
-                <div>
-                  <h4 className="text-3xl font-bold">
+                <div className="flex items-center justify-between w-full">
+                  <h3 className="text-left text-xl font-semibold text-primary capitalize">
+                    {product.name}
+                  </h3>
+                  <h4 className="text-2xl font-bold">
                     {index === 0 && "🥇"}
                     {index === 1 && "🥈"}
                     {index === 2 && "🥉"}

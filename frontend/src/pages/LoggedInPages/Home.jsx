@@ -8,6 +8,18 @@ import { fetchReceipts } from "../../store/slices/receiptsSlice";
 
 const Home = () => {
   const dispatch = useDispatch();
+
+  const { user: reduxUser } = useSelector((state) => state.auth);
+  const storedUser = JSON.parse(localStorage.getItem("user"));
+
+  const user = reduxUser || storedUser;
+
+  const name = user?.first_name?.[0]
+    ? user.first_name.charAt(0).toUpperCase() + user.first_name.slice(1)
+    : user?.username?.[0]
+      ? user.username.charAt(0).toUpperCase() + user.username.slice(1)
+      : "You";
+
   const {
     data: productsData,
     status: productsStatus,
@@ -18,7 +30,6 @@ const Home = () => {
     status: receiptsStatus,
     error: receiptsError,
   } = useSelector((state) => state.receipts);
-
 
   useEffect(() => {
     if (productsStatus === "idle" && receiptsStatus == "idle") {
@@ -45,10 +56,15 @@ const Home = () => {
   console.log("Products: ", products);
   console.log("Receipts: ", receipts);
 
-
   return (
     <div className="h-full w-full flex flex-col space-y-10 bg-base-100 pb-16">
-      
+      <div className="bg-base-200 rounded-b-box m-0 py-4 px-2">
+        <div className="card bg-base-100 shadow-md border border-base-300 p-2">
+          <p className="text-md font-bold">Hey, {name}!</p>
+          <p className="text-md">Ready to find the best Deals?</p>
+        </div>
+      </div>
+      <div className="divider" />
       <ProductSection products={products} />
       <div className="divider" />
       <HistorySection receipts={receipts} />

@@ -103,7 +103,7 @@ function ProductDetail({ product, productMarket }) {
                   {product.highest_info.price} CHF
                 </p>
                 {product.highest_info.discount && (
-                  <p className="discount text-error">discount</p>
+                  <p className="discount text-error">Discount</p>
                 )}
                 <div className="stat-desc">{product.highest_info.date}</div>
               </div>
@@ -192,7 +192,7 @@ function ProductDetail({ product, productMarket }) {
               {searchResults.map((market) => (
                 <div
                   key={market.id}
-                  className="border-t border-b border-[lightgray] p-[15px_10px] my-[15px] w-full rounded-md bg-base-100 shadow"
+                  className="border-t border-[lightgray] p-[15px_10px] my-[15px] w-full rounded-md bg-base-100"
                 >
                   <div className="mb-2">
                     <h3 className="text-lg font-semibold">
@@ -203,22 +203,24 @@ function ProductDetail({ product, productMarket }) {
                     </p>
                   </div>
 
-                  <div className="bottom-result grid grid-cols-[70%_30%] m-4 gap-2">
+                  <div className="bottom-result grid grid-cols-[80%_20%] m-4 gap-2">
                     <div className="right-sec text-left">
-                      <p className="text-neutral">Latest price: </p>
-                      <b className="text-error">{market.price} CHF</b>
+                      <p className="stat-title text-neutral">Latest price: </p>
+                      <p className="stat-value text-error text-lg">
+                        {market.price} CHF
+                      </p>
                       <p className="text-error">
                         {market.discount ? "Discount!" : "No discount"}
                       </p>
-                      <p className="text-[small] text-neutral">{market.date}</p>
+                      <div className="stat-desc">{market.date}</div>
                       <p className="text-error text-xs mt-1">
                         {Number(market.price - product.avg_price).toFixed(2)}{" "}
                         CHF
                         {Number(product.avg_price) > Number(market.price)
                           ? " cheaper "
                           : Number(product.avg_price) < Number(market.price)
-                          ? " more expensive "
-                          : " equal "}
+                            ? " more expensive "
+                            : " equal "}
                         than average
                       </p>
                     </div>
