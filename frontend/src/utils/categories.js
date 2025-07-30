@@ -1,0 +1,17 @@
+export const categories = [
+    "Fruits & vegetables",
+    "Meat & fish",
+    "Dairy, eggs & fresh convenience food",
+    "Bread, pastries & breakfast",
+    "Pasta, condiments & canned food",
+    "Snacks & sweets",
+    "Frozen food",
+    "Drinks, coffee & tea",
+    "Wine, beer & spirits",
+    "Drugstore & cosmetics",
+    "Laundry & cleaning",
+    "Baby & kids",
+    "Pets",
+    "Household & living",
+    "Clothing & accessories",
+  ];
