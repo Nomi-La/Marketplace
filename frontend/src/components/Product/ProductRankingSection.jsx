@@ -1,7 +1,6 @@
 import { useNavigate } from "react-router-dom";
 
-
-const ProductRankingSection = ({ products = [], lastItemRef }) => {
+const ProductRankingSection = ({ products = [] }) => {
   const navigate = useNavigate();
 
   function getSavingPercentage(avg_price, lowest_price) {
@@ -26,7 +25,7 @@ const ProductRankingSection = ({ products = [], lastItemRef }) => {
         <li
           className="list-row bg-base-100 m-1 shadow-md p-3"
           key={product.id}
-          ref={index === sortedProducts.length - 1 ? lastItemRef : null}
+          /* ref={index === sortedProducts.length - 1 ? lastItemRef : null} */
         >
           <div
             className="list-col-grow text-left cursor-pointer hover:bg-base-200 p-2 rounded"
