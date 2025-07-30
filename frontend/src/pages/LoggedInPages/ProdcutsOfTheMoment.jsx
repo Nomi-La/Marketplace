@@ -1,7 +1,7 @@
 import ProductRankingSection from "../../components/Product/ProductRankingSection";
 
 import { useDispatch, useSelector } from "react-redux";
-import { useState,useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 
 import { useDebounce } from "../../axiosRequest/useDebounce";
 import { fetchProducts } from "../../store/slices/productsSlice";
@@ -46,27 +46,29 @@ function ProductsOfTheMoment() {
   console.log(products);
 
   return (
-    <div className="w-full h-full px-2 md:px-4 pt-4">
-      <input
-        type="text"
-        value={searchTerm}
-        onChange={(e) => setSearchTerm(e.target.value)}
-        placeholder="Search product name..."
-        className="input input-bordered w-full max-w-xs mb-4"
-      />
-      <ProductRankingSection products={products} lastItemRef={lastItemRef} />
-      {status === "loading" && hasMore && (
-        <div className="text-center text-xs text-gray-400 py-2">
-          Loading more deals...
-          <span className="loading loading-dots loading-xl"></span>
-        </div>
-      )}
+    <div className="pb-16">
+      <div className="w-full h-full px-2 md:px-4 py-4 bg-base-200 rounded-b-box">
+        <input
+          type="text"
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          placeholder="Search product name..."
+          className="input input-bordered w-full max-w-xs mb-4"
+        />
+        <ProductRankingSection products={products} lastItemRef={lastItemRef} />
+        {status === "loading" && hasMore && (
+          <div className="text-center text-xs text-gray-400 py-2">
+            Loading more deals...
+            <span className="loading loading-dots loading-xl"></span>
+          </div>
+        )}
 
-      {status === "failed" && (
-        <div className="text-center text-sm text-red-500 py-2">
-          Error: {error?.detail || "Something went wrong"}
-        </div>
-      )}
+        {status === "failed" && (
+          <div className="text-center text-sm text-red-500 py-2">
+            Error: {error?.detail || "Something went wrong"}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

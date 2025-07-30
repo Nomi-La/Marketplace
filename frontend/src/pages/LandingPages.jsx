@@ -45,7 +45,7 @@ const LandingPage = () => {
             <h3 className="font-semibold text-xl mb-2">
               Scan & Store Receipts
             </h3>
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-neutral">
               Take a photo or upload your receipt to extract product data and
               store it securely.
             </p>
@@ -58,7 +58,7 @@ const LandingPage = () => {
             <h3 className="font-semibold text-xl mb-2">
               Track & Compare Prices
             </h3>
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-neutral">
               View average market prices, see your savings, and discover where
               to shop smarter.
             </p>

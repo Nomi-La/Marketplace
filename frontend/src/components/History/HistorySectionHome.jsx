@@ -6,9 +6,9 @@ const HistorySection = ({ receipts = [] }) => {
     .slice(0, 3);
 
   return (
-    <div className="bg-base-200 rounded-box m-0">
+    <div className="bg-base-200 rounded-box m-0 py-6">
       {/* Section header */}
-      <fieldset className="mb-6 mt-6 bg-base-200 border-none p-0">
+      <fieldset className="my-4  bg-base-200 border-none p-0">
         <legend className="text-lg font-semibold text-base-content px-2">
           <Link to="/receipts/history" className="hover:underline">
             History

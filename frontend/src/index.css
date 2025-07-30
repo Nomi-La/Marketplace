@@ -52,15 +52,15 @@
   --color-secondary-content: oklch(44% 0.043 257.281);
   --color-accent: oklch(62% 0.194 149.214);
   --color-accent-content: oklch(70% 0.04 256.788);
-  --color-neutral: oklch(74% 0.16 232.661);
-  --color-neutral-content: oklch(98% 0.007 247.896);
+  --color-neutral: oklch(87% 0.01 258.338);
+  --color-neutral-content: oklch(21% 0.034 264.665);
   --color-info: oklch(55% 0.165 254.624);
   --color-info-content: oklch(15% 0.091 267.935);
   --color-success: oklch(58% 0.209 151.711);
   --color-success-content: oklch(15% 0.065 152.934);
   --color-warning: oklch(60% 0.189 84.429);
   --color-warning-content: oklch(16% 0.077 45.635);
-  --color-error: oklch(50% 0.237 25.331);
+  --color-error: oklch(70% 0.213 47.604);
   --color-error-content: oklch(15% 0.092 26.042);
   --radius-selector: 0.5rem;
   --radius-field: 2rem;

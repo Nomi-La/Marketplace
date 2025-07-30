@@ -1,11 +1,12 @@
 import { useLocation } from "react-router-dom";
 import { useState } from "react";
-import { X } from "lucide-react";
 import { validateSupermarketAddress } from "../../utils/validateAdress";
 import { getOrCreateSupermarket } from "../../utils/getOrCreateSupermarket";
 import { getOrCreateProduct } from "../../utils/getOrCreateProduct";
 import { v4 as uuidv4 } from "uuid";
 import axiosInstance from "../../axiosRequest/axiosInstance";
+
+import { XCircleIcon } from "@heroicons/react/24/solid";
 
 const categories = [
   "Fruits & vegetables",
@@ -271,11 +272,11 @@ const EditReceiptPage = () => {
 
   return (
     <div className="pb-16">
-      <div className="p-4 max-w-md mx-auto space-y-6 bg-base-200">
+      <div className="p-4 max-w-md mx-auto space-y-6 bg-base-200 rounded-b-box">
         <h2 className="text-xl font-semibold">Confirm Receipt</h2>
 
         {generalError && (
-          <div className="text-red-500 text-sm text-center">{generalError}</div>
+          <div className="text-error text-sm text-center">{generalError}</div>
         )}
 
         <div className="space-y-2 bg-base-100 p-4 rounded-box shadow">
@@ -290,7 +291,7 @@ const EditReceiptPage = () => {
             <label className="label text-sm">Supermarket Name</label>
             <input
               className={`input input-bordered w-full ${
-                errors.supermarketName ? "border-red-500" : ""
+                errors.supermarketName ? "border-error" : ""
               }`}
               value={receipt.supermarket?.name || ""}
               onChange={(e) => {
@@ -302,7 +303,7 @@ const EditReceiptPage = () => {
               }}
             />
             {errors.supermarketName && (
-              <p className="text-sm text-red-500 mt-1">
+              <p className="text-sm text-error mt-1">
                 {errors.supermarketName}
               </p>
             )}
@@ -313,7 +314,7 @@ const EditReceiptPage = () => {
             <input
               type="date"
               className={`input input-bordered w-full ${
-                errors.receiptDate ? "border-red-500" : ""
+                errors.receiptDate ? "border-error" : ""
               }`}
               value={receipt.receipt_date || ""}
               onChange={(e) => {
@@ -325,7 +326,7 @@ const EditReceiptPage = () => {
               }}
             />
             {errors.receiptDate && (
-              <p className="text-sm text-red-500 mt-1">{errors.receiptDate}</p>
+              <p className="text-sm text-error mt-1">{errors.receiptDate}</p>
             )}
           </div>
 
@@ -335,7 +336,7 @@ const EditReceiptPage = () => {
               type="number"
               step="0.01"
               className={`input input-bordered w-full ${
-                errors.total ? "border-red-500" : ""
+                errors.total ? "border-error" : ""
               }`}
               value={receipt.total || ""}
               onChange={(e) => {
@@ -344,7 +345,7 @@ const EditReceiptPage = () => {
               }}
             />
             {errors.total && (
-              <p className="text-sm text-red-500 mt-1">{errors.total}</p>
+              <p className="text-sm text-error mt-1">{errors.total}</p>
             )}
           </div>
         </div>
@@ -357,17 +358,17 @@ const EditReceiptPage = () => {
               className="relative bg-base-100 p-3 rounded-box shadow space-y-2 mb-4"
             >
               <button
-                className="absolute top-2 right-2 text-red-500 hover:text-red-700"
+                className="absolute top-2 right-2 text-error hover:text-red-700"
                 onClick={() => deleteProduct(i)}
               >
-                <X size={25} />
+                <XCircleIcon className="h-6 w-6 text-error" />
               </button>
 
               <div>
-                <label className="label text-sm">Product Name</label>
+                <label className="label text-sm pt-4">Product Name</label>
                 <input
                   className={`input input-bordered w-full ${
-                    errors[`product_${i}`]?.name ? "border-red-500" : ""
+                    errors[`product_${i}`]?.name ? "border-error" : ""
                   }`}
                   value={product.name || ""}
                   onChange={(e) => {
@@ -382,7 +383,7 @@ const EditReceiptPage = () => {
                   }}
                 />
                 {errors[`product_${i}`]?.name && (
-                  <p className="text-sm text-red-500 mt-1">
+                  <p className="text-sm text-error mt-1">
                     {errors[`product_${i}`].name}
                   </p>
                 )}
@@ -392,7 +393,7 @@ const EditReceiptPage = () => {
                 <label className="label text-sm">Category</label>
                 <select
                   className={`select select-bordered w-full ${
-                    errors[`product_${i}`]?.category ? "border-red-500" : ""
+                    errors[`product_${i}`]?.category ? "border-error" : ""
                   }`}
                   value={product.category || ""}
                   onChange={(e) => {
@@ -414,7 +415,7 @@ const EditReceiptPage = () => {
                   ))}
                 </select>
                 {errors[`product_${i}`]?.category && (
-                  <p className="text-sm text-red-500 mt-1">
+                  <p className="text-sm text-error mt-1">
                     {errors[`product_${i}`].category}
                   </p>
                 )}
@@ -425,7 +426,7 @@ const EditReceiptPage = () => {
                 <input
                   type="number"
                   className={`input input-bordered w-full ${
-                    errors[`product_${i}`]?.amount ? "border-red-500" : ""
+                    errors[`product_${i}`]?.amount ? "border-error" : ""
                   }`}
                   value={product.amount}
                   onChange={(e) => {
@@ -440,7 +441,7 @@ const EditReceiptPage = () => {
                   }}
                 />
                 {errors[`product_${i}`]?.amount && (
-                  <p className="text-sm text-red-500 mt-1">
+                  <p className="text-sm text-error mt-1">
                     {errors[`product_${i}`].amount}
                   </p>
                 )}
@@ -452,7 +453,7 @@ const EditReceiptPage = () => {
                   type="number"
                   step="0.01"
                   className={`input input-bordered w-full ${
-                    errors[`product_${i}`]?.price ? "border-red-500" : ""
+                    errors[`product_${i}`]?.price ? "border-error" : ""
                   }`}
                   value={product.price}
                   onChange={(e) => {
@@ -467,7 +468,7 @@ const EditReceiptPage = () => {
                   }}
                 />
                 {errors[`product_${i}`]?.price && (
-                  <p className="text-sm text-red-500 mt-1">
+                  <p className="text-sm text-error mt-1">
                     {errors[`product_${i}`].price}
                   </p>
                 )}
@@ -492,7 +493,7 @@ const EditReceiptPage = () => {
                   type="number"
                   step="0.01"
                   className={`input input-bordered w-full ${
-                    errors[`product_${i}`]?.total_price ? "border-red-500" : ""
+                    errors[`product_${i}`]?.total_price ? "border-error" : ""
                   }`}
                   value={product.total_price || ""}
                   onChange={(e) => {
@@ -507,7 +508,7 @@ const EditReceiptPage = () => {
                   }}
                 />
                 {errors[`product_${i}`]?.total_price && (
-                  <p className="text-sm text-red-500 mt-1">
+                  <p className="text-sm text-error mt-1">
                     {errors[`product_${i}`].total_price}
                   </p>
                 )}

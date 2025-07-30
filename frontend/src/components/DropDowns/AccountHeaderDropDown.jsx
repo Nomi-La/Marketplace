@@ -85,8 +85,8 @@ const AccountHeaderDropDown = () => {
               onClick={() => handleLogout()}
               className="flex items-center justify-between w-full gap-2"
             >
-              <LogoutIcon alt="Logout" className="w-6 h-6 text-red-400" />
-              <span className="text-red-400">Logout</span>
+              <LogoutIcon alt="Logout" className="w-6 h-6 text-error" />
+              <span className="text-error">Logout</span>
             </button>
           </li>
         </ul>

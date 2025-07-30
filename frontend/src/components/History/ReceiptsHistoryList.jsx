@@ -19,19 +19,19 @@ const ReceiptHistoryList = ({ receipts = [], lastReceiptRef }) => {
 
   return (
     <div className="pb-16">
-      <ul className="list bg-base-200 rounded-b-box shadow-md">
+      <ul className="list bg-base-200 rounded-b-box shadow-md px-2">
         {receipts.map((receipt, index) => {
           const isOpen = openReceiptId === receipt.id;
 
           return (
             <li
               key={receipt.id}
-              className="bg-base-100 relative rounded-box border border-base-300 transition-all m-1"
+              className="bg-base-100 relative rounded-box border border-base-300 transition-all my-1"
               ref={index === receipts.length - 1 ? lastReceiptRef : null}
             >
               <div
                 onClick={() => toggleOpen(receipt.id)}
-                className={`flex justify-between items-start p-3 overflow-hidden transition-all duration-500 ease-in-out ${
+                className={`flex justify-between items-center p-3 overflow-hidden transition-all duration-500 ease-in-out ${
                   isOpen ? "max-h-[800px] opacity-100" : ""
                 }`}
               >
@@ -84,7 +84,7 @@ const ReceiptHistoryList = ({ receipts = [], lastReceiptRef }) => {
                         console.log("Navigating to:", receipt.id);
                         goToDetails(receipt.id);
                       }}
-                      className="inline-block px-3 py-1 text-sm font-semibold text-white bg-primary rounded-box hover:bg-primary-focus transition"
+                      className="btn btn-sm text-primary-content bg-primary hover:bg-primary-focus transition"
                     >
                       View Details
                     </button>
