@@ -1,13 +1,22 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
-import { searchProductMarketsBySupermarket } from "../../store/slices/productMarketSlice";
+import {
+  searchProductMarketsBySupermarket,
+  resetSearch,
+} from "../../store/slices/productMarketSlice";
+import { useEffect } from "react";
 
 function ProductDetail({ product, productMarket }) {
   const dispatch = useDispatch();
   const { searchResults, searchStatus } = useSelector(
     (state) => state.productMarkets
   );
+
+  useEffect(() => {
+    dispatch(resetSearch());
+    setSearchValue("");
+  }, [product?.id, dispatch]);
 
   const [searchValue, setSearchValue] = useState("");
 
@@ -194,8 +203,8 @@ function ProductDetail({ product, productMarket }) {
                         {Number(product.avg_price) > Number(market.price)
                           ? " cheaper "
                           : Number(product.avg_price) < Number(market.price)
-                            ? " more expensive "
-                            : " equal "}
+                          ? " more expensive "
+                          : " equal "}
                         than average
                       </p>
                     </div>

@@ -49,7 +49,13 @@ const productMarketsSlice = createSlice({
     searchStatus: "idle",
     error: null,
   },
-  reducers: {},
+  reducers: {
+    resetSearch: (state) => {
+      state.searchResults = [];
+      state.searchStatus = "idle";
+      state.error = null;
+    },
+  },
   extraReducers: (builder) => {
     builder
       .addCase(fetchProductMarketsByProductId.pending, (state) => {
@@ -77,5 +83,5 @@ const productMarketsSlice = createSlice({
       });
   },
 });
-
+export const { resetSearch } = productMarketsSlice.actions;
 export default productMarketsSlice.reducer;

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+
 const ReceiptForm = ({ receipt = [], products, lastProductRef }) => {
   const navigate = useNavigate();
   const [modalImageUrl, setModalImageUrl] = useState(null);
@@ -83,7 +84,7 @@ const ReceiptForm = ({ receipt = [], products, lastProductRef }) => {
                       {String(index + 1).padStart(2, "0")}
                     </td>
                     <td className="text-left relative">
-                      <div className="dropdown ml-2 inline-block">
+                      <div className="dropdown dropdown-top  ml-2 inline-block">
                         <div
                           tabIndex={0}
                           role="button"
@@ -122,7 +123,9 @@ const ReceiptForm = ({ receipt = [], products, lastProductRef }) => {
                           </p>
                           <button
                             className="btn btn-sm btn-outline w-full"
-                            onClick={() => navigate(`/products/${p.id}`)}
+                            onClick={() =>
+                              navigate(`/products/${p.product_info.id}`)
+                            }
                           >
                             View Product
                           </button>
@@ -131,7 +134,7 @@ const ReceiptForm = ({ receipt = [], products, lastProductRef }) => {
                     </td>
                     <td className="text-right">{p.unit_price} CHF</td>
                     <td className="text-center">
-                      <div className="dropdown dropdown-left">
+                      <div className="dropdown dropdown-left dropdown-end">
                         <div
                           tabIndex={0}
                           role="button"
@@ -172,12 +175,12 @@ const ReceiptForm = ({ receipt = [], products, lastProductRef }) => {
                             {score < 0.6
                               ? "Excellent deal!"
                               : score < 0.8
-                                ? "Good price."
-                                : score <= 1.0
-                                  ? "About market average."
-                                  : score <= 1.2
-                                    ? "Slightly overpriced."
-                                    : "Expensive!"}
+                              ? "Good price."
+                              : score <= 1.0
+                              ? "About market average."
+                              : score <= 1.2
+                              ? "Slightly overpriced."
+                              : "Expensive!"}
                           </p>
                         </div>
                       </div>
