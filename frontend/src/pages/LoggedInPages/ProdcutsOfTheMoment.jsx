@@ -53,7 +53,7 @@ function ProductsOfTheMoment() {
 
   return (
     <div className="w-full h-full px-2 md:px-4 pt-4">
-      <div className="flex">
+      <div className="flex space-x-2">
         <input
           type="text"
           value={searchTerm}
