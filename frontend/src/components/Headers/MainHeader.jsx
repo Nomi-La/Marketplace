@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import AccountHeaderDropDown from "../DropDowns/AccountHeaderDropDown";
 
-import { ArrowLeftCircleIcon as BackIcon } from "@heroicons/react/24/outline";
+import { ArrowLeftCircleIcon as BackIcon } from "@heroicons/react/24/solid";
 
 function MainHeader({ title }) {
   const navigate = useNavigate();

@@ -62,7 +62,7 @@ const SingleReceiptPage = () => {
         lastProductRef={lastProductRef}
       />
       {status === "loading" && hasMore && (
-        <div className="text-center text-sm text-gray-500 my-4">
+        <div className="text-center text-sm text-neutral my-4">
           Loading more products...
         </div>
       )}
