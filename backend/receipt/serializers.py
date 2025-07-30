@@ -82,7 +82,7 @@ class ReceiptProductSerializer(serializers.ModelSerializer):
             "total_price": obj.total_price
         }
 
-    def get_receipt(self, obj):
+    def get_receipt_title(self, obj):
         if hasattr(obj.receipt, 'parsed_date') and obj.receipt.parsed_date:
             date = obj.receipt.parsed_date.strftime("%d/%m/%Y")
         else:
