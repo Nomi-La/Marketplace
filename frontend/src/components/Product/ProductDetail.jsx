@@ -1,13 +1,16 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
 import {
   searchProductMarketsBySupermarket,
   resetSearch,
 } from "../../store/slices/productMarketSlice";
 import { useEffect } from "react";
+import { ArrowLeftCircleIcon } from "@heroicons/react/24/solid";
 
 function ProductDetail({ product, productMarket }) {
+  const navigate = useNavigate();
   const dispatch = useDispatch();
   const { searchResults, searchStatus } = useSelector(
     (state) => state.productMarkets
@@ -35,6 +38,10 @@ function ProductDetail({ product, productMarket }) {
   return (
     <div className="mb-16">
       <div className="space-y-2 bg-base-200 rounded-b-box p-2">
+        <button onClick={() => navigate(-1)} className="flex">
+          <ArrowLeftCircleIcon className="h-8 w-8" />
+        </button>
+
         {/* 1. Product Header */}
         <div className="card bg-base-100 shadow-sm">
           <div className="card-body text-center">

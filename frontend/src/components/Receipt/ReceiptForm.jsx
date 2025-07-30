@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-
+import { ArrowLeftCircleIcon } from "@heroicons/react/24/solid";
 
 const ReceiptForm = ({ receipt = [], products, lastProductRef }) => {
   const navigate = useNavigate();
@@ -12,7 +12,12 @@ const ReceiptForm = ({ receipt = [], products, lastProductRef }) => {
   return (
     <div className="pb-16">
       <div className="max-w-md mx-auto space-y-6 p-2 bg-base-200 pt-4 rounded-b-box">
-        <h2 className="text-xl font-semibold text-center">Receipt Details</h2>
+        <div className="relative flex items-center justify-center w-full">
+          <button onClick={() => navigate(-1)} className="absolute left-0">
+            <ArrowLeftCircleIcon className="h-8 w-8" />
+          </button>
+          <h2 className="text-xl font-semibold text-center">Receipt Details</h2>
+        </div>
 
         {/* Extracted Info */}
         <div className="space-y-2 bg-base-100 p-4 rounded-box shadow">
@@ -175,12 +180,12 @@ const ReceiptForm = ({ receipt = [], products, lastProductRef }) => {
                             {score < 0.6
                               ? "Excellent deal!"
                               : score < 0.8
-                              ? "Good price."
-                              : score <= 1.0
-                              ? "About market average."
-                              : score <= 1.2
-                              ? "Slightly overpriced."
-                              : "Expensive!"}
+                                ? "Good price."
+                                : score <= 1.0
+                                  ? "About market average."
+                                  : score <= 1.2
+                                    ? "Slightly overpriced."
+                                    : "Expensive!"}
                           </p>
                         </div>
                       </div>
