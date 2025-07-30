@@ -45,9 +45,9 @@ class ReceiptProductSerializer(serializers.ModelSerializer):
     product = serializers.CharField(source='product.name', read_only=True)
     supermarket = SupermarketCustomSerializer(source='receipt.supermarket', read_only=True)
     product_id = serializers.PrimaryKeyRelatedField(source='product', queryset=Product.objects.all(), write_only=True)
-    receipt_id = serializers.PrimaryKeyRelatedField(queryset=Receipt.objects.all(), write_only=True)
+    receipt = serializers.PrimaryKeyRelatedField(queryset=Receipt.objects.all(), write_only=True)
     pricing = serializers.SerializerMethodField()
-    receipt = serializers.SerializerMethodField()
+    receipt_title = serializers.SerializerMethodField(source='receipt')
 
     class Meta:
         model = ReceiptProduct
