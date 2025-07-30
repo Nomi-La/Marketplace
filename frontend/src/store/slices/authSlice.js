@@ -32,6 +32,10 @@ const authSlice = createSlice({
       localStorage.removeItem("access");
       localStorage.removeItem("refresh");
     },
+    resetAuthError: (state) => {
+      state.error = null;
+      state.status = "idle";
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -56,5 +60,5 @@ const authSlice = createSlice({
   },
 });
 
-export const { logout } = authSlice.actions;
+export const { logout, resetAuthError } = authSlice.actions;
 export default authSlice.reducer;
