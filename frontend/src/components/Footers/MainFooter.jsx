@@ -9,8 +9,6 @@ import {
   ClockIcon as HistoryIcon,
 } from "@heroicons/react/24/outline";
 
-import historyIcon from "../../assets/icons/history.png";
-
 function MainFooter() {
   const location = useLocation();
 
@@ -22,7 +20,7 @@ function MainFooter() {
       <Link to="/home" className="flex flex-col items-center text-xs">
         <HomeIcon
           alt="Home"
-          className={`w-6 h-6 text-neutral ${isActive("/home") ? "opacity-100" : "opacity-50"}`}
+          className={`w-6 h-6 text-primary ${isActive("/home") ? "opacity-100" : "opacity-50"}`}
         />
         <span
           className={isActive("/home") ? "text-base-content" : "text-neutral"}
@@ -40,12 +38,12 @@ function MainFooter() {
       >
         <ProductsRankIcon
           alt="Product-of-the-moment"
-          className={`w-6 h-6 text-neutral ${isActive("/products/of-the-moment") ? "opacity-100" : "opacity-50"}`}
+          className={`w-6 h-6 text-primary ${isActive("/products/of-the-moment") ? "opacity-100" : "opacity-50"}`}
         />
         <span
           className={
             isActive("/products/of-the-moment")
-              ? "text-base-content"
+              ? "text-primary"
               : "text-neutral"
           }
         >
@@ -67,11 +65,11 @@ function MainFooter() {
       >
         <HistoryIcon
           alt="Receipts-history"
-          className={`w-6 h-6 text-neutral ${isActive("/receipts/history") ? "opacity-100" : "opacity-50"}`}
+          className={`w-6 h-6 text-primary ${isActive("/receipts/history") ? "opacity-100" : "opacity-50"}`}
         />
         <span
           className={
-            isActive("/receipts/history") ? "text-base-content" : "text-neutral"
+            isActive("/receipts/history") ? "text-primary" : "text-neutral"
           }
         >
           Receipts
@@ -82,12 +80,10 @@ function MainFooter() {
       <Link to="/upload-file" className="flex flex-col items-center text-xs">
         <UploadIcon
           alt="Upload"
-          className={`w-6 h-6 text-neutral ${isActive("/upload-file") ? "opacity-100" : "opacity-50"}`}
+          className={`w-6 h-6 text-primary ${isActive("/upload-file") ? "opacity-100" : "opacity-50"}`}
         />
         <span
-          className={
-            isActive("/upload-file") ? "text-base-content" : "text-neutral"
-          }
+          className={isActive("/upload-file") ? "text-primary" : "text-neutral"}
         >
           Upload
         </span>
