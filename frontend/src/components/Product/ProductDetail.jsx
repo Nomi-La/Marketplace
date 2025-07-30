@@ -140,6 +140,20 @@ function ProductDetail({ product, productMarket }) {
                     <p className="stat-value text-accent text-lg text-left">
                       CHF {Number(item.price).toFixed(2)}
                     </p>
+                    <p className="text-error text-left">
+                      {item.discount ? "Discount!" : "No discount"}
+                    </p>
+                    <p className="text-sm text-left">{item.date}</p>
+                    {/* <p className="text-error text-xs mt-1 text-left">
+                        {Number(item.price - product.avg_price).toFixed(2)}{" "}
+                        CHF
+                        {Number(product.avg_price) > Number(item.price)
+                          ? " cheaper "
+                          : Number(product.avg_price) < Number(item.price)
+                          ? " more expensive "
+                          : " equal "}
+                        than average
+                      </p> */}
                   </div>
                   {/* Right half */}
                   <div className="w-1/2 text-right">
