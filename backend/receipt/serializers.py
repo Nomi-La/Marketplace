@@ -65,6 +65,7 @@ class ReceiptProductSerializer(serializers.ModelSerializer):
         lowest_price = obj.product.lowest_price.price if obj.product.lowest_price else 0
         highest_price = obj.product.highest_price.price if obj.product.highest_price else 0
         return {
+            "id": obj.product.id,
             "name": obj.product.name,
             "category": obj.product.category,
             "avg_price": obj.product.avg_price,
