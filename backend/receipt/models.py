@@ -161,6 +161,14 @@ class ReceiptProduct(models.Model):
                     my_price.last_low = product.lowest_price
                     product.lowest_price = my_price
 
+                # # if lowest price from that supermarket is updated:
+                # elif product.lowest_price.receipt_product.receipt.supermarket == self.receipt.supermarket:
+                # lowest_price = product.lowest_price
+                # while lowest_price:
+                #     if hasattr(lowest_price, 'last_low') and lowest_price.last_low:
+                #         lowest_price = lowest_price.last_low
+                #         if lowest_price.price > my_price.price:
+
             else:  # if 0
                 product.lowest_price = my_price
 
