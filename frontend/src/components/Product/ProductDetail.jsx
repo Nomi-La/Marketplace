@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
-import { searchProductMarketsBySupermarket } from "../../store/slices/productMarketSlice"
+import { searchProductMarketsBySupermarket } from "../../store/slices/productMarketSlice";
 
 function ProductDetail({ product, productMarket }) {
   const dispatch = useDispatch();
@@ -24,176 +24,200 @@ function ProductDetail({ product, productMarket }) {
   };
 
   return (
-    <div className="outer-product bg-[moccasin] w-full h-[82vh] border border-[blue] text-black text-left mb-[600px]">
-      <div className="diver bg-white w-full border-b border-black p-[14px_20px]">
-        <h1 className="product-title font-bold text-[x-large] text-center">
-          {product.name}
-        </h1>
-      </div>
-
-      <div className="diver bg-white w-full border-b border-black p-[14px_20px]">
-        <div className="upper-product grid grid-cols-[70%_30%]">
-          <p className="upper-detail text-[medium]">
-            Last Update: {product.update_date}
-          </p>
-          <p className="upper-detail text-[medium] text-right">
-            {product.category}
-          </p>
-          <p className="upper-detail text-[medium]">
-            Comparisons: {product.receipt_products}
-          </p>
+    <div className="mb-16">
+      <div className="space-y-2 bg-base-200 rounded-b-box p-2">
+        {/* 1. Product Header */}
+        <div className="card bg-base-100 shadow-sm">
+          <div className="card-body text-center">
+            <h1 className="text-2xl font-bold">{product.name}</h1>
+          </div>
         </div>
-      </div>
 
-      <div className="diver bg-white w-full border-b border-black p-[14px_20px]">
-        <h3 className="product-pricing">
-          <b className="primary text-[large]">Average price: </b>
-          <br />
-          <span className="price font-bold text-[deepskyblue]">
-            {product.avg_price} CHF
-          </span>
-        </h3>
-      </div>
+        {/* 2. Overview Stats */}
+        <div className="stats stats-vertical lg:stats-horizontal shadow bg-base-100 rounded-box w-full">
+          <div className="stat">
+            <p className="stat-title text-neutral">Last Update</p>
+            <p className="text-sm">{product.update_date}</p>
+          </div>
+          <div className="stat">
+            <p className="stat-title text-neutral">Category</p>
+            <p className="text-sm">{product.category}</p>
+          </div>
+          <div className="stat">
+            <p className="stat-title text-neutral">Comparisons</p>
+            <p className="text-sm">{product.receipt_products}</p>
+          </div>
+        </div>
 
-      <div className="diver bg-white w-full border-b border-black p-[14px_20px]">
-        <div className="lowest-product grid grid-cols-[50%_50%]">
-          <div className="lowest-sec">
-            <div className="lowest-detail">
-              <h3>
-                <b className="primary text-[large]">Lowest price: </b>
-                <br />
-                <span className="price font-bold text-[deepskyblue]">
+        {/* 3. Price Stats */}
+        <div className="stats stats-vertical lg:stats-horizontal shadow bg-base-100 rounded-box w-full">
+          <div className="stat">
+            <p className="stat-title text-neutral">Average price</p>
+            <p className="stat-value text-primary text-lg">
+              {product.avg_price} CHF
+            </p>
+          </div>
+
+          <div className="stat">
+            <div className="w-full flex justify-between items-start">
+              {/* Left column: price + date */}
+              <div className="w-1/2 text-left">
+                <p className="stat-title text-neutral">Lowest price</p>
+                <p className="stat-value text-accent text-lg">
                   {product.lowest_info.price} CHF
-                </span>
-              </h3>
-            </div>
-            <div className="lowest-detail">
-              {product.lowest_info.discount && (
-                <p className="discount text-[red]">discount!</p>
-              )}
-            </div>
-            <p className="lowest-detail">{product.lowest_info.date}</p>
-          </div>
-
-          <div className="lowest-right text-right">
-            <p className="lowest-detail">
-              <b>Supermarket</b>
-            </p>
-            <p className="lowest-detail">
-              {product.lowest_info.supermarket.name}
-            </p>
-            <p className="lowest-detail text-[small]">
-              {product.lowest_info.supermarket.address}
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div className="diver bg-white w-full border-b border-black p-[14px_20px]">
-        <div className="highest-price grid grid-cols-[1fr_1fr]">
-          <h3>
-            <b className="primary text-[large]">Highest Price:</b>
-            <br />
-            <span className="price font-bold text-[deepskyblue]">
-              {product.highest_info.price} CHF
-            </span>
-          </h3>
-          <p className="text-right">{product.highest_info.date}</p>
-          {product.highest_info.discount && (
-            <p className="discount text-[red]">discount</p>
-          )}
-        </div>
-      </div>
-
-      <div className="diver bg-white w-full border-b border-black p-[14px_20px]">
-        <div className="price-comparison max-h-[300px] overflow-y-scroll">
-          <h3 className="comparison-title text-center text-[large] font-bold underline">
-            Price comparison
-          </h3>
-          <ul className="price-list">
-            {productMarket
-              .slice()
-              .sort((a, b) => Number(a.price) - Number(b.price))
-              .map((singleProduct) => (
-                <li className="price-item py-[5px]" key={singleProduct.id}>
-                  <b className="price1 text-[brown]">
-                    ♦ Price: {singleProduct.price} CHF
-                  </b>
-                  <br />→ {singleProduct.supermarket.name}
-                  <br />
-                  <span className="address text-[small] text-[darkgreen]">
-                    {singleProduct.supermarket.address}
-                  </span>
-                </li>
-              ))}
-          </ul>
-        </div>
-      </div>
-
-      <div className="diver bg-white w-full border-b border-black p-[14px_20px]">
-        <h3 className="comparison-title text-center text-[large] font-bold underline">
-          Search price by supermarket:
-        </h3>
-        <form
-          className="search-bar text-center my-[15px]"
-          onSubmit={handleSubmit}
-        >
-          <input
-            className="input border px-[12px] py-[6px] rounded w-full max-w-md"
-            type="text"
-            placeholder="Type supermarket name or address"
-            value={searchValue}
-            onChange={(e) => setSearchValue(e.target.value)}
-          />
-        </form>
-
-        {searchStatus === "loading" && (
-          <p className="text-center text-sm text-gray-400 mt-4">Searching...</p>
-        )}
-
-        {searchStatus === "succeeded" && searchResults.length > 0 && (
-          <div className="result-section mt-4">
-            {searchResults.map((market) => (
-              <div
-                key={market.id}
-                className="result-title border-t border-b border-[lightgray] p-3 my-3 w-full"
-              >
-                <h3>
-                  <b>{market.supermarket.name}</b>
-                </h3>
-                <p className="text-sm text-[darkgreen]">
-                  {market.supermarket.address}
                 </p>
-                <p className="mt-2 text-[brown]">♦ Price: {market.price} CHF</p>
-                <p className="text-[red]">
-                  {market.discount ? "Discount!" : "No discount"}
+                {product.lowest_info.discount && (
+                  <p className="discount text-error">discount!</p>
+                )}
+                <div className="stat-desc">{product.lowest_info.date}</div>
+              </div>
+
+              {/* Right column: supermarket */}
+              <div className="w-1/2 text-right">
+                <p className="stat-title text-neutral">Supermarket</p>
+                <p className="lowest-detail capitalize">
+                  {product.lowest_info.supermarket.name}
                 </p>
-                <p className="text-sm">{market.date}</p>
-                <p className="text-[red] mt-2">
-                  {Number(market.price - product.avg_price).toFixed(2)} CHF
-                  {Number(product.avg_price) > Number(market.price)
-                    ? " cheaper "
-                    : Number(product.avg_price) < Number(market.price)
-                    ? " more expensive "
-                    : " equal "}
-                  than average
+                <p className="lowest-detail text-[small] capitalize">
+                  {product.lowest_info.supermarket.address}
                 </p>
               </div>
-            ))}
+            </div>
           </div>
-        )}
 
-        {searchStatus === "succeeded" && searchResults.length === 0 && (
-          <p className="text-center text-sm text-gray-500 mt-4">
-            No results found for “{searchValue}”
-          </p>
-        )}
+          <div className="stat">
+            <div className="w-full flex justify-between items-start">
+              {/* Left column: price + date */}
+              <div className="w-1/2 text-left">
+                <p className="stat-title text-neutral">Highest price</p>
+                <p className="stat-value text-error text-lg">
+                  {product.highest_info.price} CHF
+                </p>
+                {product.highest_info.discount && (
+                  <p className="discount text-error">discount</p>
+                )}
+                <div className="stat-desc">{product.highest_info.date}</div>
+              </div>
 
-        {searchStatus === "failed" && (
-          <p className="text-center text-sm text-red-500 mt-4">
-            Error fetching results. Try again later.
-          </p>
-        )}
+              {/* Right column: supermarket */}
+              <div className="w-1/2 text-right"></div>
+            </div>
+          </div>
+        </div>
+
+        {/* 4. Price Comparison List */}
+        <div className="stats stats-vertical lg:stats-horizontal shadow bg-base-100 rounded-box w-full">
+          {/* Header stat */}
+          <div className="stat w-full">
+            <p className="stat-value text-primary text-lg">Price Comparison</p>
+          </div>
+          {/* Data stats */}
+          {productMarket
+            .slice()
+            .sort((a, b) => Number(a.price) - Number(b.price))
+            .map((item) => (
+              <div key={item.id} className="stat w-full lg:w-1/2">
+                <div className="flex w-full items-start">
+                  {/* Left half */}
+                  <div className="w-1/2">
+                    <p className="stat-title text-neutral text-left">Price:</p>
+                    <p className="stat-value text-accent text-lg text-left">
+                      CHF {Number(item.price).toFixed(2)}
+                    </p>
+                  </div>
+                  {/* Right half */}
+                  <div className="w-1/2 text-right">
+                    <p className="lowest-detail capitalize">
+                      {item.supermarket.name}
+                    </p>
+                    <p className="lowest-detail text-[small] capitalize">
+                      {item.supermarket.address}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
+        </div>
+
+        {/* 5. Search by Supermarket */}
+        <div className="card bg-base-100 shadow rounded-box">
+          <div className="card-body">
+            <h3 className="text-center text-lg font-bold underline">
+              Search price by supermarket
+            </h3>
+            <form className="form-control mt-2" onSubmit={handleSubmit}>
+              <div className="input-group">
+                <input
+                  className="input input-bordered flex-1"
+                  type="text"
+                  placeholder="Type supermarket name or address"
+                  value={searchValue}
+                  onChange={(e) => setSearchValue(e.target.value)}
+                />
+              </div>
+            </form>
+          </div>
+
+          {searchStatus === "loading" && (
+            <p className="text-center text-sm text-neutral mt-4">
+              Searching...
+            </p>
+          )}
+
+          {searchStatus === "succeeded" && searchResults.length > 0 && (
+            <div className="result-section">
+              {searchResults.map((market) => (
+                <div
+                  key={market.id}
+                  className="border-t border-b border-[lightgray] p-[15px_10px] my-[15px] w-full rounded-md bg-base-100 shadow"
+                >
+                  <div className="mb-2">
+                    <h3 className="text-lg font-semibold">
+                      {market.supermarket.name}
+                    </h3>
+                    <p className="text-xs text-neutral capitalize">
+                      {market.supermarket.address}
+                    </p>
+                  </div>
+
+                  <div className="bottom-result grid grid-cols-[70%_30%] m-4 gap-2">
+                    <div className="right-sec text-left">
+                      <p className="text-neutral">Latest price: </p>
+                      <b className="text-error">{market.price} CHF</b>
+                      <p className="text-error">
+                        {market.discount ? "Discount!" : "No discount"}
+                      </p>
+                      <p className="text-[small] text-neutral">{market.date}</p>
+                      <p className="text-error text-xs mt-1">
+                        {Number(market.price - product.avg_price).toFixed(2)}{" "}
+                        CHF
+                        {Number(product.avg_price) > Number(market.price)
+                          ? " cheaper "
+                          : Number(product.avg_price) < Number(market.price)
+                            ? " more expensive "
+                            : " equal "}
+                        than average
+                      </p>
+                    </div>
+                    <div className="left-sec"></div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {searchStatus === "succeeded" && searchResults.length === 0 && (
+            <p className="text-center text-sm text-gray-500 mt-4">
+              No results found for “{searchValue}”
+            </p>
+          )}
+
+          {searchStatus === "failed" && (
+            <p className="text-center text-sm text-red-500 mt-4">
+              Error fetching results. Try again later.
+            </p>
+          )}
+        </div>
       </div>
     </div>
   );
