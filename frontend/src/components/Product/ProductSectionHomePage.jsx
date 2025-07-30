@@ -41,11 +41,11 @@ const ProductSection = ({ products = [] }) => {
             >
               <div className="card-body p-4">
                 {/* Product title */}
-                <h3 className="text-left text-xl font-semibold text-primary capitalize">
-                  {product.name}
-                </h3>
-                <div>
-                  <h4 className="text-3xl font-bold">
+                <div className="flex items-center justify-between w-full">
+                  <h3 className="text-left text-xl font-semibold text-primary capitalize">
+                    {product.name}
+                  </h3>
+                  <h4 className="text-2xl font-bold">
                     {index === 0 && "🥇"}
                     {index === 1 && "🥈"}
                     {index === 2 && "🥉"}
