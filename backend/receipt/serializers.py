@@ -53,7 +53,7 @@ class ReceiptProductSerializer(serializers.ModelSerializer):
         model = ReceiptProduct
         fields = ['id', 'product', 'unit_price', 'receipt',
                   'product_id', 'pricing', 'amount', 'price', 'discount', 'total_price',
-                  'receipt_id', 'product_info', 'supermarket']
+                  'receipt_title', 'product_info', 'supermarket']
         extra_kwargs = {
             'amount': {'write_only': True},
             'price': {'write_only': True},
