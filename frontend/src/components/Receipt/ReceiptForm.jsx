@@ -87,7 +87,7 @@ const ReceiptForm = ({ receipt = [], products, lastProductRef }) => {
                         <div
                           tabIndex={0}
                           role="button"
-                          className="text-blue-500 text-sm cursor-pointer"
+                          className="text-primary text-sm cursor-pointer"
                         >
                           {p.product}
                         </div>
@@ -98,7 +98,7 @@ const ReceiptForm = ({ receipt = [], products, lastProductRef }) => {
                           <p>
                             <span className="font-semibold">Total:</span> CHF{" "}
                             {parseFloat(p.pricing?.total_price || 0).toFixed(2)}{" "}
-                            <span className="text-gray-500">
+                            <span className="text-neutral">
                               ({p.pricing?.amount} pcs)
                             </span>
                           </p>

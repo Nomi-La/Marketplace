@@ -50,16 +50,16 @@ const SignIn = () => {
   }, []);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#d3dce6] p-4 m-0">
-      <div className="w-full max-w-sm bg-white rounded-2xl shadow-xl p-6 mt-6">
+    <div className="min-h-screen flex items-center justify-center bg-base-200 p-4 m-0">
+      <div className="w-full max-w-sm bg-base-100 rounded-2xl shadow-xl p-6 mt-6">
         <div className="flex justify-center mb-4">
           <img src={signInImage} alt="Sign In" className="h-40" />
         </div>
 
-        <h2 className="text-2xl font-bold text-center text-gray-800 mb-1">
+        <h2 className="text-2xl font-bold text-center text-primary mb-1">
           Sign In
         </h2>
-        <p className="text-center text-sm text-gray-500 mb-6">
+        <p className="text-center text-sm text-neutral mb-6">
           Enter your username and password to continue
         </p>
 
@@ -76,7 +76,7 @@ const SignIn = () => {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full pl-10 pr-4 py-2 border border-neutral rounded-full focus:outline-none focus:ring-2 focus:ring-blue-400"
             />
           </div>
 
@@ -91,16 +91,16 @@ const SignIn = () => {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              className="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full pl-10 pr-10 py-2 border border-neutral rounded-full focus:outline-none focus:ring-2 focus:ring-blue-400"
             />
             <div>
               {showPassword ? (
-                <EyeSlashIcon
+                <EyeIcon
                   className="w-5 h-5 absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-base-content"
                   onClick={() => setShowPassword(!showPassword)}
                 />
               ) : (
-                <EyeIcon
+                <EyeSlashIcon
                   className="w-5 h-5 absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-base-content"
                   onClick={() => setShowPassword(!showPassword)}
                 />
@@ -109,7 +109,7 @@ const SignIn = () => {
           </div>
 
           <div
-            className="text-right text-sm text-blue-600 cursor-pointer"
+            className="text-right text-sm text-primary cursor-pointer"
             onClick={() => navigate("/forgpass")}
           >
             Forgot password?
@@ -117,7 +117,7 @@ const SignIn = () => {
 
           <button
             type="submit"
-            className="w-full bg-gradient-to-r from-blue-600 to-indigo-800 text-white py-2 rounded-full font-semibold shadow-md cursor-pointer"
+            className="btn w-full bg-primary text-primary-content py-2 rounded-full font-semibold shadow-md cursor-pointer"
           >
             Login
           </button>
@@ -166,26 +166,26 @@ const SignIn = () => {
         )} */}
 
         <div className="flex items-center my-4">
-          <hr className="flex-grow border-gray-300" />
-          <span className="mx-2 text-sm text-gray-400">or continue with</span>
-          <hr className="flex-grow border-gray-300" />
+          <hr className="flex-grow border-neutral" />
+          <span className="mx-2 text-sm text-neutral">or continue with</span>
+          <hr className="flex-grow border-neutral" />
         </div>
 
         <div className="flex justify-between gap-4 mb-4">
-          <button className="flex items-center justify-center gap-2 w-full border border-gray-200 py-2 rounded-full shadow-sm hover:bg-gray-50">
+          <button className="flex items-center justify-center gap-2 w-full border border-neutral py-2 rounded-full shadow-sm hover:bg-gray-50">
             <img src={googleIcon} alt="google" className="w-5 h-5" />
             <span className="text-sm font-medium">Google</span>
           </button>
-          <button className="flex items-center justify-center gap-2 w-full border border-gray-200 py-2 rounded-full shadow-sm hover:bg-gray-50">
+          <button className="flex items-center justify-center gap-2 w-full border border-neutral py-2 rounded-full shadow-sm hover:bg-gray-50">
             <img src={facebookIcon} alt="facebook" className="w-5 h-5" />
             <span className="text-sm font-medium">Facebook</span>
           </button>
         </div>
 
-        <p className="text-center text-sm text-gray-500">
+        <p className="text-center text-sm text-neutral">
           Haven’t any account?{" "}
           <span
-            className="text-blue-600 font-medium cursor-pointer"
+            className="text-primary font-medium cursor-pointer"
             onClick={() => navigate("/signup")}
           >
             Sign up

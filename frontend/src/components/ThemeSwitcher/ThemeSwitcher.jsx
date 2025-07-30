@@ -44,7 +44,7 @@ export default function ThemeSwitcher() {
   ];
 
   return (
-    <div className="flex justify-center items-center gap-4 p-4 mb-4">
+    <div className="flex justify-between items-center gap-4 p-6 m-2 bg-base-100 rounded-box">
       <h3 className="text-lg font-semibold">Appearance</h3>
       <div className="dropdown relative" ref={dropdownRef}>
         <button

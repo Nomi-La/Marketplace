@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 
 import { CameraIcon } from "@heroicons/react/24/outline";
+import { ArrowLeftCircleIcon as BackIcon } from "@heroicons/react/24/solid";
 
 const NativeCamera = ({ onCapture, onBack }) => {
   const videoRef = useRef(null);
@@ -61,9 +62,9 @@ const NativeCamera = ({ onCapture, onBack }) => {
       {/* Styled Back Button */}
       <button
         onClick={onBack}
-        className="fixed top-5 left-4 z-50 text-left text-sm text-primary hover:text-secondary"
+        className="fixed top-5 left-4 z-50 text-left text-sm text-base-100 hover:text-secondary"
       >
-        &lt; Back
+        <BackIcon alt="back Icon" className="w-8 h-8" />
       </button>
       {error ? (
         <p className="text-white p-4">{error}</p>
