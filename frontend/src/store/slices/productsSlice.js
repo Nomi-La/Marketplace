@@ -44,8 +44,6 @@ export const fetchProductById = createAsyncThunk(
   }
 );
 
-
-
 const productsSlice = createSlice({
   name: "products",
   initialState: {
@@ -68,9 +66,12 @@ const productsSlice = createSlice({
         state.status = "succeeded";
         state.currentPage = action.payload.currentPage;
 
-        
         if (action.payload.append) {
-          state.data.results = [...state.data.results, ...action.payload.results];
+          const incomingIds = new Set(action.payload.results.map((p) => p.id));
+          const filteredOld = state.data.results.filter(
+            (p) => !incomingIds.has(p.id)
+          );
+          state.data.results = [...filteredOld, ...action.payload.results];
         } else {
           state.data.results = action.payload.results;
         }

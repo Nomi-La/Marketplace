@@ -19,6 +19,7 @@ const Home = () => {
     error: receiptsError,
   } = useSelector((state) => state.receipts);
 
+
   useEffect(() => {
     if (productsStatus === "idle" && receiptsStatus == "idle") {
       dispatch(fetchProducts({ page: 1, append: false }));
@@ -44,8 +45,10 @@ const Home = () => {
   console.log("Products: ", products);
   console.log("Receipts: ", receipts);
 
+
   return (
     <div className="h-full w-full flex flex-col space-y-10 bg-base-100 pb-16">
+      
       <ProductSection products={products} />
       <div className="divider" />
       <HistorySection receipts={receipts} />
