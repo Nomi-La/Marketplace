@@ -16,7 +16,7 @@ const ProductSection = ({ products = [] }) => {
         getSavingPercentage(a.avg_price, a.lowest_price)
       );
     })
-    .slice(0, 2);
+    .slice(0, 3);
 
   return (
     <div className="bg-base-200 rounded-b-box m-0 py-4">
@@ -29,7 +29,7 @@ const ProductSection = ({ products = [] }) => {
       </fieldset>
 
       <ul className="space-y-4 list-none m-0 p-2">
-        {sortedProducts.map((product) => {
+        {sortedProducts.map((product, index) => {
           const saving = getSavingPercentage(
             product.avg_price,
             product.lowest_price
@@ -44,7 +44,13 @@ const ProductSection = ({ products = [] }) => {
                 <h3 className="text-left text-xl font-semibold text-primary capitalize">
                   {product.name}
                 </h3>
-
+                <div>
+                  <h4 className="text-3xl font-bold">
+                    {index === 0 && "🥇"}
+                    {index === 1 && "🥈"}
+                    {index === 2 && "🥉"}
+                  </h4>
+                </div>
                 {/* Store info */}
                 <p className="text-left text-sm opacity-70 mb-1 leading-snug capitalize">
                   {product.lowest_info?.supermarket?.name
