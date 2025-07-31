@@ -141,7 +141,7 @@ function ProductDetail({ product, productMarket }) {
                       CHF {Number(item.price).toFixed(2)}
                     </p>
                     <p className="text-error text-left text-xs">
-                      {item.discount ? "Discount!" : "No discount"}
+                      {item.discount ? "Discount" : "No Discount"}
                     </p>
                     <p className="stat-desc text-left">{item.date}</p>
                     {/* <p className="text-error text-xs mt-1 text-left">
