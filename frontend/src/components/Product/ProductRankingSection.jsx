@@ -23,47 +23,56 @@ const ProductRankingSection = ({ products = [] }) => {
       {/* Left Side - Product name and supermarket name */}
       {sortedProducts.map((product, index) => (
         <li
-          className="list-row bg-base-100 m-1 shadow-md p-3"
+          className="bg-base-100 m-1 shadow-md p-2 rounded-box"
           key={product.id}
           /* ref={index === sortedProducts.length - 1 ? lastItemRef : null} */
         >
           <div
-            className="list-col-grow text-left cursor-pointer hover:bg-base-200 p-2 rounded"
+            className="cursor-pointer rounded-box hover:bg-base-300 p-2 rounded transition"
             onClick={() => navigate(`/products/${product.id}`)}
           >
-            <h4 className="text-lg font-bold">
-              {product.name} {index === 0 && "🥇"}
-              {index === 1 && "🥈"}
-              {index === 2 && "🥉"}
-            </h4>
-            <p className="text-sm text-primary">
-              {product.supermarket?.name || product.retail_chains || "N/A"}
-            </p>
-          </div>
+            {/* Product name + emoji */}
+            <div className="flex items-center justify-between w-full">
+              <h3 className="text-left text-xl font-semibold text-primary capitalize">
+                {product.name}
+              </h3>
+              <h4 className="text-2xl font-bold">
+                {index === 0 && "🥇"}
+                {index === 1 && "🥈"}
+                {index === 2 && "🥉"}
+              </h4>
+            </div>
 
-          {/* Right side - prices and ranking */}
-          <div className="flex flex-col items-end space-y-1 text-right">
-            <p className="text-sm text-error font-semibold">
-              Avg price: {Number(product.avg_price || 0).toFixed(2)} CHF
-            </p>
+            {/* Avg + Lowest prices */}
+            <div className="mt-2 space-y-1">
+              <div className="flex items-center justify-between w-full">
+                <div className="text-left">
+                  <p className="stat-desc">Avg price: </p>
+                  <p className="text-sm text-error font-semibold">
+                    {Number(product.avg_price || 0).toFixed(2)} CHF
+                  </p>
+                </div>
+                <div className="text-right">
+                  <p className="stat-desc">Lowest price: </p>
+                  <p className="text-sm text-accent font-semibold">
+                    {product.lowest_price && !isNaN(product.lowest_price)
+                      ? `${Number(product.lowest_price).toFixed(2)} CHF`
+                      : "N/A"}
+                  </p>
+                </div>
+              </div>
 
-            <p className="text-sm text-accent font-semibold">
-              Lowest price:{" "}
-              {product.lowest_price && !isNaN(product.lowest_price)
-                ? `${Number(product.lowest_price).toFixed(2)} CHF`
-                : "N/A"}
-            </p>
-
-            <p className="text-xs italic text-neutral">
-              Saving:{" "}
-              {(() => {
-                const saving = getSavingPercentage(
-                  product.avg_price,
-                  product.lowest_price
-                );
-                return saving !== null ? `${saving.toFixed(2)}%` : "N/A";
-              })()}
-            </p>
+              <p className="text-xs text-right italic text-neutral">
+                Saving:{" "}
+                {(() => {
+                  const saving = getSavingPercentage(
+                    product.avg_price,
+                    product.lowest_price
+                  );
+                  return saving !== null ? `${saving.toFixed(2)}%` : "N/A";
+                })()}
+              </p>
+            </div>
           </div>
         </li>
       ))}

@@ -6,7 +6,7 @@ const HistorySection = ({ receipts = [] }) => {
     .slice(0, 3);
 
   return (
-    <div className="bg-base-200 rounded-box m-0 py-6">
+    <div className="bg-base-200 rounded-box m-0 py-2">
       {/* Section header */}
       <fieldset className="my-4  bg-base-200 border-none p-0">
         <legend className="text-lg font-semibold text-base-content px-2">

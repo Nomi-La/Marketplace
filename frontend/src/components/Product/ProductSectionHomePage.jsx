@@ -19,7 +19,7 @@ const ProductSection = ({ products = [] }) => {
     .slice(0, 3);
 
   return (
-    <div className="bg-base-200 rounded-box m-0 py-4">
+    <div className="bg-base-200 rounded-box m-0 py-2">
       <fieldset className="my-4 border-none p-0">
         <legend className="text-lg font-semibold text-base-content px-2">
           <Link to="/products/of-the-moment/" className="hover:underline">

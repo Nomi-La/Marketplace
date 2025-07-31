@@ -1,13 +1,16 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
 import {
   searchProductMarketsBySupermarket,
   resetSearch,
 } from "../../store/slices/productMarketSlice";
 import { useEffect } from "react";
+import { ArrowLeftCircleIcon } from "@heroicons/react/24/solid";
 
 function ProductDetail({ product, productMarket }) {
+  const navigate = useNavigate();
   const dispatch = useDispatch();
   const { searchResults, searchStatus } = useSelector(
     (state) => state.productMarkets
@@ -35,6 +38,10 @@ function ProductDetail({ product, productMarket }) {
   return (
     <div className="mb-16">
       <div className="space-y-2 bg-base-200 rounded-b-box p-2">
+        <button onClick={() => navigate(-1)} className="flex">
+          <ArrowLeftCircleIcon className="h-8 w-8" />
+        </button>
+
         {/* 1. Product Header */}
         <div className="card bg-base-100 shadow-sm">
           <div className="card-body text-center">
@@ -50,7 +57,7 @@ function ProductDetail({ product, productMarket }) {
           </div>
           <div className="stat">
             <p className="stat-title text-neutral">Category</p>
-            <p className="text-sm">{product.category}</p>
+            <p className="text-sm capitalize">{product.category}</p>
           </div>
           <div className="stat">
             <p className="stat-title text-neutral">Comparisons</p>
@@ -76,7 +83,7 @@ function ProductDetail({ product, productMarket }) {
                   {product.lowest_info.price} CHF
                 </p>
                 {product.lowest_info.discount && (
-                  <p className="discount text-error">discount!</p>
+                  <p className="discount text-error text-xs">Discount!</p>
                 )}
                 <div className="stat-desc">{product.lowest_info.date}</div>
               </div>
@@ -103,7 +110,7 @@ function ProductDetail({ product, productMarket }) {
                   {product.highest_info.price} CHF
                 </p>
                 {product.highest_info.discount && (
-                  <p className="discount text-error">Discount</p>
+                  <p className="discount text-error text-xs">Discount</p>
                 )}
                 <div className="stat-desc">{product.highest_info.date}</div>
               </div>
@@ -133,10 +140,10 @@ function ProductDetail({ product, productMarket }) {
                     <p className="stat-value text-accent text-lg text-left">
                       CHF {Number(item.price).toFixed(2)}
                     </p>
-                    <p className="text-error text-left">
-                      {item.discount ? "Discount!" : "No discount"}
+                    <p className="text-error text-left text-xs">
+                      {item.discount ? "Discount" : "No Discount"}
                     </p>
-                    <p className="text-sm text-left">{item.date}</p>
+                    <p className="stat-desc text-left">{item.date}</p>
                     {/* <p className="text-error text-xs mt-1 text-left">
                         {Number(item.price - product.avg_price).toFixed(2)}{" "}
                         CHF
@@ -165,8 +172,8 @@ function ProductDetail({ product, productMarket }) {
         {/* 5. Search by Supermarket */}
         <div className="card bg-base-100 shadow rounded-box">
           <div className="card-body">
-            <h3 className="text-center text-lg font-bold underline">
-              Search price by supermarket
+            <h3 className="stat-value text-primary text-lg">
+              Search Price by Supermarket
             </h3>
             <form className="form-control mt-2" onSubmit={handleSubmit}>
               <div className="input-group">
@@ -209,8 +216,8 @@ function ProductDetail({ product, productMarket }) {
                       <p className="stat-value text-error text-lg">
                         {market.price} CHF
                       </p>
-                      <p className="text-error">
-                        {market.discount ? "Discount!" : "No discount"}
+                      <p className="text-error text-xs">
+                        {market.discount ? "Discount!" : "No Discount"}
                       </p>
                       <div className="stat-desc">{market.date}</div>
                       <p className="text-error text-xs mt-1">
