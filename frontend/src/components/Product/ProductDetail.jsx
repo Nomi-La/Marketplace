@@ -172,8 +172,8 @@ function ProductDetail({ product, productMarket }) {
         {/* 5. Search by Supermarket */}
         <div className="card bg-base-100 shadow rounded-box">
           <div className="card-body">
-            <h3 className="text-center text-lg font-bold underline">
-              Search price by supermarket
+            <h3 className="stat-value text-primary text-lg">
+              Search Price by Supermarket
             </h3>
             <form className="form-control mt-2" onSubmit={handleSubmit}>
               <div className="input-group">
