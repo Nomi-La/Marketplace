@@ -29,8 +29,12 @@ const LandingPage = () => {
         </div>
 
         {/* Screenshot placeholder */}
-        <div className="w-full h-80 bg-gray-200 rounded-xl shadow-inner flex items-center justify-center text-gray-400">
-          Screenshot of receipt upload UI
+        <div className="w-full h-90 px-2 rounded-xl flex items-center justify-center text-gray-400">
+          <img
+            className="w-40 h-80"
+            src="/screenshots-for-landing-page/home.png"
+            alt="homepage"
+          />
         </div>
       </section>
 
@@ -49,8 +53,17 @@ const LandingPage = () => {
               Take a photo or upload your receipt to extract product data and
               store it securely.
             </p>
-            <div className="mt-4 w-full h-40 bg-gray-200 rounded flex items-center justify-center text-gray-400">
-              Screenshot placeholder
+            <div className="mt-4 w-full h-90 px-2 rounded flex items-center justify-center text-gray-400">
+              <img
+                className="w-50 h-80"
+                src="/screenshots-for-landing-page/scanning_receipt2.png"
+                alt="scanning_receipt"
+              />
+              <img
+                className="w-50 h-80"
+                src="/screenshots-for-landing-page/edit_receipt_page.png"
+                alt="edit_receipt_page"
+              />
             </div>
           </div>
 
@@ -62,8 +75,12 @@ const LandingPage = () => {
               View average market prices, see your savings, and discover where
               to shop smarter.
             </p>
-            <div className="mt-4 w-full h-40 bg-gray-200 rounded flex items-center justify-center text-gray-400">
-              Screenshot placeholder
+            <div className="mt-4 w-full h-90 px-2 rounded flex items-center justify-center text-gray-400">
+              <img
+                className="w-40 h-80"
+                src="/screenshots-for-landing-page/single_page_product.png"
+                alt="single_product_page"
+              />
             </div>
           </div>
 
@@ -73,8 +90,12 @@ const LandingPage = () => {
               Visualize your expenses over time, sort by category, and stay
               within budget.
             </p>
-            <div className="mt-4 w-full h-40 bg-gray-200 rounded flex items-center justify-center text-gray-400">
-              Screenshot placeholder
+            <div className="mt-4 w-full h-90 px-2 rounded flex items-center justify-center text-gray-400">
+              <img
+                className="w-40 h-80"
+                src="/screenshots-for-landing-page/single_receipt_page.png"
+                alt="single_receipt_page"
+              />
             </div>
           </div>
         </div>
