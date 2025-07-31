@@ -23,7 +23,7 @@ const ProductRankingSection = ({ products = [] }) => {
       {/* Left Side - Product name and supermarket name */}
       {sortedProducts.map((product, index) => (
         <li
-          className="bg-base-100 m-1 shadow-md p-2 rounded-box"
+          className="bg-base-100 my-1 shadow-md p-2 rounded-box"
           key={product.id}
           /* ref={index === sortedProducts.length - 1 ? lastItemRef : null} */
         >
