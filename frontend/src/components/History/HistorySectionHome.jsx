@@ -39,7 +39,7 @@ const HistorySection = ({ receipts = [] }) => {
 
               {/* Right: total + upload info */}
               <div className="ml-auto flex flex-col items-end justify-start text-right">
-                <div className="text-xl font-bold text-green-600">
+                <div className="text-xl font-bold text-accent">
                   {parseFloat(r.total).toFixed(2)} CHF
                 </div>
                 <p className="text-xs text-accent-content opacity-70">
