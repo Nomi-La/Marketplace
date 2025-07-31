@@ -83,7 +83,7 @@ function ProductDetail({ product, productMarket }) {
                   {product.lowest_info.price} CHF
                 </p>
                 {product.lowest_info.discount && (
-                  <p className="discount text-error">discount!</p>
+                  <p className="discount text-error text-xs">Discount!</p>
                 )}
                 <div className="stat-desc">{product.lowest_info.date}</div>
               </div>
@@ -110,7 +110,7 @@ function ProductDetail({ product, productMarket }) {
                   {product.highest_info.price} CHF
                 </p>
                 {product.highest_info.discount && (
-                  <p className="discount text-error">Discount</p>
+                  <p className="discount text-error text-xs">Discount</p>
                 )}
                 <div className="stat-desc">{product.highest_info.date}</div>
               </div>
@@ -140,7 +140,7 @@ function ProductDetail({ product, productMarket }) {
                     <p className="stat-value text-accent text-lg text-left">
                       CHF {Number(item.price).toFixed(2)}
                     </p>
-                    <p className="text-error text-left">
+                    <p className="text-error text-left text-xs">
                       {item.discount ? "Discount!" : "No discount"}
                     </p>
                     <p className="stat-desc text-left">{item.date}</p>
@@ -216,7 +216,7 @@ function ProductDetail({ product, productMarket }) {
                       <p className="stat-value text-error text-lg">
                         {market.price} CHF
                       </p>
-                      <p className="text-error">
+                      <p className="text-error text-xs">
                         {market.discount ? "Discount!" : "No discount"}
                       </p>
                       <div className="stat-desc">{market.date}</div>
