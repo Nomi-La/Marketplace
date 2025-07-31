@@ -217,7 +217,7 @@ function ProductDetail({ product, productMarket }) {
                         {market.price} CHF
                       </p>
                       <p className="text-error text-xs">
-                        {market.discount ? "Discount!" : "No discount"}
+                        {market.discount ? "Discount!" : "No Discount"}
                       </p>
                       <div className="stat-desc">{market.date}</div>
                       <p className="text-error text-xs mt-1">
