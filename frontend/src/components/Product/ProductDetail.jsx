@@ -57,7 +57,7 @@ function ProductDetail({ product, productMarket }) {
           </div>
           <div className="stat">
             <p className="stat-title text-neutral">Category</p>
-            <p className="text-sm">{product.category}</p>
+            <p className="text-sm capitalize">{product.category}</p>
           </div>
           <div className="stat">
             <p className="stat-title text-neutral">Comparisons</p>
